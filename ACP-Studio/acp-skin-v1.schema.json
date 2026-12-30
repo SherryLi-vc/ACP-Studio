@@ -1,0 +1,1174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACP Scene Skin v1",
+  "$defs": {
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shape",
+        "at",
+        "size",
+        "color"
+      ],
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": [
+            "box",
+            "sphere",
+            "cylinder",
+            "cone",
+            "mesh"
+          ]
+        },
+        "at": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -1.24,
+            "maximum": 1.24
+          }
+        },
+        "size": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 2.48
+          }
+        },
+        "rotate": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          }
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "shirt",
+                "trim",
+                "fur"
+              ]
+            }
+          ]
+        },
+        "blink": {
+          "type": "boolean"
+        },
+        "vertices": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number",
+              "minimum": -0.5,
+              "maximum": 0.5
+            }
+          },
+          "minItems": 3,
+          "maxItems": 768
+        }
+      },
+      "if": {
+        "properties": {
+          "shape": {
+            "const": "mesh"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "vertices"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "vertices"
+          ]
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "name",
+    "room"
+  ],
+  "properties": {
+    "format": {
+      "const": "acp.scene-skin"
+    },
+    "version": {
+      "const": 1
+    },
+    "fixtures": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "sign": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "style": {
+              "enum": [
+                "grove",
+                "studio",
+                "meadow",
+                "anime",
+                "toy",
+                "ink",
+                "court",
+                "pixel",
+                "orbit"
+              ]
+            },
+            "face": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "trim": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.65,
+              "maximum": 1.5
+            },
+            "dx": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "dy": {
+              "type": "number",
+              "minimum": -128,
+              "maximum": 128
+            }
+          }
+        },
+        "progress": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "style": {
+              "enum": [
+                "grove",
+                "studio",
+                "meadow",
+                "anime",
+                "toy",
+                "ink",
+                "court",
+                "pixel",
+                "orbit"
+              ]
+            },
+            "face": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "trim": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.65,
+              "maximum": 1.5
+            },
+            "dx": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "dy": {
+              "type": "number",
+              "minimum": -128,
+              "maximum": 128
+            }
+          }
+        },
+        "post": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "style": {
+              "enum": [
+                "grove",
+                "studio",
+                "meadow",
+                "anime",
+                "toy",
+                "ink",
+                "court",
+                "pixel",
+                "orbit"
+              ]
+            },
+            "face": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "trim": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.65,
+              "maximum": 1.5
+            },
+            "dx": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2
+            },
+            "dy": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "dz": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "leadPost": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "style": {
+              "enum": [
+                "grove",
+                "studio",
+                "meadow",
+                "anime",
+                "toy",
+                "ink",
+                "court",
+                "pixel",
+                "orbit"
+              ]
+            },
+            "face": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "trim": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.65,
+              "maximum": 1.5
+            },
+            "dx": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2
+            },
+            "dy": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "dz": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "clock": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "style": {
+              "enum": [
+                "grove",
+                "studio",
+                "meadow",
+                "anime",
+                "toy",
+                "ink",
+                "court",
+                "pixel",
+                "orbit"
+              ]
+            },
+            "face": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "trim": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.65,
+              "maximum": 1.5
+            },
+            "dx": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "dy": {
+              "type": "number",
+              "minimum": -128,
+              "maximum": 128
+            },
+            "shape": {
+              "enum": [
+                "round",
+                "square"
+              ]
+            },
+            "ticks": {
+              "enum": [
+                4,
+                12
+              ]
+            }
+          }
+        },
+        "leftExtra": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "rightExtra": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "compact": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "sign": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "style": {
+                  "enum": [
+                    "grove",
+                    "studio",
+                    "meadow",
+                    "anime",
+                    "toy",
+                    "ink",
+                    "court",
+                    "pixel",
+                    "orbit"
+                  ]
+                },
+                "face": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "ink": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "trim": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.5
+                },
+                "dx": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "dy": {
+                  "type": "number",
+                  "minimum": -128,
+                  "maximum": 128
+                }
+              }
+            },
+            "progress": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "style": {
+                  "enum": [
+                    "grove",
+                    "studio",
+                    "meadow",
+                    "anime",
+                    "toy",
+                    "ink",
+                    "court",
+                    "pixel",
+                    "orbit"
+                  ]
+                },
+                "face": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "ink": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "trim": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.5
+                },
+                "dx": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "dy": {
+                  "type": "number",
+                  "minimum": -128,
+                  "maximum": 128
+                }
+              }
+            },
+            "post": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "style": {
+                  "enum": [
+                    "grove",
+                    "studio",
+                    "meadow",
+                    "anime",
+                    "toy",
+                    "ink",
+                    "court",
+                    "pixel",
+                    "orbit"
+                  ]
+                },
+                "face": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "ink": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "trim": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.5
+                },
+                "dx": {
+                  "type": "number",
+                  "minimum": -2,
+                  "maximum": 2
+                },
+                "dy": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "dz": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              }
+            },
+            "leadPost": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "style": {
+                  "enum": [
+                    "grove",
+                    "studio",
+                    "meadow",
+                    "anime",
+                    "toy",
+                    "ink",
+                    "court",
+                    "pixel",
+                    "orbit"
+                  ]
+                },
+                "face": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "ink": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "trim": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.5
+                },
+                "dx": {
+                  "type": "number",
+                  "minimum": -2,
+                  "maximum": 2
+                },
+                "dy": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "dz": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              }
+            },
+            "clock": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "properties": {
+                "style": {
+                  "enum": [
+                    "grove",
+                    "studio",
+                    "meadow",
+                    "anime",
+                    "toy",
+                    "ink",
+                    "court",
+                    "pixel",
+                    "orbit"
+                  ]
+                },
+                "face": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "ink": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "trim": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0.65,
+                  "maximum": 1.5
+                },
+                "dx": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "dy": {
+                  "type": "number",
+                  "minimum": -128,
+                  "maximum": 128
+                },
+                "shape": {
+                  "enum": [
+                    "round",
+                    "square"
+                  ]
+                },
+                "ticks": {
+                  "enum": [
+                    4,
+                    12
+                  ]
+                }
+              }
+            },
+            "leftExtra": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 128
+            },
+            "rightExtra": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 128
+            }
+          }
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^[^\\s<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069](?:[^<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069]*[^\\s<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069])?$",
+      "not": {
+        "enum": [
+          "可爱动物",
+          "像素田园",
+          "精灵伙伴",
+          "三省六部",
+          "魔法学院",
+          "日式动漫",
+          "积木小人",
+          "写实空间",
+          "火柴人"
+        ]
+      }
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[^\\s<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069](?:[^<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069]*[^\\s<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069])?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[^\\s<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069](?:[^<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069]*[^\\s<>\\x00-\\x1f\\x7f-\\x9f\\u202a-\\u202e\\u2066-\\u2069])?$"
+    },
+    "leadColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "teamColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "window": {
+      "type": "string",
+      "enum": [
+        "forest",
+        "lagoon",
+        "academy",
+        "field",
+        "city"
+      ]
+    },
+    "panorama": {
+      "type": "string",
+      "maxLength": 515000,
+      "pattern": "^data:image/png;base64,[A-Za-z0-9+/]+={0,2}$"
+    },
+    "room": {
+      "type": "string",
+      "enum": [
+        "grove",
+        "pixel",
+        "ink",
+        "court",
+        "meadow",
+        "anime",
+        "toy",
+        "studio",
+        "orbit"
+      ]
+    },
+    "cast": {
+      "type": "string",
+      "enum": [
+        "grove",
+        "pixel",
+        "ink",
+        "court",
+        "meadow",
+        "anime",
+        "toy",
+        "studio",
+        "orbit"
+      ]
+    },
+    "desk": {
+      "type": "string",
+      "enum": [
+        "ink",
+        "pixel",
+        "court",
+        "orbit"
+      ]
+    },
+    "letter": {
+      "type": "string",
+      "enum": [
+        "envelope",
+        "scroll",
+        "pixel"
+      ]
+    },
+    "leadFace": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "pattern": "^[.12345e]{16}$"
+      },
+      "contains": {
+        "type": "string",
+        "pattern": "[12345e]"
+      }
+    },
+    "model": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "head": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        },
+        "leadHead": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        },
+        "body": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        },
+        "leadBody": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        },
+        "desk": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        },
+        "left": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        },
+        "right": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        }
+      }
+    },
+    "lighting": {
+      "type": "string",
+      "enum": [
+        "grove",
+        "meadow",
+        "anime",
+        "toy",
+        "studio"
+      ]
+    },
+    "props": {
+      "type": "string",
+      "enum": [
+        "meadow",
+        "anime",
+        "toy",
+        "studio",
+        "none"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "room": {
+          "type": "string",
+          "enum": [
+            "ink",
+            "pixel",
+            "court",
+            "orbit"
+          ]
+        },
+        "cast": {
+          "type": "string",
+          "enum": [
+            "ink",
+            "pixel",
+            "court",
+            "orbit"
+          ]
+        },
+        "desk": {
+          "type": "string",
+          "enum": [
+            "ink",
+            "pixel",
+            "court",
+            "orbit"
+          ]
+        },
+        "letter": {
+          "type": "string",
+          "enum": [
+            "envelope",
+            "scroll",
+            "pixel"
+          ]
+        },
+        "leadFace": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "pattern": "^[.12345e]{16}$"
+          },
+          "contains": {
+            "type": "string",
+            "pattern": "[12345e]"
+          }
+        },
+        "model": false,
+        "lighting": false,
+        "props": false
+      }
+    },
+    {
+      "properties": {
+        "room": {
+          "type": "string",
+          "enum": [
+            "grove",
+            "meadow",
+            "anime",
+            "toy",
+            "studio"
+          ]
+        },
+        "cast": {
+          "type": "string",
+          "enum": [
+            "grove",
+            "meadow",
+            "anime",
+            "toy",
+            "studio"
+          ]
+        },
+        "model": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "head": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/part"
+              },
+              "minItems": 1,
+              "maxItems": 48
+            },
+            "leadHead": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/part"
+              },
+              "minItems": 1,
+              "maxItems": 48
+            },
+            "body": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/part"
+              },
+              "minItems": 1,
+              "maxItems": 48
+            },
+            "leadBody": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/part"
+              },
+              "minItems": 1,
+              "maxItems": 48
+            },
+            "desk": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/part"
+              },
+              "minItems": 1,
+              "maxItems": 48
+            },
+            "left": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/part"
+              },
+              "minItems": 1,
+              "maxItems": 48
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/part"
+              },
+              "minItems": 1,
+              "maxItems": 48
+            }
+          }
+        },
+        "lighting": {
+          "type": "string",
+          "enum": [
+            "grove",
+            "meadow",
+            "anime",
+            "toy",
+            "studio"
+          ]
+        },
+        "props": {
+          "type": "string",
+          "enum": [
+            "meadow",
+            "anime",
+            "toy",
+            "studio",
+            "none"
+          ]
+        },
+        "desk": false,
+        "letter": false,
+        "leadFace": false
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "not": {
+        "required": [
+          "window",
+          "panorama"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "room": {
+            "type": "string",
+            "enum": [
+              "ink",
+              "pixel",
+              "court",
+              "orbit"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fixtures": {
+            "properties": {
+              "post": {
+                "not": {
+                  "required": [
+                    "dz"
+                  ]
+                }
+              },
+              "leadPost": {
+                "not": {
+                  "required": [
+                    "dz"
+                  ]
+                }
+              },
+              "compact": {
+                "properties": {
+                  "post": {
+                    "not": {
+                      "required": [
+                        "dz"
+                      ]
+                    }
+                  },
+                  "leadPost": {
+                    "not": {
+                      "required": [
+                        "dz"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "model"
+        ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "cast"
+            ],
+            "properties": {
+              "cast": {
+                "const": "grove"
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "cast"
+              ]
+            },
+            "properties": {
+              "room": {
+                "const": "grove"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "leadFace"
+        ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "cast"
+            ],
+            "properties": {
+              "cast": {
+                "const": "pixel"
+              }
+            }
+          },
+          {
+            "not": {
+              "required": [
+                "cast"
+              ]
+            },
+            "properties": {
+              "room": {
+                "const": "pixel"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

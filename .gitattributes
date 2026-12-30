@@ -1,0 +1,6 @@
+# Preserve package digests across checkouts, including Windows.
+* -text
+*.glb binary
+*.ttf binary
+*.webp binary
+*.png binary

@@ -1,0 +1,26 @@
+{
+  "title": "Agent Office",
+  "sign": "STUDIO",
+  "lead": "atlas",
+  "source": { "type": "demo" },
+  "pollMs": 1000,
+  "staleMs": 8000,
+  "project": {
+    "name": "新版注册页",
+    "stage": "上线前检查",
+    "step": 3,
+    "total": 4,
+    "summary": "大家正在用手机试注册，看看新用户会在哪一步卡住。",
+    "done": "电脑上已经可以从填写手机号一路走到注册成功。",
+    "next": "等手机也能顺利注册，就先请一小组新用户试用。"
+  },
+  "agents": [
+    {"id": "atlas", "name": "Atlas", "role": "项目负责人", "zone": "LEAD", "model": "Atlas Pro", "avatar": "bear", "task": "列上线前要修的问题"},
+    {"id": "pixel", "name": "Pixel", "role": "界面设计", "zone": "DESIGN", "model": "Iris 3", "avatar": "cat", "task": "调大手机上的注册按钮"},
+    {"id": "luna", "name": "Claude Code", "role": "工程负责人", "zone": "BUILD", "model": "Claude Sonnet 4", "avatar": "bunny", "task": "查为啥收不到验证码"},
+    {"id": "echo", "name": "Echo", "role": "用户研究", "zone": "DESIGN", "model": "Orbit 7B", "avatar": "penguin", "task": "查用户在哪一步放弃了"},
+    {"id": "violet", "name": "Violet", "role": "内容编辑", "zone": "DESIGN", "model": "Iris 3", "avatar": "koala", "task": "把错误提示写得更明白"},
+    {"id": "finn", "name": "注册测试", "role": "测试工程", "zone": "BUILD", "program": true, "script": "signup.py", "avatar": "panda", "task": "试输错验证码能否重来"},
+    {"id": "ruby", "name": "Ruby", "role": "发布工程", "zone": "BUILD", "model": "Atlas Lite", "avatar": "horse", "task": "检查能不能切回旧版"}
+  ]
+}

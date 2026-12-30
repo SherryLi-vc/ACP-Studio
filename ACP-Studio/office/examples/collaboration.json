@@ -1,0 +1,26 @@
+{
+  "title": "Launch Team",
+  "example": true,
+  "sign": "TEAM",
+  "lead": "owner",
+  "staleMs": 30000,
+  "source": {
+    "type": "collaboration",
+    "path": "collaboration-input.json",
+    "bindings": [
+      {"id":"owner","provider":"t3","projectId":"shop","threadId":"t1","tasks":{"r1":"我在核对上线清单"}},
+      {"id":"editor","provider":"t3","projectId":"shop","threadId":"t2"},
+      {"id":"ops","provider":"orca","runId":"release","hostId":"local","dispatchId":"d1","handle":"dispatch:d1",
+       "messages":{"m2":{"ref":"UI-8","text":"按钮已经调大，请帮忙看一下。"}}},
+      {"id":"design","provider":"orca","runId":"release","hostId":"local","dispatchId":"d2","handle":"dispatch:d2",
+       "tasks":{"ui":"我在核对小屏幕的显示效果"},
+       "messages":{"m1":{"ref":"UI-8","text":"请把手机上的注册按钮调大。"}}}
+    ]
+  },
+  "agents": [
+    {"id":"owner","name":"Atlas","role":"负责人","zone":"LEAD","avatar":"bear"},
+    {"id":"editor","name":"Finn","role":"编辑","zone":"T3","avatar":"panda"},
+    {"id":"ops","name":"Ruby","role":"发布","zone":"ORCA","avatar":"horse"},
+    {"id":"design","name":"Pixel","role":"设计","zone":"ORCA","avatar":"cat"}
+  ]
+}

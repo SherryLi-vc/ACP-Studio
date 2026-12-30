@@ -1,0 +1,56 @@
+# 第一次交付 · Your first delivery
+
+[首页与启动命令 · Start here](../README.md#start) / [场景图集 · Gallery](gallery.md)
+
+## 先看一次交接 · Follow a handoff
+
+点击 **查看演示**，找到正在等待的工位。点开成员，查看等待原因、信息来源和时间。点击 **演示交接**，跟随信件移动，再点 **全景** 回到团队视角。  
+Select **查看演示 (View demo)**. Click a waiting worker to see the reason, source and timestamp. Select **演示交接 (Run handoff)** to follow a letter and **全景 (Overview)** to return to the team.
+
+![可爱动物办公室里的工作与等待 · Active and waiting workers in Animal Office](images/grove.jpg)
+
+| 标记 · Indicator | 读法 · Meaning |
+| --- | --- |
+| 绿色跳动条 · Green bars | 工作中 · Working |
+| 琥珀色时钟 · Amber clock | 等待输入或决定 · Waiting for input or a decision |
+| 蓝灰色月亮 · Blue moon | 休息 · Resting |
+| 灰色问号 · Grey question mark | 状态未知 · Unknown |
+
+## 生成一个可以打开的网页 · Build a page you can open
+
+内置建站流程使用三个本地程序。下面的例子不需要购买模型服务。  
+Three local programs run this exercise. No paid model service is needed.
+
+1. **新建项目 → 协作建站**。名称填写「周末读书会」，介绍填写「周六下午三点，带上你最近读完的一本书」。  
+   **New project → Collaborative website.** Try “Weekend Book Club” and “Bring a book you just finished this Saturday at 3 pm.”
+2. **启动三席协作**。前两个工位分别生成内容和样式。  
+   **Start three workers.** One writes the content and another prepares the styling.
+3. **查看交付**。打开两份文件，确认活动信息和样式，再允许下游使用。第三个工位据此组装首页。  
+   **View deliveries.** Inspect both files. Approve the copy and styles for downstream use so the third worker can assemble the page.
+4. 核对最后一份交付，下载并解压候选包，打开 `page/index.html`。检查时间、活动说明和页面样式。  
+   Review the final delivery, download and extract the candidate, then open `page/index.html`. Check the time, description and layout.
+5. 如未生成首页，打开 **证据** 检查两份上游文件是否都已核对，再用 **回放** 查看领取和汇报顺序。  
+   If the page is missing, open **证据 (Evidence)** to check both approvals. Use **回放 (Replay)** to trace claims and reports.
+
+## 接入自己的团队 · Connect your own team
+
+**只看状态 · Observe**  
+已有调度器时，保留一个写入方。先参考[办公室配置](../ACP-Studio/examples/office.json)和[事件接口](../ACP-Studio/office/API.md)，将配置放在程序目录外。  
+Keep your existing scheduler as the sole writer. Start with the [office example](../ACP-Studio/examples/office.json) and [event contract](../ACP-Studio/office/API.md). Keep configuration outside the package.
+
+**分配任务 · Coordinate**  
+选择 **新建项目 → 自定义**。在 **协作与决策** 写明上下游文件、共享约定和验收标准。选择 **确认任务书**，从业务规格独立填写预期、正例和反例。  
+Choose **New project → Custom**. In **Collaboration and decisions**, define dependencies, shared agreements and acceptance criteria. In **Confirm brief**, derive expectations and positive and negative examples from the specification independently of the implementation.
+
+**外部执行 · External execution**  
+连接外部平台前，确认外发范围、费用和停止机制。普通 Paperclip 连接不派发有前置依赖的任务。详见[外部执行](../ACP-Studio/外部执行.md)。  
+Confirm the data scope, cost limits and shutdown procedure before enabling external workers. Standard Paperclip connections skip tasks with prerequisites. See the [integration notes in Chinese](../ACP-Studio/外部执行.md).
+
+## 数据与退出 · Data and shutdown
+
+默认数据目录为 `~/.acp-studio-2.8.3`。如需隔离试用，可在程序目录执行下方命令，指定全新的数据目录。按 Ctrl+C 退出。启动时绑定了另一个浏览器的情况下，请先停止原服务再重启。  
+The default data directory is `~/.acp-studio-2.8.3`. For a separate trial, run the command below from the application directory with a fresh data path. Stop with Ctrl+C. If another browser owns the session, stop and restart the server.
+
+```sh
+python3 -EsB acp.py --no-discovery --open --data ../trial-data
+```

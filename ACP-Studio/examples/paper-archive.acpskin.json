@@ -1,0 +1,70 @@
+{
+  "format": "acp.scene-skin",
+  "version": 1,
+  "id": "paper-archive",
+  "name": "浮光藏书室",
+  "description": "纸面书签、朱砂镶边与墨绿色圆钟。",
+  "room": "ink",
+  "fixtures": {
+    "leftExtra": 18,
+    "rightExtra": 18,
+    "sign": {
+      "style": "court",
+      "dx": -9,
+      "dy": 4,
+      "scale": 1.05,
+      "face": "#314d44",
+      "ink": "#f9f0cb",
+      "trim": "#e5bc79"
+    },
+    "clock": {
+      "style": "ink",
+      "dx": -7,
+      "dy": -5,
+      "scale": 0.94,
+      "trim": "#426253",
+      "ink": "#423527"
+    },
+    "progress": {
+      "style": "ink",
+      "dx": 9,
+      "dy": 2,
+      "scale": 0.94,
+      "trim": "#8e422e"
+    },
+    "post": {
+      "style": "ink",
+      "dx": 0.12,
+      "dy": -0.035,
+      "scale": 0.92,
+      "face": "#f8e6c9",
+      "ink": "#422c28"
+    },
+    "leadPost": {
+      "style": "court",
+      "dx": -0.14,
+      "dy": 0.025,
+      "face": "#793325",
+      "ink": "#fff4c8"
+    },
+    "compact": {
+      "leftExtra": 0,
+      "rightExtra": 0,
+      "sign": {
+        "dx": 0,
+        "dy": 1,
+        "scale": 1
+      },
+      "clock": {
+        "dx": 1,
+        "dy": 0,
+        "scale": 1
+      },
+      "progress": {
+        "dx": 0,
+        "dy": -1,
+        "scale": 1
+      }
+    }
+  }
+}

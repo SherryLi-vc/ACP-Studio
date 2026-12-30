@@ -1,0 +1,57 @@
+{
+  "format": "acp.scene-skin",
+  "version": 1,
+  "id": "cloud-station",
+  "name": "云端气象站",
+  "description": "云朵信标、黄铜天线与正在记录天气的小小观测员。",
+  "room": "grove",
+  "cast": "grove",
+  "window": "lagoon",
+  "leadColor": "#276267",
+  "model": {
+    "head": [
+      {"shape":"sphere","at":[0,0,0],"size":[1.69,1.41,1.38],"color":"#fff0cd"},
+      {"shape":"cylinder","at":[0,0.71,0],"size":[0.16,0.13,0.16],"color":"#385461"},
+      {"shape":"cylinder","at":[0,0.84,0],"size":[0.05,0.25,0.05],"color":"#ffb64d"},
+      {"shape":"sphere","at":[0,1.008,0],"size":[0.25,0.25,0.25],"color":"#ffb64d"},
+      {"shape":"sphere","at":[0,-0.018,0.302],"size":[1.535,1.079,0.98],"color":"#385461"},
+      {"shape":"sphere","at":[0,-0.015,0.355],"size":[1.484,1.032,0.966],"color":"#263946"},
+      {"shape":"cylinder","at":[-0.81,0,0],"size":[0.568,0.21,0.568],"color":"shirt","rotate":[0,0,90]},
+      {"shape":"cylinder","at":[-0.94,0,0],"size":[0.332,0.065,0.332],"color":"#ffb64d","rotate":[0,0,90]},
+      {"shape":"sphere","at":[-0.283,0.023,0.793],"size":[0.117,0.225,0.071],"color":"#b9f5e6","blink":true},
+      {"shape":"sphere","at":[-0.396,-0.123,0.742],"size":[0.123,0.048,0.064],"color":"#fa9380"},
+      {"shape":"sphere","at":[-0.047,-0.132,0.822],"size":[0.126,0.036,0.038],"color":"#b9f5e6","rotate":[0,0,-18]},
+      {"shape":"cylinder","at":[0.81,0,0],"size":[0.568,0.21,0.568],"color":"shirt","rotate":[0,0,90]},
+      {"shape":"cylinder","at":[0.94,0,0],"size":[0.332,0.065,0.332],"color":"#ffb64d","rotate":[0,0,90]},
+      {"shape":"sphere","at":[0.283,0.023,0.793],"size":[0.117,0.225,0.071],"color":"#b9f5e6","blink":true},
+      {"shape":"sphere","at":[0.396,-0.123,0.742],"size":[0.123,0.048,0.064],"color":"#fa9380"},
+      {"shape":"sphere","at":[0.047,-0.132,0.822],"size":[0.126,0.036,0.038],"color":"#b9f5e6","rotate":[0,0,18]}
+    ],
+    "body": [
+      {"shape":"sphere","at":[0,-0.021,0],"size":[1.02,1.012,0.898],"color":"shirt"},
+      {"shape":"cylinder","at":[0,0.286,0],"size":[1.034,0.158,1.034],"color":"#ece6ce"},
+      {"shape":"sphere","at":[0,0.063,0.452],"size":[0.257,0.257,0.102],"color":"#ffb64d"},
+      {"shape":"sphere","at":[0,0.063,0.504],"size":[0.18,0.18,0.043],"color":"#263946"},
+      {"shape":"sphere","at":[0,0.061,0.528],"size":[0.091,0.092,0.023],"color":"#b9f5e6"}
+    ],
+    "desk": [
+      {"shape":"cylinder","at":[0,0,0],"size":[0.399,0.044,0.399],"color":"#385461","rotate":[90,0,0]},
+      {"shape":"cylinder","at":[0,0,0.039],"size":[0.329,0.048,0.329],"color":"#ffb64d","rotate":[90,0,0]},
+      {"shape":"mesh","at":[0,0,0.067],"size":[0.24,0.24,0.015],"color":"#263946","vertices":[[0,0.5,0],[-0.4,0,0],[0.4,0,0],[0,-0.5,0],[0.4,0,0],[-0.4,0,0]]}
+    ],
+    "left": [
+      {"shape":"sphere","at":[-0.221,0.374,-0.149],"size":[0.83,0.83,0.16],"color":"#ffb64d"},
+      {"shape":"sphere","at":[0,0,0],"size":[1.43,0.425,0.356],"color":"#e7f1ee"},
+      {"shape":"sphere","at":[-0.185,0.173,0],"size":[0.635,0.586,0.367],"color":"#eef8f3"},
+      {"shape":"sphere","at":[0.208,0.098,0.058],"size":[0.486,0.459,0.356],"color":"#f5f8f3"}
+    ],
+    "right": [
+      {"shape":"sphere","at":[0,0,0],"size":[1.43,0.425,0.356],"color":"#e7f1ee"},
+      {"shape":"sphere","at":[-0.185,0.173,0],"size":[0.635,0.586,0.367],"color":"#eef8f3"},
+      {"shape":"sphere","at":[0.208,0.098,0.058],"size":[0.486,0.459,0.356],"color":"#f5f8f3"},
+      {"shape":"sphere","at":[-0.37,-0.409,0],"size":[0.127,0.209,0.127],"color":"#4d7e89","rotate":[0,0,-16]},
+      {"shape":"sphere","at":[0,-0.592,0],"size":[0.127,0.209,0.127],"color":"#4d7e89","rotate":[0,0,-16]},
+      {"shape":"sphere","at":[0.37,-0.409,0],"size":[0.127,0.209,0.127],"color":"#4d7e89","rotate":[0,0,-16]}
+    ]
+  }
+}

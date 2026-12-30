@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="acp-version" content="2.8.3">
+<title>ACP Studio 2.8.3 · 多智能体协作工作室</title>
+<link rel="icon" href="/room/icon.svg"><link rel="stylesheet" href="/ui.css">
+<link rel="preload" as="font" type="font/ttf" href="/fonts/NotoSerifSC.ttf" crossorigin>
+<link rel="stylesheet" href="/room/outlook.css">
+</head>
+<body data-home>
+<header class="top">
+<button class="wordmark text" id="brand" aria-label="ACP Studio 首页"><img src="/room/icon.svg" alt="">ACP Studio</button>
+<div class="picker"><select id="projects" aria-label="切换项目"><option value="home">打开项目</option></select><span data-icon="down"></span></div>
+<span class="grow"></span><span id="online"><i></i>仅本机</span>
+<button class="text" id="looks" aria-label="场景风格" title="场景风格" aria-haspopup="dialog"><span data-icon="palette"></span><span id="lookLabel">场景风格</span></button>
+<button class="text" id="guide"><span data-icon="book"></span>使用指南</button>
+<button id="create" class="primary"><span data-icon="plus"></span>新建项目</button>
+</header>
+<main id="cover">
+  <div class="intro">
+    <h1>多智能体<br>协作工作室</h1>
+    <p>给 Agent 分配任务，跟踪每一次交接。<br>在同一间办公室里，核对项目成果。</p>
+    <div class="line">
+      <button class="primary" id="start"><span data-icon="plus"></span>新建项目</button>
+      <button class="quiet" id="preview"><span data-icon="play"></span>查看演示</button>
+    </div>
+    <p id="connection" role="alert" hidden></p>
+  </div>
+  <div class="artboard"><canvas id="model" aria-hidden="true"></canvas></div>
+</main>
+<main id="desk">
+<section class="studio">
+<div class="line headline"><h1 id="title">协作办公室</h1><span id="tag" class="tag">演示</span><span class="grow"></span><button id="expand" class="text"><span data-icon="expand"></span>展开视图</button></div>
+<div class="canvas"><iframe title="协作办公室" id="room" allow="fullscreen"></iframe></div>
+<div class="legend"><span data-mark="running">工作</span><span data-mark="waiting">等待</span><span data-mark="idle">休息</span><span data-mark="unknown">未知</span><span class="grow"></span><span id="hint">点击工位查看任务</span></div>
+</section>
+<aside id="panel" aria-label="项目进展"></aside>
+</main>
+<dialog id="dialog" aria-label="工作室操作窗口"><button id="close" class="text" aria-label="关闭"><span data-icon="close"></span></button><div id="content"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script type="module" src="/ui.js"></script><script type="module" src="/room/hero.js"></script>
+</body></html>

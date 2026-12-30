@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "key": "catalog",
+  "project": {
+    "name": "藏品目录",
+    "goal": "让访客按名称搜索馆藏，找到藏品的陈列位置。",
+    "accept": "输入已有名称时显示对应展厅。清空搜索后恢复完整列表。",
+    "avoid": "不存在的藏品不能显示成有库存。",
+    "tasks": [
+      {"id": "records", "name": "目录", "task": "整理藏品名称和展厅编号"},
+      {"id": "search", "name": "检索", "task": "把检索结果接到目录页", "deps": ["records"]}
+    ]
+  },
+  "office": {
+    "sign": "MUSEUM",
+    "seats": {
+      "lead": {"name": "协调", "zone": "PLAN", "avatar": "bear"},
+      "records": {"zone": "DATA", "avatar": "penguin", "role": "编目"},
+      "search": {"zone": "WEB", "avatar": "cat", "role": "检索开发"},
+      "audit": {"name": "校验", "zone": "QA", "avatar": "koala"}
+    }
+  },
+  "resources": {"records": "lane-a", "search": "lane-b"},
+  "maxParallel": 2
+}

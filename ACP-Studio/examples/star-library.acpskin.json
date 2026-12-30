@@ -1,0 +1,14 @@
+{
+  "format": "acp.scene-skin",
+  "version": 1,
+  "id": "star-library",
+  "name": "星塔书房",
+  "description": "动物研究员在星塔书房记录湖畔的天气。",
+  "room": "meadow",
+  "cast": "grove",
+  "window": "lagoon",
+  "props": "meadow",
+  "lighting": "grove",
+  "leadColor": "#784140",
+  "teamColor": "#376672"
+}

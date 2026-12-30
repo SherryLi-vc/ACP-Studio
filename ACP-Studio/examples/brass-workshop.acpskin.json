@@ -1,0 +1,76 @@
+{
+  "format": "acp.scene-skin",
+  "version": 1,
+  "id": "brass-workshop",
+  "name": "黄铜工坊",
+  "description": "胡桃木桌牌、黄铜方钟与松绿色陶釉。",
+  "room": "grove",
+  "window": "forest",
+  "fixtures": {
+    "leftExtra": 24,
+    "rightExtra": 32,
+    "sign": {
+      "style": "studio",
+      "dx": -12,
+      "dy": 6,
+      "scale": 0.94,
+      "face": "#284247",
+      "ink": "#fff4d4",
+      "trim": "#e1b878"
+    },
+    "clock": {
+      "shape": "square",
+      "ticks": 4,
+      "dx": 10,
+      "dy": 2,
+      "scale": 1.06,
+      "trim": "#ae8154",
+      "face": "#fff0ca",
+      "ink": "#233c38"
+    },
+    "progress": {
+      "style": "grove",
+      "dx": 7,
+      "dy": -2,
+      "scale": 0.98,
+      "face": "#284247",
+      "ink": "#fff4d4",
+      "trim": "#e1b878"
+    },
+    "post": {
+      "style": "studio",
+      "dx": -0.14,
+      "dy": 0.02,
+      "dz": 0.03,
+      "scale": 0.92,
+      "face": "#573d31",
+      "ink": "#fff1d1",
+      "trim": "#d3ad72"
+    },
+    "leadPost": {
+      "style": "grove",
+      "dx": 0.18,
+      "dy": -0.02,
+      "face": "#163d38"
+    },
+    "compact": {
+      "leftExtra": 0,
+      "rightExtra": 0,
+      "sign": {
+        "dx": 0,
+        "dy": 1,
+        "scale": 1
+      },
+      "clock": {
+        "dx": 3,
+        "dy": 0,
+        "scale": 1
+      },
+      "progress": {
+        "dx": 0,
+        "dy": 0,
+        "scale": 1
+      }
+    }
+  }
+}
