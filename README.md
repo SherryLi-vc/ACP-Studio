@@ -1,24 +1,22 @@
 # ACP Studio
 
-**让多 Agent 项目的每一次交接都看得见。**  
-**See who has the work, who’s waiting, and what changed hands.**
+[![自动验证 · Verify ACP Studio](https://github.com/SherryLi-vc/ACP-Studio/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/SherryLi-vc/ACP-Studio/actions/workflows/verify.yml)
 
-[快速开始 · Quick start](#start)　/　[首次交付 · First delivery](docs/guide.md)　/　[九种场景 · Gallery](docs/gallery.md)　/　[安全 · Security](SECURITY.md)
+**面向多智能体协作与交付验收的本地虚拟办公室**<br>
+**A local virtual office for coordinating AI agents and reviewing deliverables**
 
-![三省六部中的七个演示工位 · Seven demo workstations in the Imperial Court](docs/images/court.jpg)
+ACP Studio 面向同时使用多个 AI 智能体和脚本的开发者。你可以在浏览器里查看每个工位的任务，打开交付文件，决定下一位能否使用这个版本。
 
-ACP Studio 是一款在本机运行的多 Agent 协作与交付工作台。你可以把已有的 Agent 和脚本放进同一间虚拟办公室，按依赖分配任务，查看谁在等谁，核对文件后再交给下一位。
+ACP Studio is for developers who work with multiple AI agents and scripts. From your browser, you can see each worker’s assignment, inspect the files they produced and decide whether the next worker can use that version.
 
-ACP Studio is a local workspace for coordinating AI agents and scripts. Bring your existing tools into one virtual office, assign work by dependency, and review the actual files before the next worker gets them.
-
-## 从任务到交付 · From task to delivery
-
-| 你想知道什么？ / What do you need to know? | 在工作室里看哪里？ / Where to look |
-| --- | --- |
-| 谁在等我？ / Who needs me? | 点击工位查看任务、等待原因和更新时间。<br>Click a desk to inspect the task, blocker and last update. |
-| 怎样算完成？ / What counts as done? | 在任务书中写下要求、预期值和正反例。<br>Define the expected values and passing and failing examples in the brief. |
-| 下游拿到了什么？ / What did the next worker receive? | 核对交付文件，允许下游使用，再从回放追踪交接。<br>Review the files, approve them for reuse, then trace the handoff in replay. |
-| 换个会话怎么继续？ / How do I resume in another session? | 打开项目会话，生成换窗交接单。<br>Open project sessions and prepare a handoff note for the next conversation. |
+- **工位状态 · Live status**：点击工位，查看当前任务、等待原因和更新时间。<br>
+  Select a desk to see the current task, what’s blocking it and when it last changed.
+- **验收标准 · Acceptance criteria**：在任务书中写明预期值，并给出应通过和应拒绝的样例。<br>
+  Define expected values in the brief and give examples that should pass or fail.
+- **依赖与返修 · Dependencies and revisions**：上游文件退回返修时，依赖它的任务会等待新版。<br>
+  When a file goes back for revision, dependent tasks wait for the new version.
+- **跨会话交接 · Session handoffs**：切换会话前，生成包含当前目标、任务依赖和未解决问题的交接单。<br>
+  Generate a handoff note with current goals, task dependencies and open questions before switching sessions.
 
 <a id="start"></a>
 ## 快速开始 · Quick start
@@ -37,6 +35,8 @@ Windows 可用 `py -3` 替换 `python3`。浏览器打开后点击 **查看演�
 On Windows, substitute `py -3` for `python3`. Choose **查看演示 (View demo) → 演示交接 (Run handoff)**. Stop the server with Ctrl+C.
 
 ## 同一支队伍，九种场景 · One team, nine settings
+
+![三省六部中的七个演示工位 · Seven demo workstations in the Imperial Court](docs/images/court.jpg)
 
 | 精灵伙伴 · Spirits | 像素田园 · Pixel Farm | 写实空间 · Waterfront |
 | --- | --- | --- |
