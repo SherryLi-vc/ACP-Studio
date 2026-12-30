@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id)
 export function skinMenu({scope,modal,notify}){
   function label(){
     const k=readLook(scope())
-    $('lookLabel').textContent=looks[k][0]
+    $('sceneName').textContent=$('lookLabel').textContent=looks[k][0]
     $('looks').title='场景风格 · '+looks[k][0]
   }
   function apply(k,save=true){
@@ -32,7 +32,7 @@ export function skinMenu({scope,modal,notify}){
     reloadSkins();reloadMotions()
     const current=readLook(scope())
     modal('<h2>场景风格</h2><div class="skin-tools"><span class="tiny">'+
-      (scope()==='home'?'默认皮肤 · 动画全局生效':'项目皮肤 · 动画全局生效')+'</span><span class="grow"></span>'+
+      (scope()==='home'?'首页场景':'当前项目')+'</span><span class="grow"></span>'+
       '<input type="file" id="skinFile" hidden accept=".json,application/json">'+
       '<button id="skinImport" class="text" title="选择 .acpskin.json 或 .acpmotion.json 文件">'+icon('import')+'导入皮肤或动画</button></div>'+
       '<div class="skin-shelf" id="animations"></div><div class="skin-shelf" id="mine"></div><div class="swatches" id="stockSkins"></div>')
@@ -94,6 +94,14 @@ export function skinMenu({scope,modal,notify}){
     $('content').querySelector('[data-look][aria-pressed=true]')?.focus({preventScroll:true})
     window.dispatchEvent(new Event('show-cast'))
   }
-  $('looks').onclick=show
+  function step(direction){
+    const keys=Object.keys(builtins)
+    const index=keys.indexOf(readLook('home'))
+    const from=index<0&&direction<0?0:index
+    apply(keys[(from+direction+keys.length)%keys.length])
+  }
+  $('prevScene').onclick=()=>step(-1)
+  $('nextScene').onclick=()=>step(1)
+  $('sceneList').onclick=$('looks').onclick=show
   return label
 }

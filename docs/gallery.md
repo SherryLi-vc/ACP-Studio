@@ -9,8 +9,8 @@ Ruby, the release engineer, walks over to Pixel, the interface designer, to chec
 
 ![精灵伙伴交接实录 · A handoff in the Spirit Greenhouse](images/handoff.gif)
 
-以上动图由本机演示连续截图加速合成。所有画面均来自模拟项目。点击右上角调色板切换风格，项目记录保持不变。点击下方图片可看原图。  
-The accelerated loop uses consecutive frames from a local demo. All scenes use simulated project data. The palette at the top right switches the view while preserving the project history. Click any still for full resolution.
+动图来自先前的 2.8.3 演示，工具栏外观以新截图为准。点项目顶部的调色板切换风格，任务记录不变。点图片可看原图。<br>
+The accelerated loop shows an earlier 2.8.3 demo. The stills below show the current controls with simulated data. The palette at the top right switches the view while preserving the project history. Click any still for full resolution.
 
 | 场景 · Scene | 场景 · Scene |
 | --- | --- |

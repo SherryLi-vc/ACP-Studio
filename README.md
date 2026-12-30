@@ -2,27 +2,26 @@
 
 [![自动验证 · Verify ACP Studio](https://github.com/SherryLi-vc/ACP-Studio/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/SherryLi-vc/ACP-Studio/actions/workflows/verify.yml)
 
-**面向多智能体协作与交付验收的本地虚拟办公室**<br>
-**A local virtual office for coordinating AI agents and reviewing deliverables**
+**用于给多个 AI 助手分工、检查文件的本地虚拟办公室**<br>
+A local virtual office for assigning tasks to AI agents and reviewing their files.
 
-ACP Studio 面向同时使用多个 AI 智能体和脚本的开发者。你可以在浏览器里查看每个工位的任务，打开交付文件，决定下一位能否使用这个版本。
+如果你同时用几个 AI 助手或脚本做一个项目，打开浏览器就能看见谁在做什么、谁在等你检查文件。<br>
+If you work with several AI agents or scripts, open the office in your browser to see who’s working and whose files need your review.
 
-ACP Studio is for developers who work with multiple AI agents and scripts. From your browser, you can see each worker’s assignment, inspect the files they produced and decide whether the next worker can use that version.
-
-- **工位状态 · Live status**：点击工位，查看当前任务、等待原因和更新时间。<br>
-  Select a desk to see the current task, what’s blocking it and when it last changed.
-- **验收标准 · Acceptance criteria**：在任务书中写明预期值，并给出应通过和应拒绝的样例。<br>
-  Define expected values in the brief and give examples that should pass or fail.
-- **依赖与返修 · Dependencies and revisions**：上游文件退回返修时，依赖它的任务会等待新版。<br>
-  When a file goes back for revision, dependent tasks wait for the new version.
-- **跨会话交接 · Session handoffs**：切换会话前，生成包含当前目标、任务依赖和未解决问题的交接单。<br>
-  Generate a handoff note with current goals, task dependencies and open questions before switching sessions.
+- **看进度 · Check progress**：点工位就能看任务、等待原因和更新时间。<br>
+  Select a desk to see the task, what’s holding it up and when it last changed.
+- **说清要求 · Set expectations**：给出一个合格的例子，再给一个应该退回的例子。<br>
+  Show what should pass and what should go back for another try.
+- **检查文件 · Review files**：确认后再交给下一位。文件退回修改时，用到它的任务会等新版。<br>
+  Approve files before handing them on. Dependent tasks wait for revisions.
+- **换个窗口继续 · Resume in another chat**：带上目标、任务顺序和没解决的问题。<br>
+  Take a handoff note with your goals, dependencies and open questions.
 
 <a id="start"></a>
 ## 快速开始 · Quick start
 
-需要 Python 3.9+ 和现代浏览器。本机演示只用 Python 标准库，无需模型密钥。界面为中文，[双语指南](docs/guide.md)列出按钮对照。  
-Use Python 3.9+ and a modern browser. The demo runs on the standard library without model credentials. The UI is in Chinese. The [bilingual guide](docs/guide.md) maps the controls to English.
+需要 Git、Python 3.9+ 和现代浏览器。本机演示只用 Python 标准库，无需模型密钥。界面为中文，[双语指南](docs/guide.md)列出按钮对照。<br>
+Use Git, Python 3.9+ and a modern browser. The demo runs on the standard library without model credentials. The UI is in Chinese. The [bilingual guide](docs/guide.md) maps the controls to English.
 
 ```sh
 git clone https://github.com/SherryLi-vc/ACP-Studio.git
@@ -34,18 +33,23 @@ python3 -EsB acp.py --no-discovery --open
 Windows 可用 `py -3` 替换 `python3`。浏览器打开后点击 **查看演示 → 演示交接**。按 Ctrl+C 停止服务。  
 On Windows, substitute `py -3` for `python3`. Choose **查看演示 (View demo) → 演示交接 (Run handoff)**. Stop the server with Ctrl+C.
 
-## 同一支队伍，九种场景 · One team, nine settings
+## 一起做个网页 · Build a page together
 
-![三省六部中的七个演示工位 · Seven demo workstations in the Imperial Court](docs/images/court.jpg)
+![读书会网页项目，左侧派发工作，右侧列出两份待检查的文件 · Book club demo with two deliveries ready for review](docs/images/book-club.jpg)
 
-| 精灵伙伴 · Spirits | 像素田园 · Pixel Farm | 写实空间 · Waterfront |
-| --- | --- | --- |
-| [![精灵伙伴 · Spirits](docs/images/ink.jpg)](docs/images/ink.jpg) | [![像素田园 · Pixel Farm](docs/images/pixel.jpg)](docs/images/pixel.jpg) | [![写实空间 · Waterfront](docs/images/studio.jpg)](docs/images/studio.jpg) |
+在「协作建站」里，两个本地程序分别写介绍、做样式。你检查两份文件后，第三个程序才会把它们拼成网页。<br>
+In the website example, two local programs write the copy and styles. A third assembles the page once you approve both files.
 
-[浏览全部九种场景和交接演示 → Browse all nine scenes and watch a handoff](docs/gallery.md)
+[跟着做一次 · Try the walkthrough](docs/guide.md)　/　[看九种办公室和交接动图 · See all nine offices and a handoff](docs/gallery.md)
 
-画面取自内置模拟项目。气泡里的型号与活动仅供演示。真实项目请分别核对运行记录、模型来源、验收结果和人工接收。  
-Screenshots use synthetic events. Model names and activity are illustrative. In a real project, check execution logs, model provenance, validation results and human acceptance separately.
+## 运行前须知 · Before you connect
+
+- 演示使用模拟成员。真实项目中，请另行核实模型来源、用量和费用。<br>
+  The demo uses simulated workers. Verify model identity, usage and costs separately for live projects.
+- 天气默认关闭。搜索城市或使用定位会把城市名或大致坐标发给 Open-Meteo。[免费接口仅限非商业使用](https://open-meteo.com/en/terms)。<br>
+  Weather is off by default. Enabling it sends a city query or rounded coordinates to Open-Meteo. [The free API is for non-commercial use only.](https://open-meteo.com/en/terms)
+- 项目和文件以明文保存在本机。请勿上传数据库、接入卡或真实项目的工作目录。<br>
+  Local project data is stored in plain text. Keep databases, access cards and working directories out of public repositories.
 
 ## 使用与开发 · Using and extending ACP Studio
 

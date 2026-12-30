@@ -20,5 +20,15 @@ dialog.outlook{margin:auto;max-width:calc(100vw - 32px);width:408px;background:#
 .outlook .wx-options button{justify-content:flex-start;white-space:normal;text-align:left;width:100%;margin-top:8px;font-size:14px}
 @media(max-width:1050px){.climate span{display:none}button.climate{padding:0;min-width:32px}}
 @media(max-width:520px){body[data-home] .top #guide{font-size:0;gap:0;padding:0}body:not([data-home]) .top #online{display:none}body:not([data-home]) .top .picker{max-width:32vw}.tools button.climate{min-width:24px}}
-@media(max-width:390px){body[data-home] .top .wordmark.text{font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){.outlook{transition:none}}
+.outlook .wx-privacy{font-size:14px;color:#374d45}
+.outlook button.wx-locate{background:#2e6253;min-height:44px}
+.outlook button.wx-close{min-width:40px}
+.outlook button:disabled{opacity:.6;cursor:progress}
+.outlook button:focus-visible,.outlook input:focus-visible{outline:2px solid #2e6253;outline-offset:2px}
+@media(max-width:420px){
+  dialog.outlook{padding:16px}
+  .outlook .wx-row{flex-wrap:wrap}
+  .outlook form.wx-row input{flex:1 1 120px}
+  .outlook button{padding-inline:8px}
+}

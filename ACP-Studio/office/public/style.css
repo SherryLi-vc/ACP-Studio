@@ -31,7 +31,7 @@ h1{font-size:20px;line-height:1;font-weight:760;letter-spacing:-.7px}
 .tools button,#close{width:39px;height:39px;border-radius:50%}
 .bar button,#close{transition:background .16s,color .16s,scale .15s}
 .bar button:hover,#close:hover{background:#e6efe6}
-.bar button:active,#close:active{scale:.94}
+.bar button:active,#close:active{scale:.98}
 #light{color:#df8a2d}
 #light svg{width:22px;height:22px;fill:#ffd475}
 .night #light{color:#526b58}
@@ -383,7 +383,7 @@ h1{max-width:22vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #body .stage-summary,#body .signal{border-radius:8px}
 #body .item:hover,.monitor-row:hover{color:var(--sage)}
 button{transition:background-color .15s,color .15s,scale .16s;touch-action:manipulation}
-button:active{scale:.97;transition-duration:65ms}
+button:active{scale:.98;transition-duration:65ms}
 @media(max-aspect-ratio:106/100){#panel{border-radius:16px 16px 0 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}button:active{scale:1}}
 .inside .brand>img,.inside .brand>h1,.inside .brand>i{display:none}
@@ -502,9 +502,9 @@ body .bubble.beside:is(:hover,:focus-visible) em{white-space:normal;overflow-wra
 .model-label{overflow-wrap:anywhere}
 
 /* In-room controls deliberately use the same curved profile as the speech labels. */
-header .bar,nav.bar{border-radius:32px;border-color:#324f4021}
+header .bar,nav.bar{border-radius:12px;border-color:#d9dfd4}
 header .bar{min-height:48px}
-header .bar button,nav.bar button,#live,#capacity,#tour{border-radius:24px}
+header .bar button,nav.bar button,#live,#capacity,#tour{border-radius:6px}
 nav.bar button[aria-pressed=true]:not(#toggle),#capacity[aria-pressed=true]{background:#2e6253;color:#fff}
 nav.bar button#toggle[aria-pressed=true]{color:#245a49}
 #capacity{margin-left:8px;gap:8px;font-size:14px;font-weight:650;color:#486454;padding:0 8px;min-height:32px}
@@ -596,3 +596,23 @@ body.ready:not(.no-webgl) .desk-post{padding:0;line-height:1;min-width:0}
 
 #fitNotice{position:absolute;z-index:4;bottom:72px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:8px 16px;border-radius:8px;background:#fff7e9;color:#694424;font-size:13px;pointer-events:none}
 .delivery #fitNotice{display:none}
+
+/* Keep camera targets fixed while the controls respond to touch. */
+nav.bar button[aria-pressed=true]:not(#toggle),#capacity[aria-pressed=true]{background:#e4eee7;color:#214b3c}
+nav.bar #tour{background:#2e6253;color:white}
+nav.bar #tour:hover{background:#234e43}
+nav.bar button:focus-visible,header button:focus-visible,#panel button:focus-visible{
+  outline:2px solid #2e6253;outline-offset:2px
+}
+body .bubble,body .bubble.beside{border-radius:10px}
+#body .latest{background:#f2f4ed;border-radius:8px}
+#body .machine h3{background:none;padding:8px 0}
+#body button:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:480px){
+  nav.bar{max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:thin}
+  nav.bar button{min-width:40px;flex-shrink:0;height:44px}
+  nav.bar button:focus-visible{outline-offset:-2px}
+}
+@media(prefers-reduced-motion:reduce){
+  button:active,.bar button:active,#close:active{scale:1}
+}

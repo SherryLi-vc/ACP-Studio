@@ -2,6 +2,11 @@
 
 [首页与启动命令 · Start here](../README.md#start) / [场景图集 · Gallery](gallery.md)
 
+![首页的左右箭头可切换办公室 · Use the arrows below the office to switch scenes](images/home.jpg)
+
+首页点办公室下方的箭头来回切换，点场景名查看全部样式。进入项目后，点顶部的调色板。<br>
+On the start screen, use the arrows to switch offices or select the scene name to see them all. Inside a project, use the palette at the top.
+
 ## 先看一次交接 · Follow a handoff
 
 点击 **查看演示**，找到正在等待的工位。点开成员，查看等待原因、信息来源和时间。点击 **演示交接**，跟随信件移动，再点 **全景** 回到团队视角。  
@@ -23,11 +28,11 @@ Three local programs run this exercise. No paid model service is needed.
 
 1. **新建项目 → 协作建站**。名称填写「周末读书会」，介绍填写「周六下午三点，带上你最近读完的一本书」。  
    **New project → Collaborative website.** Try “Weekend Book Club” and “Bring a book you just finished this Saturday at 3 pm.”
-2. **启动三席协作**。前两个工位分别生成内容和样式。  
-   **Start three workers.** One writes the content and another prepares the styling.
-3. **查看交付**。打开两份文件，确认活动信息和样式，再允许下游使用。第三个工位据此组装首页。  
+2. **开始合作建站**。前两个工位分别生成内容和样式。<br>
+   **Start building together.** One writes the content and another prepares the styling.
+3. **查看交付**。打开两份文件，检查活动信息和样式，再点「确认文件，允许下一步使用」。第三个程序会组装首页。<br>
    **View deliveries.** Inspect both files. Approve the copy and styles for downstream use so the third worker can assemble the page.
-4. 核对最后一份交付，下载并解压候选包，打开 `page/index.html`。检查时间、活动说明和页面样式。  
+4. 核对最后一份交付，点「下载试用版 ZIP」并解压，打开 `page/index.html`。检查时间、活动说明和页面样式。<br>
    Review the final delivery, download and extract the candidate, then open `page/index.html`. Check the time, description and layout.
 5. 如未生成首页，打开 **证据** 检查两份上游文件是否都已核对，再用 **回放** 查看领取和汇报顺序。  
    If the page is missing, open **证据 (Evidence)** to check both approvals. Use **回放 (Replay)** to trace claims and reports.

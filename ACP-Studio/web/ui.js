@@ -38,11 +38,12 @@ function modal(html){
   $('content').innerHTML=html
   if(!$('dialog').open)$('dialog').showModal()
   $('dialog').scrollTop=0
+  $('dialog').setAttribute('aria-label',$('content').querySelector('h2')?.textContent||'工作室')
 }
 function bind(id,fn){
   $(id).onclick=async e=>{
-    const el=e.currentTarget;el.disabled=true
-    try{await fn()}catch(err){notify(err.message)}finally{el.disabled=false}
+    const el=e.currentTarget;el.disabled=true;el.setAttribute('aria-busy','true')
+    try{await fn()}catch(err){notify(err.message)}finally{el.disabled=false;el.removeAttribute('aria-busy')}
   }
 }
 $('close').onclick=()=>$('dialog').close()
@@ -58,23 +59,23 @@ const input=k=>$(k).value.trim()
 function form(parent,mode='quick',drafts={},prior=null){
   const request=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
   const quick=mode==='quick',site=mode==='site'
-  parent.innerHTML='<h2>开始一个项目</h2><p>从一个能打开、能试用的版本开始。</p>'+
+  parent.innerHTML='<h2>新建项目</h2>'+
    (prior?'<div class="note">上阶段 · '+esc(prior.name)+' · v'+prior.version+'<br>只关联已接收候选。请另定目标、分工与素材。</div>':'<div class="switch">'+button('q','清单应用',quick?'on':'')+button('s','协作建站',site?'on':'')+button('c','自定义',mode==='custom'?'on':'')+'</div>')+
    field('nm','项目名称',quick?'周末出行清单':site?'山间陶艺工作室':'',0,32)+
    field('goal',quick?'用途说明':site?'首页介绍':'用户最后要能做什么',quick?'出门前，确认每件东西都带齐了。':site?'每周六下午，我们在工作室教手捏陶。第一次来，也能做一只自己喜欢的杯子。':'',site?4:2,600)+
-   (site?'<div class="note">内容与设计并行交付。你核对两份文件后，集成席会用它们生成可切换深浅色的首页。</div>':quick?field('items','初始事项 · 每行一项','准备身份证件\n给相机充电\n下载离线地图',3,1500):
+   (site?'<div class="note">先写介绍、做样式。你检查两份文件后，第三个程序会把它们拼成网页。网页可切换深浅色。</div>':quick?field('items','要带什么？每行写一项','准备身份证件\n给相机充电\n下载离线地图',3,1500):
    field('origin','用户原话 · 与目标相同时可留空','',2,600)+
    field('yes','怎样才算完成','',2,360)+field('no','哪些情况必须拒绝','',2,360)+
    '<label>每项验收要求<select id="assurance"><option value="review">缺少值比对时，必须记录正反例实测</option><option value="strict">每项须有比对规则或明确的验收约定</option></select></label>'+
-   '<h3>开发分工</h3><p class="tiny">每阶段 1–8 项，每项最多领取三次。前置项填目录名，多项用逗号隔开。同一执行人代号在本项目内串行排队。</p><div id="seats"></div>'+button('addseat',icon('plus')+'增加分工','text'))+
+   '<h3>开发分工</h3><p class="tiny">每次安排 1 到 8 项工作，每项最多领取三次。要等多项工作完成时，用逗号分开目录名。同一个人按顺序做。</p><div id="seats"></div>'+button('addseat',icon('plus')+'增加分工','text'))+
    (!quick&&!site&&runnerId?'<label><input id="auto" type="checkbox"> 允许本机执行器自动领取可用任务</label><p class="tiny">执行器摘要 '+runnerId.slice(0,16)+' · 最多同时 '+parallel+' 席</p>':'')+
-   '<p class="tiny">'+(quick||site?'本机程序生成独立网页，无需模型账号。':runnerId?'勾选将启动已配置的本机程序，请先确认权限及用量。':'生成任务卡后接入你的 Agent。不会自动调用付费模型。')+'</p>'+
-   button('go',(site?'启动三席协作':quick?'生成清单应用':'建立项目与任务卡')+icon('arrow'))
+   '<p class="tiny">'+(quick||site?'在这台电脑上生成网页，无需登录。':runnerId?'勾选将启动已配置的本机程序，请先确认权限及用量。':'生成任务卡后接入你的 Agent。不会自动调用付费模型。')+'</p>'+
+   button('go',(site?'开始合作建站':quick?'生成清单应用':'创建项目和任务')+icon('arrow'))
   if(!quick&&!site){
     function seat(name='',folder='',task='',deps='',actor=''){
       if($('seats').children.length>=8)return notify('本阶段已有八项分工。接收候选后可开下一阶段。')
       const el=document.createElement('div');el.className='step'
-      el.innerHTML='<div class="split"><label>开发席<input maxlength="16" value="'+esc(name)+'"></label><label>英文目录<input maxlength="24" value="'+esc(folder)+'"></label></div><label>任务说明<input maxlength="100" value="'+esc(task)+'"></label><label>前置项（可空）<input value="'+esc(deps)+'"></label><label>执行人代号 · 默认与目录相同<input maxlength="48" value="'+esc(actor)+'"></label><button class="text">移除</button>'
+      el.innerHTML='<div class="split"><label>岗位名称<input maxlength="16" value="'+esc(name)+'"></label><label>英文目录<input maxlength="24" value="'+esc(folder)+'"></label></div><label>任务说明<input maxlength="100" value="'+esc(task)+'"></label><label>先等谁完成？填对方的目录名，可留空<input value="'+esc(deps)+'"></label><label>执行人代号 · 默认与目录相同<input maxlength="48" value="'+esc(actor)+'"></label><button class="text">移除</button>'
       el.querySelector('button').onclick=()=>el.remove()
       $('seats').append(el)
     }
@@ -96,6 +97,30 @@ function form(parent,mode='quick',drafts={},prior=null){
     }
   }
   bind('go',async()=>{
+    const fields=[['nm','请填写项目名称。'],['goal',site?'请写一段首页介绍。':'请说说这个项目要做什么。']]
+    if(quick)fields.push(['items','请至少写一件要带的东西。'])
+    for(const [key,message] of fields){
+      if(input(key))continue
+      const control=$(key)
+      if(control.hasAttribute('aria-invalid')){
+        control.focus()
+        return
+      }
+      $('error')?.remove()
+      const error=document.createElement('span')
+      error.id=key+'Error';error.className='err';error.setAttribute('role','alert')
+      error.textContent=message
+      control.parentElement.after(error)
+      control.setAttribute('aria-invalid','true')
+      control.setAttribute('aria-describedby',error.id)
+      control.addEventListener('input',()=>{
+        error.remove()
+        control.removeAttribute('aria-invalid')
+        control.removeAttribute('aria-describedby')
+      },{once:true})
+      control.focus()
+      return
+    }
     const body={action:'create',request,name:input('nm'),goal:input('goal'),mode}
     if(site)body.preset='site'
     else if(quick)body.items=input('items').split('\n')
@@ -117,7 +142,12 @@ function form(parent,mode='quick',drafts={},prior=null){
     $('dialog').close();await list(r.id,since)
   })
 }
-function begin(){modal('');form($('content'));$('q').focus({preventScroll:true})}
+function begin(){
+  modal('')
+  form($('content'))
+  $('dialog').setAttribute('aria-label','新建项目')
+  $('q').focus({preventScroll:true})
+}
 $('create').onclick=$('start').onclick=begin
 $('preview').onclick=()=>select('demo')
 $('brand').onclick=()=>select('home')
@@ -128,7 +158,16 @@ function expand(on){
 }
 $('expand').onclick=()=>expand(!document.body.classList.contains('expanded'))
 const showInventory=()=>inventory({api,modal,esc})
-$('guide').onclick=()=>{modal('<h2>如何使用 ACP</h2><p class="tiny" id="release">ACP Studio '+esc(releaseVersion)+' · 构建 '+esc(releaseBuild.slice(0,12))+'</p>'+button('inventory','查看本机模型盘点','wide')+'<hr><h3>成员与模型</h3><p>气泡里可以看到成员、状态、模型和当前任务。模型由运行端上报，「预设」来自项目配置。点成员可以核对来源和时间。主控可用 cast.py 固定每个成员的形象，方法见 README.md。</p><h3>自定义场景皮肤</h3><p>把 SKIN.md 或 MOTION.md 交给 Agent。拿到皮肤或动画文件后，点「场景风格 → 导入皮肤或动画」。点击成员可播放手动动作。动画包在本浏览器的所有项目生效，点包名可停用。换设备时请重新导入原文件。</p><h3>窗外天气和季节</h3><p>点击顶部天气图标。允许使用当前位置，或输入城市名选择地区。每隔 15 分钟更新一次。点击「关闭并清除」可恢复默认窗景。位置选择仅保存在当前浏览器。</p><h3>先试一个小项目</h3><p>选「清单应用」填入事项。打开候选 ZIP 中的 index.html，试着勾选、刷新并提交空白项。试用结论由你记录。</p><h3>让自己的 Agent 开发</h3><p>「协作建站」可以试用三席程序并行生成和交接文件。新建自定义项目，写清目标、成功条件与反例，设定独立目录和前置项。对可领取的任务下载专属接入卡。在本机用 agent.py 领取和提交，核对结果后再开放下游。</p><h3>看懂运行证据</h3><p>演示页是合成团队。开发席由接入端心跳驱动，未收到信号时保留未知。领取、交回文件和模型身份分别判断。主控可用 --codex current 绑定当前 Codex 会话。未绑定时默认主控与监督是本机程序。派单、交接和汇报依据调度事件播放。</p><h3>范围与权限</h3><p>仅在可信本机运行。接入卡具有对应开发席的权限，请勿分享或提交到仓库。开发程序由你在命令行明确指定。暂停可阻止 ACP 接收旧结果，不能保证外部进程已停止。</p>');bind('inventory',showInventory)}
+$('guide').onclick=()=>{
+  modal('<h2>使用指南</h2><p class="tiny" id="release">ACP Studio '+esc(releaseVersion)+' · 构建 '+esc(releaseBuild.slice(0,12))+'</p>'+
+    '<h3>第一次来，先试做一张清单</h3><p>点「新建项目」，选「清单应用」，每行写一件事。生成后解压下载的文件，打开 index.html，试试勾选、刷新和提交空白项。最后记下试用结果。</p>'+
+    '<h3>看看谁在等你</h3><p>点工位查看成员在做什么、消息从哪里来、何时更新。演示里的人和任务都是模拟的。真实项目没收到消息时会显示「未知」。</p>'+
+    '<details><summary>一起做网页，或接入自己的 AI</summary><p>「协作建站」用三个本地程序做网页。你检查好内容和样式后，第三个程序才会拼出首页。</p><p>用自己的 AI 时，选「自定义」。写清目标、怎么检查、哪些结果不能通过、每个人用哪个文件夹和要等谁。下载各自的接入卡，用 agent.py 领取任务、提交文件。</p></details>'+
+    '<details><summary>换办公室、人物和天气</summary><p>首页点画面下方的箭头切换场景，点名字看全部。项目里点顶部调色板。自制场景和动作见 SKIN.md 和 MOTION.md。动作会在这个浏览器里的所有项目生效，点包名可停用，换设备需要重新导入。点成员可尝试动作。固定人物的方法见 README.md 中的 cast.py。</p><p>天气可以选城市或使用大致位置，每 15 分钟更新一次。点击「关闭并清除」恢复默认窗景。</p></details>'+
+    '<details><summary>模型和记录从哪里来？</summary><p>「预设」是项目里填的名字。实际型号由执行工具上报。领任务、交文件和核实型号是三件事。办公室按记录播放派单、交接和汇报。</p><p>默认由本机程序管理。用 --codex current 可连接当前获准的 Codex 会话。</p>'+button('inventory','查看这台电脑上的模型','wide')+'</details>'+
+    '<details><summary>保护项目和接入卡</summary><p>只在可信的电脑上运行。拿到接入卡的人能使用对应岗位的权限，别分享或上传。由你在命令行指定执行程序。暂停后工作室不再接收旧结果，外部程序是否停下仍要单独检查。</p></details>')
+  bind('inventory',showInventory)
+}
 let coverId='',coverReady=false,coverRequest=0
 window.addEventListener('cover-ready',()=>{coverReady=true;loadCover()})
 async function loadCover(){
@@ -263,7 +302,7 @@ function row(t,i,automatic){
   const ok=t.state==='ACCEPTED'
   return '<div class="task"><div class="line"><b class="num '+(ok?'ok':'')+'">'+(ok?icon('check'):i+1)+'</b><h3>'+esc(t.name)+'</h3><span class="grow"></span><span class="badge '+(ok?'':'amber')+'">'+state(t)+'</span></div>'+
     '<p>'+esc(t.task)+'</p><div class="tiny">'+(t.assignment?esc(t.assignment.model)+' · ':'')+esc(t.business)+' · '+esc(t.state==='READY'&&!t.ready?t.gate:t.fix&&t.fix.state!=='CLOSED'?'返修 · '+t.fix.reason:t.reason||(t.deps.length?'依赖 '+t.deps.join('、')+' · ':'')+t.level)+'</div><div class="line">'+
-    button('t'+i,t.result?'查看交付':t.state==='BLOCKED'?'处理阻断':automatic?'任务详情':'任务与接入','')+(t.turn?button('play'+i,icon('play')+'回放','text'):'')+'</div></div>'
+    button('t'+i,t.result?'查看交付':t.state==='BLOCKED'?'查看原因':automatic?'任务详情':'任务与接入','')+(t.turn?button('play'+i,icon('play')+'回放','text'):'')+'</div></div>'
 }
 function render(p){
   if(p.dispatch||p.detached)for(const t of p.tasks){
@@ -277,8 +316,8 @@ function render(p){
   const panel=$('panel'),y=panel.scrollTop,focused=panel.contains(document.activeElement)?document.activeElement.id:''
   const needsBrief=p.preparing||p.pendingCriteria.length>0
   const canEnable=!p.backend&&!p.dispatch&&!p.detached&&!needsBrief&&p.phase==='active'&&runnerId&&p.id===profileId&&!p.runner&&!p.total&&p.phase==='active'&&p.tasks.every(t=>!t.bound)
-  const summary=p.backend&&!p.candidate?'':p.candidate?'<div class="note"><b>'+(p.backend?'历史候选 · '+new Date(Math.max(...p.tasks.map(t=>t.release?.at||t.result.at))).toLocaleString():p.review?'已记录人工试用':'候选已生成')+'</b><p>'+(p.backend?(p.review?.asOf?'试用快照 · '+new Date(p.review.asOf).toLocaleString()+' · 核对修订 '+p.review.checkRevision+' · 来源策略 '+esc(p.review.policy.slice(0,12))+' · 无发布授权。使用前须在执行平台重新核准。':'可离线核查。记录试用前后将复核外部证据，仅保存历史快照。'):p.review?'仅本机人工记录，未自动发布。':p.runner===siteId?'下载并解压，打开 page/index.html 试用。':'构建结果一致。请下载后实际试用。')+'</p></div>'+button('download',icon('download')+'下载候选 ZIP')+
-     (p.review?'':'<div class="separator"></div>'+button('accept',p.backend?'复核并记录试用快照':'记录试用结果','wide')):p.phase==='paused'?'<div class="note">已暂停。原来的任务不能再提交，请确认外部进程已经停止。</div>':p.dispatch||p.detached?'<div class="note">'+(p.detached?'请用原模型池和执行器重新接入。':p.dispatch.active?'按依赖和可用通道补位，交付核对后开放下游。':'按任务书核对能力和路由，实测通过后可授权。')+'</div>':p.runner?'<div class="note">'+([runnerId,siteId].includes(p.runner)?'本机执行器按依赖领取。请先核对交付，下游才会启动。':'原执行器未连接，请用同一版本重新启动。')+'</div>':p.mode==='custom'?'<div class="note">点「任务与接入」下载接入卡。你核对交付后，下一席才能领取。</div>':''
+  const summary=p.backend&&!p.candidate?'':p.candidate?'<div class="note"><b>'+(p.backend?'历史候选 · '+new Date(Math.max(...p.tasks.map(t=>t.release?.at||t.result.at))).toLocaleString():p.review?'已记录人工试用':'文件已打包')+'</b><p>'+(p.backend?(p.review?.asOf?'试用快照 · '+new Date(p.review.asOf).toLocaleString()+' · 核对修订 '+p.review.checkRevision+' · 来源策略 '+esc(p.review.policy.slice(0,12))+' · 无发布授权。使用前须在执行平台重新核准。':'可离线核查。记录试用前后将复核外部证据，仅保存历史快照。'):p.review?'仅本机人工记录，未自动发布。':p.runner===siteId?'下载并解压，打开 page/index.html 试用。':'构建结果一致。请下载后实际试用。')+'</p></div>'+button('download',icon('download')+'下载试用版 ZIP')+
+     (p.review?'':'<div class="separator"></div>'+button('accept',p.backend?'复核并记录试用快照':'记录试用结果','wide')):p.phase==='paused'?'<div class="note">已暂停。原来的任务不能再提交，请确认外部进程已经停止。</div>':p.dispatch||p.detached?'<div class="note">'+(p.detached?'请用原模型池和执行器重新接入。':p.dispatch.active?'按依赖和可用通道补位，交付核对后开放下游。':'按任务书核对能力和路由，实测通过后可授权。')+'</div>':p.runner?'<div class="note">'+([runnerId,siteId].includes(p.runner)?'先检查已交的文件。确认后，下一步才会开始。':'原执行器未连接，请用同一版本重新启动。')+'</div>':p.mode==='custom'?'<div class="note">点「任务与接入」下载接入卡。你核对交付后，下一席才能领取。</div>':''
   const custom=p.mode==='custom'&&p.runner!==siteId
   const alert=p.tasks.find(t=>!t.remaining&&['BLOCKED','READY'].includes(t.state))
   const plan=custom?button('plan','协作与决策<span class="badge">'+(p.requests.length?p.requests.length+' 待回应':Object.keys(p.decisions).length+' 条约定')+'</span>'+icon('arrow'),'wide'):''
@@ -288,7 +327,7 @@ function render(p){
   const obligations=p.tasks.flatMap(t=>Object.values(t.requirements||{}))
   const coverage=obligations.length?' · '+obligations.filter(r=>r.covered).length+' / '+obligations.length+' 项要求已关联方法':''
   const scope=p.assurance?'<p class="tiny">'+(p.assurance==='strict'?'逐项验证':'允许人工复核')+' · '+p.tasks.filter(t=>['comparison','probe'].includes(t.facts.coverage)).length+' / '+p.tasks.length+' 席已配置比对或入口验证'+coverage+'</p>':custom?'<p class="tiny">旧版任务书 · 未强制逐项确认与实测记录</p>':''
-  panel.innerHTML='<div class="line"><h2>项目进展</h2><span class="grow"></span>'+button('proof',icon('proof')+'证据','text')+'</div><p>'+esc(p.goal)+'</p><div class="line"><b>已核对的分工</b><span class="grow"></span>'+n+' / '+p.tasks.length+'</div><div class="progress"><div style="width:'+n/p.tasks.length*100+'%"></div></div>'+scope+workspaceButtons+plan+(ended?'<p>计划已终止，记录仅供查阅。</p>':info)+
+  panel.innerHTML='<div class="line"><h2>项目进展</h2><span class="grow"></span>'+button('proof',icon('proof')+'证据','text')+'</div><p>'+esc(p.goal)+'</p><div class="line"><b>已检查的任务</b><span class="grow"></span>'+n+' / '+p.tasks.length+'</div><div class="progress"><div style="width:'+n/p.tasks.length*100+'%"></div></div>'+scope+workspaceButtons+plan+(ended?'<p>计划已终止，记录仅供查阅。</p>':info)+
    (!ended&&alert?'<div class="note fail">'+esc(alert.name)+' 已达上限。请复盘后终止原计划，另立分工。</div>':'')+
    (p.phase==='accepted'&&!p.backend?button('nextStage','开启下一阶段','wide'):'')+
    (p.backend?'<section class="backend"><div class="line"><b>'+esc(p.backend.name)+'</b><span class="grow"></span>'+esc(!p.backend.online?'等待连接':p.backend.active?'已授权':'仅观察')+'</div>'+
@@ -401,7 +440,7 @@ async function inspect(p,t){
       (t.proof?.controls?'<p>已核对样本 '+t.proof.controls.length+' 项'+(t.proof.reason?' · '+esc(t.proof.reason):'')+'</p>':'')+
       (t.proof?.cases?Object.entries(t.proof.cases).map(([k,v])=>'<p>'+({positive:'正例',negative:'反例',changed:'改变输入'})[k]+' · 预期 '+esc(v.expected)+' · 实际 '+esc(v.actual)+'</p>').join(''):'')+
       (t.state==='SUBMITTED'&&active?button('verifyEntry','运行已授权验证器','wide'):''):''
-  modal('<h2>'+esc(t.name)+' · '+state(t)+'</h2><p>'+esc(t.task)+'</p><div class="note">'+(p.mode==='quick'?'本机程序':('交付目录 '+esc(t.scope)+'/'))+' · 执行轮次 '+t.turn+' 次<br>前置项 '+esc(t.deps.join('、')||'无')+'</div>'+
+  modal('<h2>'+esc(t.name)+' · '+state(t)+'</h2><p>'+esc(t.task)+'</p><div class="note">'+(p.mode==='quick'?'本机程序':('交付目录 '+esc(t.scope)+'/'))+' · 已执行 '+t.turn+' 次<br>需先完成 '+esc(t.deps.join('、')||'无')+'</div>'+
    (p.assurance?'<p>执行人 '+esc(t.assignee)+' · 资源 '+esc(t.resource)+'</p>'+facts(t)+
      (t.criteria?'<h3>确认过的标准</h3><p>正例 · '+esc(t.criteria.positive)+'<br>反例 · '+esc(t.criteria.negative)+'</p>':'<p>等待确认任务书。</p>')+
      (t.observation?'<h3>本机人工复核</h3><p>'+esc(t.observation.positive)+'<br>'+esc(t.observation.negative)+'</p>':''):'')+
@@ -412,7 +451,7 @@ async function inspect(p,t){
    (res&&p.mode==='custom'?'<div class="note'+(ready?'':' fail')+'">'+(t.missingFiles?.length?'<p>缺少必需文件 · '+esc(t.missingFiles.join('、'))+'</p>':'')+(checks||probe?'<b>验收依据</b>'+checks+probe:'业务未独立验证，请实际试用并核对。')+'</div>':'')+
    (t.fix?'<h3>返修记录</h3><p>'+esc(t.fix.reason)+'</p><pre>原文件 '+esc(t.fix.previous)+'</pre><p>'+esc(({OPEN:'等待原席领取',CLAIMED:'已领取返修',RECHECK:'已交回，等待复验',CLOSED:'已关闭 · '+t.fix.evidence})[t.fix.state])+'</p>':'')+
    (res?'<h3>提交记录</h3><p>'+esc(res.origin)+'<br>'+esc(res.test)+'</p><pre>'+esc(res.hash)+(res.process?'\n进程 '+res.process.pid+' · 退出 '+res.process.exit+'\n执行器 '+esc(res.process.adapter):'')+'</pre><div id="files"></div>'+
-      (active&&ready&&t.state==='SUBMITTED'?'<p>请核实文件和自测声明，确认用于下游。此处不会执行提交的代码。</p>'+reviews.map((k,i)=>field('reviewer'+i,esc(k)+' · 请填写指定核对人 '+esc(p.decisions[k].reviewer),'',0,48)+field('pos'+i,'正例实测','',2,240)+field('neg'+i,'反例实测','',2,240)).join('')+(manual?'<p>本项缺少值比对或入口验证。请记录实际操作和观察结果，不能代替独立审批。</p>'+field('seenYes','正例实测','',2,240)+field('seenNo','反例实测','',2,240):'')+t.pending.map((f,i)=>field('evidence'+i,'复验 · '+esc(f.reason),'',2,240)).join('')+button('pass','允许下游使用'):'')+
+      (active&&ready&&t.state==='SUBMITTED'?'<p>点开文件名，看看内容和检查结果。确认后，下一步就能使用这些文件。这里不会运行文件里的代码。</p>'+reviews.map((k,i)=>field('reviewer'+i,esc(k)+' · 请填写指定核对人 '+esc(p.decisions[k].reviewer),'',0,48)+field('pos'+i,'正例实测','',2,240)+field('neg'+i,'反例实测','',2,240)).join('')+(manual?'<p>本项缺少值比对或入口验证。请记录实际操作和观察结果，不能代替独立审批。</p>'+field('seenYes','正例实测','',2,240)+field('seenNo','反例实测','',2,240):'')+t.pending.map((f,i)=>field('evidence'+i,'复验 · '+esc(f.reason),'',2,240)).join('')+button('pass','确认文件，允许下一步使用'):'')+
       (p.mode==='custom'&&p.runner!==siteId&&['active','review'].includes(p.phase)?field('reason','纠偏意见 · 只退回受影响的分工','',2,200)+button('reject','退回原席','danger wide'):''):
     canGet?'<h3>连接这个开发席</h3><p>把卡放在已授权的本机目录。仅交给这一席，切勿上传。重新生成后旧卡失效。请在 ACP 目录执行。</p>'+button('grant',t.bound?'重新生成接入卡':'下载接入卡')+'<pre>python3 -B agent.py 卡文件路径 pull\n'+(t.subscribed.length?'python3 -B agent.py 卡文件路径 adopt\n':'')+'python3 -B agent.py 卡文件路径 submit "自测结果和未测项"</pre><p>从任务卡读取目标，只把交付文件放进新建的 output 目录。也可以使用 run 模式连接已批准的本机程序。</p>':
     '<p>'+esc(t.reason||(t.state==='READY'&&!t.ready?t.gate||'正在等前置文件通过核对。':t.state==='RUNNING'?'程序正在执行，完成后会在这里交回文件。':'暂时无法领取，请检查权限、暂停状态和剩余次数。'))+'</p>')+

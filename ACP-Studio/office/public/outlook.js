@@ -36,11 +36,12 @@ export function weatherControl(before,compact=false){
   dlg.setAttribute('aria-label','窗外天气')
   dlg.innerHTML=`<div class="wx-row"><h2>窗外天气</h2><button type="button" class="wx-close" aria-label="关闭天气窗口">×</button></div>
     <p class="wx-read"></p><p class="wx-error" role="status"></p>
+    <p class="wx-privacy">天气由 <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> 提供，免费接口仅限非商业使用。搜索会发送城市名，定位会发送大致坐标。</p>
     <button type="button" class="wx-locate">使用当前位置</button>
     <form class="wx-row"><input type="search" aria-label="城市名" required minlength="2" maxlength="48" placeholder="输入城市名" autocomplete="off"><button>搜索城市</button></form>
     <div class="wx-options"></div>
-    <p class="wx-note">启用后每 15 分钟更新。浏览器仅向 <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> 发送搜索词或取整到 0.1° 的坐标。大致位置和天气保存在本浏览器。天气为模型估算，季节按当地月份和纬度推算。</p>
-    <div class="wx-row"><a href="https://open-meteo.com/en/terms" rel="noreferrer" target="_blank">免费服务限非商业使用</a><button class="wx-stop" type="button">关闭并清除</button></div>`
+    <p class="wx-note">每 15 分钟更新一次。坐标取到小数点后一位。大致位置和天气保存在这个浏览器里。季节按月份和纬度推算。</p>
+    <div class="wx-row"><a href="https://open-meteo.com/en/terms" rel="noreferrer" target="_blank">查看使用条款</a><button class="wx-stop" type="button">关闭并清除</button></div>`
   document.body.append(dlg)
   const find=s=>dlg.querySelector(s),msg=find('.wx-error'),choices=find('.wx-options')
   let state=stored(),active,attempt=0,revision=0
