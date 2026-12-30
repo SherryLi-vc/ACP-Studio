@@ -8,6 +8,16 @@ A local virtual office for assigning tasks to AI agents and reviewing their file
 如果你同时用几个 AI 助手或脚本做一个项目，打开浏览器就能看见谁在做什么、谁在等你检查文件。<br>
 If you work with several AI agents or scripts, open the office in your browser to see who’s working and whose files need your review.
 
+在[九种办公室](#scenes)里，同一次交接有不同的样子。像素田园里，测试员把文件送到 Ruby 的桌前。<br>
+The same handoff plays out across [nine office styles](#scenes). In Pixel Farm, the tester carries a file to Ruby’s desk.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/pixel.jpg">
+    <img src="docs/images/delivery.gif" alt="像素田园演示，测试员起身、递信给 Ruby，再回到座位 · The tester walks to Ruby, hands over the file and returns to work">
+  </picture>
+</p>
+
 - **看进度 · Check progress**：点工位就能看任务、等待原因和更新时间。<br>
   Select a desk to see the task, what’s holding it up and when it last changed.
 - **说清要求 · Set expectations**：给出一个合格的例子，再给一个应该退回的例子。<br>
@@ -33,6 +43,29 @@ python3 -EsB acp.py --no-discovery --open
 Windows 可用 `py -3` 替换 `python3`。浏览器打开后点击 **查看演示 → 演示交接**。按 Ctrl+C 停止服务。  
 On Windows, substitute `py -3` for `python3`. Choose **查看演示 (View demo) → 演示交接 (Run handoff)**. Stop the server with Ctrl+C.
 
+<a id="scenes"></a>
+## 九种场景皮肤 · Nine office styles
+
+首页点办公室下方的左右箭头就能换场景，点名字可以一次看全。进入项目后，点顶部的调色板。换个场景，任务和进度都保留。<br>
+Use the arrows below the office to try a different look, or select the scene name to see all nine. Inside a project, open the palette in the top bar. Your tasks and progress stay in place.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/home.jpg">
+    <img src="docs/images/scenes.gif" alt="实拍首页依次切换九种办公室 · All nine offices shown in turn on the start screen">
+  </picture>
+</p>
+
+| 可爱动物 · Animal Office | 像素田园 · Pixel Farm | 精灵伙伴 · Spirit Greenhouse |
+| :--- | :--- | :--- |
+| [![可爱动物 · Animal Office](docs/images/grove.jpg)](docs/images/grove.jpg)<br>小动物围坐在浅木桌前。<br>Animal coworkers at pale wooden desks. | [![像素田园 · Pixel Farm](docs/images/pixel.jpg)](docs/images/pixel.jpg)<br>窗外是农田，文件装进像素信封。<br>Farm views and pixel envelopes. | [![精灵伙伴 · Spirit Greenhouse](docs/images/ink.jpg)](docs/images/ink.jpg)<br>小精灵在水彩温室里工作。<br>Little spirits in a watercolor greenhouse. |
+| **三省六部 · Imperial Court** | **魔法学院 · Magic Academy** | **日式动漫 · Anime Studio** |
+| [![三省六部 · Imperial Court](docs/images/court.jpg)](docs/images/court.jpg)<br>工位变官署，文件变卷轴。<br>Departments and sealed scrolls. | [![魔法学院 · Magic Academy](docs/images/meadow.jpg)](docs/images/meadow.jpg)<br>巫师在尖拱窗下开会。<br>Wizards meet beneath arched windows. | [![日式动漫 · Anime Studio](docs/images/anime.jpg)](docs/images/anime.jpg)<br>斜窗、粉色画室和动漫人物。<br>Anime coworkers in a pink city loft. |
+| **积木小人 · Brick Workshop** | **写实空间 · Waterfront Office** | **火柴人 · Stick Figures** |
+| [![积木小人 · Brick Workshop](docs/images/toy.jpg)](docs/images/toy.jpg)<br>积木小人用钳形手传递文件。<br>Brick figures pass files with claw hands. | [![写实空间 · Waterfront Office](docs/images/studio.jpg)](docs/images/studio.jpg)<br>落地窗外就是河岸和城市。<br>Life-sized figures overlooking the waterfront. | [![火柴人 · Stick Figures](docs/images/orbit.jpg)](docs/images/orbit.jpg)<br>几笔线条，画出表情和动作。<br>Faces and gestures drawn in a few strokes. |
+
+[看大图和精灵对话动图 · Full gallery and animated conversation](docs/gallery.md)　/　[试试自定义皮肤 · Try a custom skin](ACP-Studio/examples/star-library.acpskin.json)
+
 ## 一起做个网页 · Build a page together
 
 ![读书会网页项目，左侧派发工作，右侧列出两份待检查的文件 · Book club demo with two deliveries ready for review](docs/images/book-club.jpg)
@@ -40,7 +73,7 @@ On Windows, substitute `py -3` for `python3`. Choose **查看演示 (View demo) 
 在「协作建站」里，两个本地程序分别写介绍、做样式。你检查两份文件后，第三个程序才会把它们拼成网页。<br>
 In the website example, two local programs write the copy and styles. A third assembles the page once you approve both files.
 
-[跟着做一次 · Try the walkthrough](docs/guide.md)　/　[看九种办公室和交接动图 · See all nine offices and a handoff](docs/gallery.md)
+[跟着做一次 · Try the walkthrough](docs/guide.md)
 
 ## 运行前须知 · Before you connect
 
