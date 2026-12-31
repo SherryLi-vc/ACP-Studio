@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 import {installMotion,parseMotion,motionFormat} from './motion.js'
 import {inspectLayout,diagnostic} from './placement.js'
 import {maxBytes,parseSkin} from './skin.js'
@@ -6,11 +7,11 @@ import {installSkin,reloadSkins,entries,skinId} from './layout.js'
 
 // The same import path is used in Studio and in standalone Office.
 export async function importSkin(file,active=()=>true){
-  if(file.size>maxBytes)throw Error('皮肤文件不能超过 512 KiB。')
-  if(!file.name.endsWith('.json'))throw Error('请选择 .acpskin.json 或 .acpmotion.json 文件。')
+  if(file.size>maxBytes)throw Error(tr('皮肤文件不能超过 512 KiB。','Skin files cannot exceed 512 KiB.'))
+  if(!file.name.endsWith('.json'))throw Error(tr('请选择 .acpskin.json 或 .acpmotion.json 文件。','Choose an .acpskin.json or .acpmotion.json file.'))
   const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
   let kind
-  try{kind=JSON.parse(text)?.format}catch{throw Error('文件不是有效的 JSON。')}
+  try{kind=JSON.parse(text)?.format}catch{throw Error(tr('文件不是有效的 JSON。','Invalid JSON file.'))}
   if(kind===motionFormat){
     const data=parseMotion(text)
     if(active()&&installMotion(data))return {motion:data}
@@ -33,6 +34,6 @@ export async function importSkin(file,active=()=>true){
   reloadSkins()
   const id=skinId(d),prior=entries.get(id)
   if(prior&&JSON.stringify(prior)===JSON.stringify(d))return id
-  if(prior&&!confirm('用「'+d.name+'」更新「'+prior.name+'」？使用此皮肤的项目会一起更新。'))return
+  if(prior&&!confirm(tr('用「','Use “')+d.name+tr('」更新「','” to update “')+prior.name+tr('」？使用此皮肤的项目会一起更新。','”? This updates all projects using this skin.')))return
   return installSkin(d,prior)
 }

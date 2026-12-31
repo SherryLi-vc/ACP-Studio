@@ -21,6 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
+import {t as tr,locale} from './i18n.js'
 
 // packages/client-runtime/src/state/threadStatus.ts L45–87 · type annotations removed
 export function hasUnseenCompletion(thread                             )          {
@@ -311,8 +312,8 @@ export function groupHandoffs(rows,seats={}){
     const record=records.length===1?records[0]:null
     const reviewed=record?.state==='reviewed'
     const latest=events.at(-1)
-    const status=reviewed?'已做技术复核':record?.state==='received'?'收到结果，待复核':
-      reply?'已有结果':sent.length?'看到发出记录':'有往来记录'
+    const status=reviewed?tr('已做技术复核','Technical review complete'):record?.state==='received'?tr('收到结果，待复核','Received, awaiting review'):
+      reply?tr('已有结果','Result available'):sent.length?tr('看到发出记录','Sent'):tr('有往来记录','Activity recorded')
     out.push({ref,events,pair,reply,record,reviewed,latest,status})
   }
   return out.sort((a,b)=>b.latest.at-a.latest.at)
@@ -340,7 +341,7 @@ export function deliveryInbox({trigger,name,stamp,replay}){
   function badge(){
     const n=groups.filter(fresh).length
     trigger.classList.toggle('has-news',n>0)
-    trigger.title=n?'有 '+n+' 项新回复，点「按任务」查看':'查看对话与交接'
+    trigger.title=n?tr('有 ','New replies · ')+n+tr(' 项新回复，点「按任务」查看',' · Open By task'):tr('查看对话与交接','View messages and handoffs')
   }
   function update(rows,seats){
     groups=groupHandoffs(rows,seats)
@@ -357,7 +358,7 @@ export function deliveryInbox({trigger,name,stamp,replay}){
     return el
   }
   function items(){
-    if(!groups.length)return [element('p','note','还没有带任务编号的交接，单条消息保留在「全部」。')]
+    if(!groups.length)return [element('p','note',tr('还没有带任务编号的交接，单条消息保留在「全部」。','No handoffs with a task ID yet. Individual messages are under All.'))]
     return groups.map(g=>{
       const block=element('details','item thread')
       const head=element('summary','')
@@ -368,15 +369,15 @@ export function deliveryInbox({trigger,name,stamp,replay}){
         block.classList.remove('unread')
         badge()
       }
-      status.textContent=(fresh(g)?'新回复 · ':'')+g.status
+      status.textContent=(fresh(g)?tr('新回复 · ','New reply · '):'')+g.status
       block.classList.toggle('unread',fresh(g))
       const owners=[...new Set(g.events.flatMap(e=>[name(e.src),name(e.dst)]))]
       head.append(element('h3','',abbreviateOrchestrationText(g.record?.plain||owners.join(' / '))),status,
-        element('small','',g.ref+' · '+progressNoteClock(g.latest.at,Date.now(),'zh-CN')))
+        element('small','',g.ref+' · '+progressNoteClock(g.latest.at,Date.now(),locale)))
       block.append(head)
       if(g.pair){
         const series=visitSeries(g)
-        const btn=element('button','roundtrip',series.length>2?'回放全过程 · '+series.length+' 步':'回放往返 · '+name(g.pair[0].src)+' ⇄ '+name(g.pair[0].dst))
+        const btn=element('button','roundtrip',series.length>2?tr('回放全过程 · ','Replay · ')+series.length+tr(' 步',' steps'):tr('回放往返 · ','Replay · ')+name(g.pair[0].src)+' ⇄ '+name(g.pair[0].dst))
         btn.onclick=()=>replay(...series)
         block.append(btn)
       }
@@ -384,8 +385,8 @@ export function deliveryInbox({trigger,name,stamp,replay}){
         const item=element('section','step')
         const action=element('button','watch',name(e.src)+' → '+name(e.dst))
         action.onclick=()=>replay(e)
-        const what=({dispatch:'派单',report:'汇报',message:'对话',handoff:'交接'}[e.type])
-        item.append(action,element('small','',stamp(e.at)+' · '+what+(e.partial?'节选':'')),element('p','',e.text))
+        const what=({dispatch:tr('派单','Assignment'),report:tr('汇报','Report'),message:tr('对话','Message'),handoff:tr('交接','Handoff')}[e.type])
+        item.append(action,element('small','',stamp(e.at)+' · '+what+(e.partial?tr('节选',' (excerpt)'):'')),element('p','',e.text))
         block.append(item)
       }
       block.open=expanded.has(g.ref)
@@ -413,6 +414,6 @@ export function attentionLine(rows){
     else if(facts.categories.includes('input'))need.push(name)
     else if(facts.requiresAction)blocked.push(name)
   }
-  return [[need,'在等人回复'],[expired,'的状态已过期'],[blocked,'的状态还无法确认']]
-    .filter(([names])=>names.length).map(([names,why])=>names.join('、')+why+'。').join('')
+  return [[need,tr('在等人回复',' — waiting for a reply')],[expired,tr('的状态已过期',' — status out of date')],[blocked,tr('的状态还无法确认',' — status unknown')]]
+    .filter(([names])=>names.length).map(([names,why])=>names.join(tr('、',', '))+why+tr('。','. ')).join('')
 }

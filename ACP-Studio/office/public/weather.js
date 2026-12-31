@@ -1,10 +1,11 @@
+import {t as tr} from './i18n.js'
 // Local to this browser origin. Deliberately independent of projects, credentials and events.
 export const preference='acp.outlook.v1'
 export const maxAge=60*60*1000,interval=15*60*1000
-const names={clear:'晴',cloud:'多云',overcast:'阴',mist:'雾',rain:'雨',snow:'雪',storm:'雷雨'}
-const seasons={spring:'春',summer:'夏',autumn:'秋',winter:'冬',tropic:'热带'}
+const names={clear:tr('晴','Clear'),cloud:tr('多云','Cloudy'),overcast:tr('阴','Overcast'),mist:tr('雾','Fog'),rain:tr('雨','Rain'),snow:tr('雪','Snow'),storm:tr('雷雨','Storm')}
+const seasons={spring:tr('春','Spring'),summer:tr('夏','Summer'),autumn:tr('秋','Autumn'),winter:tr('冬','Winter'),tropic:tr('热带','Tropical')}
 export function seasonAt(lat,month){
-  if(!Number.isFinite(lat)||Math.abs(lat)>90||!Number.isInteger(month)||month<1||month>12)throw Error('位置或日期无效')
+  if(!Number.isFinite(lat)||Math.abs(lat)>90||!Number.isInteger(month)||month<1||month>12)throw Error(tr('位置或日期无效','Invalid location or date'))
   if(Math.abs(lat)<23.44)return 'tropic'
   return ['winter','spring','summer','autumn'][(Math.floor(month%12/3)+(lat<0?2:0))%4]
 }
@@ -19,8 +20,8 @@ export function condition(code){
   if([95,96,99].includes(code))return 'storm'
 }
 export function place(lat,lon,name='',gps=false){
-  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('位置无效')
-  return {lat:Math.round(lat*10)/10,lon:Math.round(lon*10)/10,name:gps?'当前位置':String(name).slice(0,54),gps:gps===true}
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error(tr('位置无效','Invalid location'))
+  return {lat:Math.round(lat*10)/10,lon:Math.round(lon*10)/10,name:gps?tr('当前位置','Current location'):String(name).slice(0,54),gps:gps===true}
 }
 export function forecastURL(loc){
   const p=place(loc.lat,loc.lon)
@@ -32,9 +33,9 @@ export function forecastURL(loc){
 export function current(data,loc,now=Date.now()){
   const c=data?.current,offset=data?.utc_offset_seconds,weather=condition(c?.weather_code)
   if(!weather||![0,1].includes(c.is_day)||!Number.isFinite(c.temperature_2m)||Math.abs(c.temperature_2m)>100||
-    !Number.isInteger(offset)||Math.abs(offset)>50400||!Number.isFinite(c.time))throw Error('天气数据不完整')
+    !Number.isInteger(offset)||Math.abs(offset)>50400||!Number.isFinite(c.time))throw Error(tr('天气数据不完整','Incomplete weather data'))
   const at=c.time*1000
-  if(at>now+300000||now-at>=maxAge)throw Error('未取得近期天气')
+  if(at>now+300000||now-at>=maxAge)throw Error(tr('未取得近期天气','No recent weather data'))
   const month=new Date(at+offset*1000).getUTCMonth()+1,season=seasonAt(loc.lat,month)
   return {season,weather,day:c.is_day===1,at,offset,temp:Math.round(c.temperature_2m),
     wind:Number.isFinite(c.wind_speed_10m)?Math.max(0,Math.min(90,c.wind_speed_10m)):0}

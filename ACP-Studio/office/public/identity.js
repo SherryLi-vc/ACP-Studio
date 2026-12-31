@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 // Positions stay at desks. Identity travels with a member. Only fresh runtime
 // model names are eligible for display as current calls.
 export function actor(m){
@@ -6,14 +7,14 @@ export function actor(m){
   return m.agent||m.name
 }
 export function deskPost(m){
-  return m.post||(m.chief?'项目负责人':m.role||m.name)
+  return m.post||(m.chief?tr('项目负责人','Project Lead'):m.role||m.name)
 }
 export function describe(m,r,demo=false){
   const executor=actor(m),post=deskPost(m)
   const model=!m.program&&r.state==='running'&&r.model||''
-  const kind=m.program?'程序':'Agent'
-  const audit=m.program?'':model?(demo?'演示模型':m.codex?'本轮模型':'运行端上报模型')+' · '+model:
-    r.state==='running'?'本轮模型未确认':r.state==='unknown'?'':r.lastModel?'上次交付 · '+r.lastModel:''
+  const kind=m.program?tr('程序','Program'):'Agent'
+  const audit=m.program?'':model?(demo?tr('演示模型','Demo model'):m.codex?tr('本轮模型','Current model'):tr('运行端上报模型','Reported model'))+' · '+model:
+    r.state==='running'?tr('本轮模型未确认','Current model unknown'):r.state==='unknown'?'':r.lastModel?tr('上次交付 · ','Last delivery · ')+r.lastModel:''
   return {executor,post,model,kind,detail:[kind+' · '+executor,audit].filter(Boolean).join('　')}
 }
 const generic=new Set(['我在等下一步处理','我在等人回复，才能继续','正在处理本轮请求','本轮还在进行，正在等执行结果','任务在跑，还没收到说明','还有任务没收到说明'])
@@ -35,10 +36,10 @@ export function progressMeter(p){
   if(!p)return null
   const {step,total,reviewed,planned}=p
   if(Number.isInteger(step)&&Number.isInteger(total)&&step>=1&&step<=total){
-    return {mode:total<=10?'steps':'ratio',value:step,total,label:'第 '+step+' 步 / 共 '+total+' 步'}
+    return {mode:total<=10?'steps':'ratio',value:step,total,label:tr('第 ','Step ')+step+tr(' 步 / 共 ',' of ')+total+tr(' 步','')}
   }
   if(Number.isInteger(reviewed)&&Number.isInteger(planned)&&reviewed>=0&&reviewed<=planned&&planned>0){
-    return {mode:'ratio',value:reviewed,total:planned,label:'已核对 '+reviewed+' / '+planned+' 项'}
+    return {mode:'ratio',value:reviewed,total:planned,label:tr('已核对 ','Reviewed ')+reviewed+' / '+planned+tr(' 项','')}
   }
   return null
 }

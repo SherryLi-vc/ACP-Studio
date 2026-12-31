@@ -23,7 +23,21 @@ export function coverFrame(aspect,pitch=cover.pitch,yaw=cover.yaw){
 }
 // Stable public IDs. The choice is a local viewing preference, never a project mutation.
 import {builtins,compileSkin,parseSkin,serialize} from './skin.js'
-export const looks={...builtins}
+import {en,t as tr} from './i18n.js'
+// Keep the schema and serialized skins identical across languages.
+const englishLooks={
+  grove:['Animal Office','Animal coworkers at pale wooden desks'],
+  pixel:['Pixel Farm','Tiny farmers, vegetable beds and a windmill'],
+  ink:['Spirit Greenhouse','Watercolor spirits in a botanical lab'],
+  court:['Imperial Court','Three departments and six ministries share the work'],
+  meadow:['Magic Academy','Wizards, floating candles and arched windows'],
+  anime:['Anime Studio','A city loft with angled windows and anime characters'],
+  toy:['Brick Workshop','Building blocks and jointed figures'],
+  studio:['Waterfront Office','Business attire and a view of the waterfront'],
+  orbit:['Stick Figures','Ink drawings on graph paper']
+}
+export const looks=Object.fromEntries(Object.entries(builtins).map(([id,look])=>
+  [id,en&&englishLooks[id]?[...englishLooks[id],...look.slice(2)]:look]))
 export const skinKey='acp.skin.v1/'
 export const skinId=d=>'skin:'+d.id
 const profiles=new Map(Object.keys(builtins).map(k=>[k,compileSkin(k)]))
@@ -50,30 +64,30 @@ export function reloadSkins(){
   for(const [id,d] of fresh)if(entries.get(id)!==d){
     profiles.set(id,compileSkin(d))
     entries.set(id,d)
-    looks[id]=[d.name,d.description||builtins[d.room][1],...builtins[d.room].slice(2)]
+    looks[id]=[d.name,d.description||looks[d.room][1],...builtins[d.room].slice(2)]
   }
 }
 export function installSkin(entry,replacing=null){
   const d=parseSkin(serialize(entry)),id=skinId(d)
   reloadSkins()
   const key=skinKey+d.id
-  if(!replacing&&entries.size>=32)throw Error('已保存 32 款皮肤，请先导出并移除闲置皮肤。')
-  if([...entries].some(([k,v])=>k!==id&&v.name===d.name))throw Error('已有同名皮肤，请换个名字。')
-  if(replacing&&skinId(replacing)!==id)throw Error('编辑时不能变更皮肤编号。')
+  if(!replacing&&entries.size>=32)throw Error(tr('已保存 32 款皮肤，请先导出并移除闲置皮肤。','32 skins saved. Export and remove unused skins first.'))
+  if([...entries].some(([k,v])=>k!==id&&v.name===d.name))throw Error(tr('已有同名皮肤，请换个名字。','A skin with that name already exists. Choose a different name.'))
+  if(replacing&&skinId(replacing)!==id)throw Error(tr('编辑时不能变更皮肤编号。','The skin ID cannot change during editing.'))
   try{
     const old=localStorage.getItem(key)
     if(replacing?JSON.stringify(parseSkin(old))!==JSON.stringify(replacing):old!=null)throw Error('conflict')
     localStorage.setItem(key,JSON.stringify(d))
   }catch(e){
-    if(e.message==='conflict')throw Error('编号冲突或皮肤已更改，请重新打开或另存副本。')
-    throw Error('本地存储不可用或空间不足，请先导出皮肤。')
+    if(e.message==='conflict')throw Error(tr('编号冲突或皮肤已更改，请重新打开或另存副本。','ID conflict or skin changed. Reopen or save a copy.'))
+    throw Error(tr('本地存储不可用或空间不足，请先导出皮肤。','Local storage unavailable or full. Export the skin first.'))
   }
   reloadSkins()
   return id
 }
 export function removeSkin(d){
   const key=skinKey+d.id
-  if(JSON.stringify(parseSkin(localStorage.getItem(key)))!==JSON.stringify(d))throw Error('皮肤已更改，请重新打开。')
+  if(JSON.stringify(parseSkin(localStorage.getItem(key)))!==JSON.stringify(d))throw Error(tr('皮肤已更改，请重新打开。','Skin changed. Reopen it.'))
   localStorage.removeItem(key)
   reloadSkins()
 }

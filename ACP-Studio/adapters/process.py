@@ -8,7 +8,7 @@ from src.build import need,sha,encode,clean_path
 
 def execute(app,pid,tid,version,epoch,turn,dispatch=None):
     def begin(p):
-        need(p['runner'] and p['runner'] in (app.runner_id,app.site_id) and p['version']==version,'执行器或目标已变化')
+        need(p['runner'] and p['runner'] in (app.runner_id,*app.sites) and p['version']==version,'执行器或目标已变化')
         t=E.task_of(p,tid)
         need(E.current(p,t,version,epoch,turn),'排队轮次已失效')
         if dispatch:app.controller.admit(p,t,dispatch)
@@ -67,7 +67,7 @@ def execute(app,pid,tid,version,epoch,turn,dispatch=None):
                     path=jobdir/'inputs'/clean_path(n);path.parent.mkdir(exist_ok=True,parents=True);path.write_bytes(v.encode())
             card={k:v for k,v in job.items() if k not in ('token','inputs')}
             (jobdir/'task.json').write_bytes(encode(card))
-            script=jobdir/'adapter.py';script.write_bytes(app.site if runner_id==app.site_id else app.runner)
+            script=jobdir/'adapter.py';script.write_bytes(app.sites.get(runner_id,app.runner))
             need(sha(script.read_bytes())==runner_id,'执行器摘要不符')
             start=time.monotonic();started=E.now()
             with (jobdir/'task.json').open('rb') as src,app.store.tx() as db:

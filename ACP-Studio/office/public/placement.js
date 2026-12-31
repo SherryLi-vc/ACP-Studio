@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 // Pure scene geometry shared by import, offline acceptance and both renderers.
 // CSS px in the overview for wall items; desk-local units for nameplates.
 import {framing} from './floorplan.js'
@@ -19,18 +20,18 @@ export function validateFields(d){
   if(d.fixtures===undefined)return
   function check(value,spec,path){
     if(spec.enum){
-      if(!spec.enum.includes(value))say(path,'可选 '+spec.enum.join(' / '))
+      if(!spec.enum.includes(value))say(path,tr('可选 ','Choose from ')+spec.enum.join(' / '))
     }else if(spec.type==='object'){
-      if(!value||typeof value!=='object'||Array.isArray(value)||!Object.keys(value).length)say(path,'需要非空配置')
+      if(!value||typeof value!=='object'||Array.isArray(value)||!Object.keys(value).length)say(path,tr('需要非空配置','Provide a nonempty configuration'))
       for(const k of Object.keys(value)){
         const key=path+'.'+k.slice(0,28)
-        if(!Object.hasOwn(spec.properties,k))say(key,'未知字段')
-        if(k==='dz'&&flatKinds.includes(d.room))say(key,'平面桌牌不能指定深度')
+        if(!Object.hasOwn(spec.properties,k))say(key,tr('未知字段','Unknown field'))
+        if(k==='dz'&&flatKinds.includes(d.room))say(key,tr('平面桌牌不能指定深度','Flat nameplates have no depth'))
         check(value[k],spec.properties[k],key)
       }
     }else if(spec.type==='number'){
-      if(!Number.isFinite(value)||value<spec.minimum||value>spec.maximum)say(path,'需要有限数值 '+spec.minimum+' 至 '+spec.maximum)
-    }else if(typeof value!=='string'||value.length!==7||!new RegExp(spec.pattern).test(value))say(path,'请使用 #RRGGBB')
+      if(!Number.isFinite(value)||value<spec.minimum||value>spec.maximum)say(path,tr('需要有限数值 ','Expected a finite value from ')+spec.minimum+tr(' 至 ',' to ')+spec.maximum)
+    }else if(typeof value!=='string'||value.length!==7||!new RegExp(spec.pattern).test(value))say(path,tr('请使用 #RRGGBB','Use #RRGGBB'))
   }
   check(d.fixtures,fixtureSchema,'fixtures')
 }
@@ -128,16 +129,16 @@ export function placement(d,grid,width,height,labels=[]){
     if(issues.length<8)issues.push({part,other,why,width,height,seats:grid.points.length})
   }
   for(const key of ['clock','sign','progress','post','leadPost']){
-    if(contrast(c[key].style,c[key],key==='clock')<3)issue(key,'ink','文字或指针与底色对比不足')
+    if(contrast(c[key].style,c[key],key==='clock')<3)issue(key,'ink',tr('文字或指针与底色对比不足','Insufficient text or clock hand contrast'))
   }
   for(const [i,r] of boxes.entries()){
-    for(const other of boxes.slice(0,i))if(overlap(r,other,3))issue(r.name,other.name,'相互遮挡，需留出边框间距')
-    if(r.left< -b.lEdge+3||r.right>b.rEdge-3)issue(r.name,'window','压到窗框，请内移或增加对应侧实墙')
-    if(r.left< -width/2+5||r.right>width/2-5||r.top<0)issue(r.name,'viewport','越出画面')
-    if(r.bottom>b.center+b.height/2+6)issue(r.name,'cabinet','越过安装区，可能遮挡柜顶或首排')
-    if(r.top<(width<800?59:70)&&(width<800||r.left< -width/2+185||r.right>width/2-182))issue(r.name,'toolbar','遮挡顶部操作栏')
+    for(const other of boxes.slice(0,i))if(overlap(r,other,3))issue(r.name,other.name,tr('相互遮挡，需留出边框间距','Overlapping edges. Leave more space'))
+    if(r.left< -b.lEdge+3||r.right>b.rEdge-3)issue(r.name,'window',tr('压到窗框，请内移或增加对应侧实墙','Overlaps window. Move inward or widen the wall'))
+    if(r.left< -width/2+5||r.right>width/2-5||r.top<0)issue(r.name,'viewport',tr('越出画面','Outside view'))
+    if(r.bottom>b.center+b.height/2+6)issue(r.name,'cabinet',tr('越过安装区，可能遮挡柜顶或首排','Extends beyond the mounting area'))
+    if(r.top<(width<800?59:70)&&(width<800||r.left< -width/2+185||r.right>width/2-182))issue(r.name,'toolbar',tr('遮挡顶部操作栏','Covers the toolbar'))
     if(r.name==='clock'&&b.diameter<28||r.name==='sign'&&(b.sign<64||b.signH<23)||
-       r.name==='progress'&&(b.panel<68||b.panelH<42))issue(r.name,'size','尺寸不足以辨读')
+       r.name==='progress'&&(b.panel<68||b.panelH<42))issue(r.name,'size',tr('尺寸不足以辨读','Too small to read'))
   }
   for(const [i,p] of grid.points.entries()){
     const chief=i===0,key=chief?'leadPost':'post',u=b.unit*p.scale
@@ -147,22 +148,22 @@ export function placement(d,grid,width,height,labels=[]){
       (!flat&&c[key].style==='meadow'?a.height*.095:0)
     const h=a.height*.53+Math.abs(Math.sin(a.angle))*a.width/2
     const half=flat?(chief?1.99:1.73):(chief?2.18:desk==='grove'?1.78:1.86)
-    if(Math.abs(a.x)+w>half+.001)issue(key,'edge','铭牌超出桌沿')
+    if(Math.abs(a.x)+w>half+.001)issue(key,'edge',tr('铭牌超出桌沿','Nameplate extends beyond the desk'))
     if(flat){
-      if(Math.abs(a.y)+h>.82||a.y+h>.22)issue(key,'desktop','遮挡桌面或脱离桌沿')
+      if(Math.abs(a.y)+h>.82||a.y+h>.22)issue(key,'desktop',tr('遮挡桌面或脱离桌沿','Nameplate overlaps or misses the desktop'))
     }else{
       // Front face tilted back by .15 radians. Its recessed edge must remain
       // outside the furniture. Rear mounting studs intentionally embed.
-      if(a.z-Math.sin(.15)*h<deskFront[desk]||Math.abs(c[key].dz||0)>.09)issue(key,'depth','铭牌穿入桌体或脱离支座')
+      if(a.z-Math.sin(.15)*h<deskFront[desk]||Math.abs(c[key].dz||0)>.09)issue(key,'depth',tr('铭牌穿入桌体或脱离支座','Nameplate clips the desk or misses its mount'))
       if(a.y+h>deskTop[desk]+.032||a.y-h<.075||Math.abs(c[key].dy)>.19)
-        issue(key,'desktop','铭牌穿过台面或离开固定区域')
+        issue(key,'desktop',tr('铭牌穿过台面或离开固定区域','Nameplate clips the desktop or leaves the mounting area'))
       for(const [j,part] of (d.model?.desk||[]).entries()){
         const [x,y,z]=badgeAnchor(chief),r=partBounds({...part,at:[0,0,0]})
         const [dx,dy,dz]=part.at
         const near=Math.abs(a.x-x-dx)<w+r[0]&&Math.abs(a.y-y-dy)<h+r[1]
-        if(near&&Math.abs(a.z-z-dz)<.115+r[2])issue(key,'model.desk['+j+']','桌饰与铭牌实体相交')
+        if(near&&Math.abs(a.z-z-dz)<.115+r[2])issue(key,'model.desk['+j+']',tr('桌饰与铭牌实体相交','Desk ornament intersects the nameplate'))
         else if(Math.abs(a.x-x-dx)<w+r[0]&&Math.abs((a.y-y-dy)*cos-(a.z-z-dz)/2)<h*cos+r[1]*cos+r[2]/2)
-          issue(key,'model.desk['+j+']','桌饰投影遮住铭牌')
+          issue(key,'model.desk['+j+']',tr('桌饰投影遮住铭牌','Desk ornament covers the nameplate'))
       }
     }
     const x=flat?a.x:a.x*Math.cos(p.angle)+a.z*Math.sin(p.angle)
@@ -172,10 +173,10 @@ export function placement(d,grid,width,height,labels=[]){
       (grid.stageY+p.z/2)*b.unit+y*u,2*w*u,2*h*u)
     for(const item of boxes){
       const wall={...item,left:item.left+width/2,right:item.right+width/2}
-      if(overlap(box,wall))issue(box.name,item.name,'桌牌投影与墙面部件重叠')
+      if(overlap(box,wall))issue(box.name,item.name,tr('桌牌投影与墙面部件重叠','Nameplate overlaps a wall fixture'))
     }
-    for(const prev of projected)if(overlap(box,prev))issue(box.name,prev.name,'相邻桌牌投影相交')
-    if(box.left<0||box.right>width||box.bottom>height||box.top<0)issue(box.name,'viewport','桌牌被画面裁切')
+    for(const prev of projected)if(overlap(box,prev))issue(box.name,prev.name,tr('相邻桌牌投影相交','Adjacent nameplates overlap'))
+    if(box.left<0||box.right>width||box.bottom>height||box.top<0)issue(box.name,'viewport',tr('桌牌被画面裁切','Nameplate cut off'))
     projected.push(box)
   }
   for(const side of [-1,1]){
@@ -185,8 +186,8 @@ export function placement(d,grid,width,height,labels=[]){
       const [dx,dy,dz]=part.at
       const obj=rect('model.'+slot+'['+i+']',(side*sideAnchor(b,side)+dx)*b.unit,
         (b.base-(2.32+dy)*cos+(1.05+dz)/2)*b.unit,r[0]*2*b.unit,(2*r[1]*cos+r[2])*b.unit)
-      for(const box of boxes)if(overlap(obj,box))issue(obj.name,box.name,'墙饰投影遮住牌面')
-      if(1.05+dz-r[2]<-.16)issue(obj.name,'wall','墙饰穿过墙体')
+      for(const box of boxes)if(overlap(obj,box))issue(obj.name,box.name,tr('墙饰投影遮住牌面','Wall ornament covers the sign'))
+      if(1.05+dz-r[2]<-.16)issue(obj.name,'wall',tr('墙饰穿过墙体','Wall ornament clips the wall'))
     }
   }
   return {board:b,posts,boxes,projected,issues}
@@ -199,7 +200,7 @@ export function inspectLayout(d,width,height,n,labels){
 }
 export function diagnostic(e){
   const path=e.part.startsWith('model.')?e.part:'fixtures.'+e.part
-  return path+' / '+e.other+' · '+e.why+'（'+e.width+'×'+e.height+'，'+e.seats+' 席）'
+  return path+' / '+e.other+' · '+e.why+tr('（',' (')+e.width+'×'+e.height+tr('，',', ')+e.seats+tr(' 席）',' desks)')
 }
 const verified=new Map()
 export function auditFixtures(d){

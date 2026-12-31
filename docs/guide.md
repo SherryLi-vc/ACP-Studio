@@ -7,10 +7,22 @@
 首页点办公室下方的箭头来回切换，点场景名查看全部样式。进入项目后，点顶部的调色板。<br>
 On the start screen, use the arrows to switch offices or select the scene name to see them all. Inside a project, use the palette at the top.
 
+## 切换语言 · Switch languages
+
+第一次打开时，工作室按浏览器的语言顺序选择中文或英语。顶部点 **EN** 切到英语，点 **中文** 切回中文。页面会重新加载，回到当前项目。同一个浏览器和本机地址会记住你的选择。换端口后可能需要重新选择。
+
+Studio starts in the first supported language in your browser preferences. Select **EN** for English or **中文** for Simplified Chinese. The page reloads and reopens your project. Your choice is saved in this browser for this local address and port.
+
+新建清单或网站时，当前语言决定生成页面的按钮和提示。之后切换界面语言不会改写项目内容或已交付的文件。外部工具消息、原始记录和部分错误提示可能保留原文。
+
+New checklists and websites use the language selected at creation. Switching later leaves project content and delivered files intact. External messages, original records and some errors may appear in their original language.
+
+[英语界面与升级计划 · English UI and roadmap](languages.md)
+
 ## 先看一次交接 · Follow a handoff
 
 点击 **查看演示**，找到正在等待的工位。点开成员，查看等待原因、信息来源和时间。点击 **演示交接**，跟随信件移动，再点 **全景** 回到团队视角。  
-Select **查看演示 (View demo)**. Click a waiting worker to see the reason, source and timestamp. Select **演示交接 (Run handoff)** to follow a letter and **全景 (Overview)** to return to the team.
+Select **View demo**. Click a waiting worker to see the reason, source and timestamp. Select **Play demo** to follow a letter and **Overview** to return to the team.
 
 ![可爱动物办公室里的工作与等待 · Active and waiting workers in Animal Office](images/grove.jpg)
 
@@ -27,13 +39,13 @@ Select **查看演示 (View demo)**. Click a waiting worker to see the reason, s
 Three local programs run this exercise. No paid model service is needed.
 
 1. **新建项目 → 协作建站**。名称填写「周末读书会」，介绍填写「周六下午三点，带上你最近读完的一本书」。  
-   **New project → Collaborative website.** Try “Weekend Book Club” and “Bring a book you just finished this Saturday at 3 pm.”
+   **New project → Website.** Try “Weekend Book Club” and “Saturday at 3 pm. Bring a book you just finished.”
 2. **开始合作建站**。前两个工位分别生成内容和样式。<br>
-   **Start building together.** One writes the content and another prepares the styling.
+   **Build website.** One writes the content and another prepares the styling.
 3. **查看交付**。打开两份文件，检查活动信息和样式，再点「确认文件，允许下一步使用」。第三个程序会组装首页。<br>
-   **View deliveries.** Inspect both files. Approve the copy and styles for downstream use so the third worker can assemble the page.
+   **View files.** Inspect each file and select **Approve files and continue**. Once both files are approved, the third program builds the page.
 4. 核对最后一份交付，点「下载试用版 ZIP」并解压，打开 `page/index.html`。检查时间、活动说明和页面样式。<br>
-   Review the final delivery, download and extract the candidate, then open `page/index.html`. Check the time, description and layout.
+   Review the final delivery, select **Download ZIP**, extract the files, then open `page/index.html`. Check the time, description and layout.
 5. 如未生成首页，打开 **证据** 检查两份上游文件是否都已核对，再用 **回放** 查看领取和汇报顺序。  
    If the page is missing, open **证据 (Evidence)** to check both approvals. Use **回放 (Replay)** to trace claims and reports.
 

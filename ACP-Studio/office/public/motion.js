@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 // ACP Scene Motion v1. The sampler only sees a pose, role, cue and animation clock.
 export const motionFormat='acp.scene-motion',motionKey='acp.motions.v1'
 export const triggers=['manual','idle','running','waiting','handling','rise','walk','return','sit','talk','listen','give','receive','transfer']
@@ -20,47 +21,47 @@ export const motionSchema={
 }
 const inRange=(n,rule)=>Number.isFinite(n)&&n>=rule.minimum&&n<=rule.maximum
 const validName=n=>typeof n==='string'&&n===n.trim()&&[...n].length<=20&&new RegExp(word.pattern).test(n)
-function must(ok,key){if(!ok)throw Error('动作文件 · '+key)}
+function must(ok,key){if(!ok)throw Error(tr('动作文件 · ','Motion file · ')+key)}
 function fields(obj,rule,key){
   must(obj&&typeof obj==='object'&&!Array.isArray(obj)&&rule.required.every(k=>Object.hasOwn(obj,k))&&
-    Object.keys(obj).every(k=>Object.hasOwn(rule.properties,k)),key+' 字段缺失或不支持')
+    Object.keys(obj).every(k=>Object.hasOwn(rule.properties,k)),key+tr(' 字段缺失或不支持',' has missing or unsupported fields'))
 }
 export function parseMotion(text){
-  must(typeof text==='string'&&new TextEncoder().encode(text).length<=65536,'文件应在 64 KiB 以内')
+  must(typeof text==='string'&&new TextEncoder().encode(text).length<=65536,tr('文件应在 64 KiB 以内','File exceeds 64 KiB'))
   const d=JSON.parse(text)
-  fields(d,motionSchema,'根节点')
-  must(d.format===motionFormat&&d.version===1,'仅支持 acp.scene-motion 第 1 版')
-  must(typeof d.id==='string'&&d.id.length<=40&&new RegExp(motionSchema.properties.id.pattern).test(d.id)&&validName(d.name),'编号或名字无效')
-  must(Array.isArray(d.clips)&&d.clips.length>=1&&d.clips.length<=20,'需要 1 至 20 个动作')
+  fields(d,motionSchema,tr('根节点','Root'))
+  must(d.format===motionFormat&&d.version===1,tr('仅支持 acp.scene-motion 第 1 版','Expected acp.scene-motion version 1'))
+  must(typeof d.id==='string'&&d.id.length<=40&&new RegExp(motionSchema.properties.id.pattern).test(d.id)&&validName(d.name),tr('编号或名字无效','Invalid ID or name'))
+  must(Array.isArray(d.clips)&&d.clips.length>=1&&d.clips.length<=20,tr('需要 1 至 20 个动作','Provide 1–20 motions'))
   const names=new Set(),seen=new Set()
   for(const c of d.clips){
     fields(c,clip,'clips')
-    must(validName(c.name)&&!names.has(c.name),'动作名无效或重复')
+    must(validName(c.name)&&!names.has(c.name),tr('动作名无效或重复','Invalid or duplicate motion name'))
     names.add(c.name)
-    must(triggers.includes(c.on)&&(!('who' in c)||clip.properties.who.enum.includes(c.who)),c.name+' 触发条件无效')
+    must(triggers.includes(c.on)&&(!('who' in c)||clip.properties.who.enum.includes(c.who)),c.name+tr(' 触发条件无效',' has an invalid trigger'))
     const sync=c.on==='transfer'
-    must(!('repeat' in c)||typeof c.repeat==='boolean'&&!sync&&c.on!=='manual',c.name+' 不支持当前循环设置')
+    must(!('repeat' in c)||typeof c.repeat==='boolean'&&!sync&&c.on!=='manual',c.name+tr(' 不支持当前循环设置',' does not support this loop setting'))
     if(c.on!=='manual')for(const role of (!c.who||c.who==='all'?['lead','team']:[c.who])){
-      must(!seen.has(c.on+role),c.on+' 同一角色的触发条件重复')
+      must(!seen.has(c.on+role),c.on+tr(' 同一角色的触发条件重复',' repeats a trigger for the same role'))
       seen.add(c.on+role)
     }
-    must(Array.isArray(c.keys)&&c.keys.length>=3&&c.keys.length<=80,c.name+' 需要 3 至 80 个关键帧')
+    must(Array.isArray(c.keys)&&c.keys.length>=3&&c.keys.length<=80,c.name+tr(' 需要 3 至 80 个关键帧',' requires 3–80 keyframes'))
     let last=-1,moving=false
     for(const [i,f] of c.keys.entries()){
       const pos=c.name+'['+i+']'
       fields(f,frame,pos)
-      must(inRange(f.t,frame.properties.t)&&f.t>last,pos+' 时间需要递增')
-      if(i===0||i===c.keys.length-1)must(Object.keys(f).length===1&&(!i?f.t===0:f.t>=.2),pos+' 首尾只写时间，起点为 0，时长至少 0.2 秒')
+      must(inRange(f.t,frame.properties.t)&&f.t>last,pos+tr(' 时间需要递增',' times must increase'))
+      if(i===0||i===c.keys.length-1)must(Object.keys(f).length===1&&(!i?f.t===0:f.t>=.2),pos+tr(' 首尾只写时间，起点为 0，时长至少 0.2 秒',' start and end frames contain only time. Start at 0 and run for at least 0.2 seconds'))
       last=f.t
       for(const [key,v] of Object.entries(f)){
         if(key==='t')continue
-        must(sync===key.startsWith('page'),pos+' 文件轨迹仅用于 transfer')
-        if(key==='left'||key==='right')must(Array.isArray(v)&&v.length===3&&v.every((n,j)=>inRange(n,hand.prefixItems[j])),pos+' 手部目标越界')
-        else must(inRange(v,scalar[key]),pos+' '+key+' 越界')
+        must(sync===key.startsWith('page'),pos+tr(' 文件轨迹仅用于 transfer',' file paths require transfer'))
+        if(key==='left'||key==='right')must(Array.isArray(v)&&v.length===3&&v.every((n,j)=>inRange(n,hand.prefixItems[j])),pos+tr(' 手部目标越界',' hand target out of range'))
+        else must(inRange(v,scalar[key]),pos+' '+key+tr(' 越界',' out of range'))
         if(v!==0)moving=true
       }
     }
-    must(moving,c.name+' 没有动作')
+    must(moving,c.name+tr(' 没有动作',' has no motion'))
   }
   return d
 }
@@ -94,17 +95,17 @@ export function reloadMotions(){
 }
 reloadMotions()
 function commit(list){
-  try{localStorage.setItem(motionKey,JSON.stringify(list))}catch{throw Error('本机存储空间不足，未更改动画。')}
+  try{localStorage.setItem(motionKey,JSON.stringify(list))}catch{throw Error(tr('本机存储空间不足，未更改动画。','Local storage full. Motion unchanged.'))}
   packs=list
 }
 export function installMotion(d){
   const data=parseMotion(JSON.stringify(d))
   reloadMotions()
   const old=packs.find(p=>p.data.id===d.id)
-  if(old&&JSON.stringify(old.data)!==JSON.stringify(data)&&!confirm('更新动画包「'+old.data.name+'」？'))return false
+  if(old&&JSON.stringify(old.data)!==JSON.stringify(data)&&!confirm(tr('更新动画包「','Update motion pack “')+old.data.name+tr('」？','”?')))return false
   const rest=packs.filter(p=>p!==old)
-  must(rest.length<12,'最多导入 12 个动画包')
-  must(!rest.some(p=>p.data.name===d.name),'已有同名动画包')
+  must(rest.length<12,tr('最多导入 12 个动画包','Import up to 12 motion packs'))
+  must(!rest.some(p=>p.data.name===d.name),tr('已有同名动画包','Motion pack name already in use'))
   commit([...rest,{enabled:true,data}])
   return true
 }
@@ -131,7 +132,7 @@ export function manualClips(chief){
 }
 // Look down at the raised wrist, glance towards a colleague, then lower
 // both hands. Installed waiting clips take priority over this default.
-const glance={on:'waiting',name:'看时间，等回复',keys:[
+const glance={on:'waiting',name:tr('看时间，等回复','Check time while waiting'),keys:[
   {t:0},
   {t:.68,nod:8,turn:-9,tilt:-3,left:[.36,.34,.74]},
   {t:1.24,nod:17,turn:-14,tilt:-6,left:[.29,.48,.77]},

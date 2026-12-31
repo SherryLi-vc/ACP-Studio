@@ -33,16 +33,25 @@ render()
 """
 
 def generate(p,t):
+    en=p.get('checklistLocale')=='en'
+    if t['id']=='logic' and en:
+        # Only substitute our fixed script strings, never the user's item list.
+        return {'app.js':SCRIPT.replace('删除','Delete').replace('已完成 ','Completed ').replace(
+            '当前浏览器暂不支持保存，关闭页面会丢失改动。','This browser cannot save changes. They will be lost when you close this page.')}
     if t['id']=='logic':
         return {'app.js':SCRIPT}
     data=json.dumps(p['items'],ensure_ascii=False).replace('<','\\u003c')
     title=html.escape(p['name'])
-    page=f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    language='en' if en else 'zh-CN'
+    placeholder='Next item' if en else '下一件要完成的事'
+    add='Add' if en else '添加'
+    note='Saved in this browser.' if en else '清单保存在当前浏览器里。'
+    page=f"""<!doctype html><html lang="{language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><link rel="stylesheet" href="style.css"></head>
 <body data-key="{p['id']}-v{p['version']}"><main><header><i></i>MY LIST</header><h1>{title}</h1>
 <p>{html.escape(p['goal'])}</p><small id="count"></small><progress id="progress"></progress>
-<form id="add"><input id="new" type="text" maxlength="140" placeholder="下一件要完成的事" required><button>添加</button></form>
-<ul id="items"></ul><small id="note">清单保存在当前浏览器里。</small></main>
+<form id="add"><input id="new" type="text" maxlength="140" placeholder="{placeholder}" required><button>{add}</button></form>
+<ul id="items"></ul><small id="note">{note}</small></main>
 <script type="application/json" id="seed">{data}</script><script src="app.js"></script></body></html>"""
     return {'index.html':page,'style.css':STYLE}
 
@@ -52,4 +61,9 @@ def plan(p,b,line,need):
     need(1<=len(p['items'])<=30,'请输入 1 至 30 条初始事项')
     rows=[dict(id='view',name='界面',task='把你的事项排成清单',scope='view',deps=[]),
           dict(id='logic',name='功能',task='接好勾选、保存和进度统计',scope='logic',deps=[])]
+    if b.get('locale')=='en':
+        p.update(checklistLocale='en',accept='Add, check and delete items. Progress updates and changes survive a refresh.',
+                 avoid='Blank entries must not create items.')
+        rows[0].update(name='Layout',task='Lay out the checklist')
+        rows[1].update(name='Actions',task='Enable checkboxes, saved items and progress')
     return rows

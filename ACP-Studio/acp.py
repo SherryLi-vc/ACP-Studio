@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ACP Studio. Single-owner local control surface, scoped worker API, no embedded model client."""
-import argparse, hashlib, concurrent.futures, json, mimetypes, os, secrets, threading, webbrowser
+import sys, hashlib, concurrent.futures, json, mimetypes, os, secrets, threading, webbrowser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs
@@ -8,7 +8,10 @@ from office import office as roomkit
 from src import engine as E
 from templates import checklist
 from adapters import process as local_runner, verification
-from adapters import studio as view
+from adapters import studio as view, language
+from adapters.cli_language import parser_for, message
+from adapters.errors import error_payload
+from adapters.workspace_errors import workspace_error
 from src.build import need,encode,sha,bundle
 from audit import verify_bytes
 from supervise import check as supervise
@@ -45,7 +48,9 @@ class Studio:
         folder.mkdir(parents=True,exist_ok=True,mode=0o700)
         self.store=E.Store(folder/'studio.sqlite',checklist)
         self.profile_id=self.profile.register(self.store) if self.profile else None
-        self.site=(ROOT/'templates/site.py').read_bytes()
+        self.site=(ROOT/'templates/site_v2.py').read_bytes()
+        # Keep the exact runner pinned by unfinished 2.8.3 projects.
+        self.sites={sha(raw):raw for raw in (self.site,(ROOT/'templates/site.py').read_bytes())}
         self.site_id=sha(self.site)
         self.owner=None;self.lock=threading.Lock()
         self.live={}
@@ -113,7 +118,7 @@ class Studio:
             return dict(a,name=name,role='Codex · 项目负责人')
         return dict(cfg,agents=[bind(a) for a in cfg['agents']])
 
-    def snapshot(self,pid):
+    def snapshot(self,pid,english=False):
         bound=self.bound==pid
         if pid=='observed' and self.external:
             cfg,stream=self.external
@@ -129,6 +134,7 @@ class Studio:
             p=self.store.read(pid)
             dispatch=self.controller.status(p) if self.controller and self.controller.pid==pid else None
             data=view.room(p,self.presentation(pid),E.W.directed(self.store,p),dispatch)
+            if english:language.room(data)
         if not bound:return data
         samples={k:s.sample(k) for k,s in self.sessions.items()}
         row=samples[self.chief]
@@ -162,7 +168,7 @@ class Studio:
         if p.get('dispatch') or p.get('backend'):return
         if p['phase']!='active':return
         if p['mode']=='quick':fn,args=self.generate,()
-        elif p.get('runner') and p['runner'] in (self.runner_id,self.site_id):fn,args=local_runner.execute,(self,)
+        elif p.get('runner') and p['runner'] in (self.runner_id,*self.sites):fn,args=local_runner.execute,(self,)
         else:return
         batch=[]
         for tid,denied in E.allowed(p).items():
@@ -242,7 +248,7 @@ class Studio:
             return dict(id=pid)
         if op in ('preview','apply','verify'):
             p=self.store.read(pid)
-            need(p.get('schema')==2 and p['runner']!=self.site_id,'当前项目不支持此操作')
+            need(p.get('schema')==2 and p['runner'] not in self.sites,'当前项目不支持此操作')
             if op=='apply':
                 previous=next((c['report'] for c in p['changes'] if c.get('report',{}).get('ticket')==b.get('ticket') and c.get('patch')==b.get('patch')),None)
                 if previous:return previous
@@ -320,6 +326,14 @@ class Handler(BaseHTTPRequestHandler):
     def setup(self):
         super().setup();self.connection.settimeout(9)
     def send(self,obj,mime='application/json',code=200):
+        if code>=400 and isinstance(obj,dict) and isinstance(obj.get('error'),str):
+            locale='en' if self.headers.get('X-ACP-Language')=='en' else 'zh-CN'
+            payload=workspace_error(obj['error'],locale)
+            if payload is None:
+                payload=error_payload(obj['error'])
+                if locale=='en':
+                    payload['error']=language.label(obj['error'])
+            obj={**obj,**payload}
         if not isinstance(obj,bytes):obj=encode(obj)
         self.send_response(code)
         self.send_header('Content-Type',mime+('; charset=utf-8' if mime.startswith('text/') else ''))
@@ -338,9 +352,10 @@ class Handler(BaseHTTPRequestHandler):
              and self.headers.get('Sec-Fetch-Site','none') in ('same-origin','none'),'请求来源不符合本机范围')
         u=urlsplit(self.path);path=u.path
         app=self.server.studio
+        english=self.headers.get('X-ACP-Language')=='en'
         if not write:
             if path=='/api/version':return self.send(dict(version=app.version,build=app.build))
-            if path in ('/','/ui.css','/ui.js','/dispatch.js','/coordination.js','/workspace.js','/icons.js','/skins.js','/fonts/Manrope.ttf','/fonts/NotoSerifSC.ttf'):
+            if path in ('/','/ui.css','/ui.js','/errors.mjs','/dispatch.js','/coordination.js','/workspace.js','/icons.js','/skins.js','/fonts/Manrope.ttf','/fonts/NotoSerifSC.ttf'):
                 file=ROOT/'web'/('index.html' if path=='/' else path[1:])
             elif path.startswith('/room/') and path[6:] in (*roomkit.ASSETS,'hero.js'):
                 file=ROOT/'office/public'/path[6:]
@@ -350,7 +365,7 @@ class Handler(BaseHTTPRequestHandler):
                 raw=file.read_bytes()
                 need(hashlib.sha256(raw).digest()==app.web_hashes.get(file.relative_to(ROOT).as_posix()),
                      '页面文件与当前服务不一致，请重新启动同一版本')
-                return self.send(raw,'font/ttf' if file.suffix=='.ttf' else roomkit.MIME.get(file.suffix,'application/octet-stream'))
+                return self.send(raw,'font/ttf' if file.suffix=='.ttf' else 'text/javascript' if file.suffix=='.mjs' else roomkit.MIME.get(file.suffix,'application/octet-stream'))
         if write:
             need(not getattr(app,'observer_only',False) or path=='/pair','只读入口不接受操作')
             need(self.headers.get('X-ACP-Build',app.build)==app.build,'页面版本已变化，请刷新后重试')
@@ -386,7 +401,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(app.inventory or dict(notice='未启用盘点'))
         if path=='/api/catalog':
             return self.send(E.W.catalog(app.store,query.get('q',[''])[0],query.get('status',[''])[0],int(query.get('offset',[0])[0])))
-        if path=='/api/projects':return self.send(dict(version=app.version,build=app.build,projects=app.store.listing('recent' in query),profile=app.profile_id,parallel=app.slots.limit,v5=bool(app.v5),observer=bool(app.external),observerOnly=getattr(app,'observer_only',False),codexProject=app.bound,codexOnly=app.solo,runner=app.runner_id,verifier=app.verifier_id,site=app.site_id))
+        if path=='/api/projects':return self.send(dict(version=app.version,build=app.build,projects=app.store.listing('recent' in query),profile=app.profile_id,parallel=app.slots.limit,v5=bool(app.v5),observer=bool(app.external),observerOnly=getattr(app,'observer_only',False),codexProject=app.bound,codexOnly=app.solo,runner=app.runner_id,verifier=app.verifier_id,site=app.site_id,sites=list(app.sites)))
         if path=='/api/v5' and app.v5:return self.send(app.v5.read()[0])
         if path=='/api/config':
             if pid=='v5' and app.v5:cfg=app.v5.config
@@ -395,13 +410,14 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 state=app.store.read(pid)
                 cfg=view.config(state,app.presentation(pid))
-                if state['runner']==app.site_id:
+                if state['runner'] in app.sites:
                     for a in cfg['agents']:
                         a['program']=True
-                        a.setdefault('script','site.py')
+                        a.setdefault('script','site_v2.py' if state['runner']==app.site_id else 'site.py')
+                if english:language.config(cfg,app.presentation(pid))
             return self.send(app.roster(pid,cfg))
         if path=='/api/snapshot':
-            packet=app.snapshot(pid)
+            packet=app.snapshot(pid,english)
             if app.observer_check and app.bound==pid:
                 packet=app.observer_check.issue(packet)
             return self.send(packet)
@@ -412,7 +428,9 @@ class Handler(BaseHTTPRequestHandler):
             info=app.controller.status(state) if managed else None
             backend=app.bridge.status(state) if app.bridge and pid==app.bridge.pid else (
                 dict(name='外部执行',online=False,active=False,error='未连接，请用原来的后端配置重新打开') if state.get('backend') else None)
-            return self.send(dict(view.public(state),backend=backend,pendingMessages=E.W.inbox(app.store,state),
+            info_view=view.public(state)
+            if english:language.project(info_view,state['runner'] in app.sites or state['mode']=='quick')
+            return self.send(dict(info_view,backend=backend,pendingMessages=E.W.inbox(app.store,state),
                 dispatch=info,detached=bool(state.get('dispatch') and not managed)))
         self.send({},code=404)
     def handle_request(self,write):
@@ -426,34 +444,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):self.handle_request(True)
 
 def main(driver_factory=None,observer_only=False):
-    cli=argparse.ArgumentParser()
-    cli.add_argument('--version',action='version',version='ACP Studio '+release()[0])
-    cli.add_argument('--data',type=Path,default=Path.home()/'.acp-studio-2.8.3')
-    cli.add_argument('--observe',type=Path)
-    cli.add_argument('--codex',help='主控绑定本机 Codex 会话 UUID，或 current 使用当前终端的会话')
-    cli.add_argument('--codex-project',help='只绑定一个已有项目 ID、observed 或 v5')
-    cli.add_argument('--codex-task',help='本轮可公开的任务短句，结束后自动撤下')
-    cli.add_argument('--event-map',type=Path,help='仅与 --observe 配合，显式加载包外事件映射')
-    profiles=cli.add_mutually_exclusive_group()
-    profiles.add_argument('--profile',type=Path,help='显式选择包外的项目 JSON，独立保存，不自动执行')
-    profiles.add_argument('--init-profile',type=Path,help='在包外生成可编辑的初始项目 JSON，已存在时退出')
-    cli.add_argument('--verifier',type=Path,help='仅手动调用已批准的包外 Python 验收程序')
-    cli.add_argument('--pool',type=Path,help='显式批准加载包外路由表，仅用于当前 profile')
-    cli.add_argument('--no-discovery',action='store_true',help='不查询本机模型元数据')
-    cli.add_argument('--runner',type=Path,help='明确授权的自包含 Python 适配器。仅可信本机程序。')
-    cli.add_argument('--v5-db',type=Path)
-    cli.add_argument('--v5-project')
-    cli.add_argument('--port',type=int,default=0)
-    cli.add_argument('--open',action='store_true')
-    if driver_factory:cli.add_argument('--connection',required=True,type=Path)
+    cli=parser_for(sys.argv[1:],bool(driver_factory),version=release()[0])
     a=cli.parse_args()
     if driver_factory and (not a.profile or a.runner or a.pool or a.v5_db or a.observe):
-        cli.error('请选择独立项目和外部连接，不能混用执行模式')
+        cli.error(message('conflict',a.lang))
     if os.name!='nt':os.umask(0o077)
     if a.init_profile:
         try:initialize(a.init_profile)
         except (OSError,ValueError) as err:cli.error(str(err))
-        print('已生成项目配置。编辑后使用 --profile 打开。')
+        print(message('created',a.lang))
         return
     with ThreadingHTTPServer(('127.0.0.1',a.port),Handler) as server:
         try:
@@ -469,10 +468,10 @@ def main(driver_factory=None,observer_only=False):
                 Bridge(app,driver_factory(a.connection))
             app.bind_codex(a.codex,a.codex_project,a.codex_task or '')
         except (ValueError,TypeError,KeyError,OSError) as err:
-            cli.error(str(err) if type(err) is ValueError else '项目配置或数据源无效，请检查接入说明')
+            cli.error(str(err) if type(err) is ValueError else message('invalid',a.lang))
         url='http://127.0.0.1:'+str(server.server_port)+'/'
         if a.open:app.owner=E.key()
-        print('ACP Studio '+app.version+'  '+url+'   Control+C 停止',flush=True)
+        print('ACP Studio '+app.version+'  '+url+'   '+message('stop',a.lang),flush=True)
         if a.open:threading.Timer(.25,webbrowser.open,args=(url+'#'+app.owner,)).start()
         if app.bridge:app.bridge.launch()
         try:server.serve_forever()

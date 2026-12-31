@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 // Wall coordinates are in CSS pixels, measured at the overview camera.
 // Each skin reserves a different stretch of wall, plus a safe gutter on each side.
 // clock, board, width, height, sign width, lift, left and right window setbacks.
@@ -166,7 +167,7 @@ export function inscription(c,style,kind,text,w,h,info={},lead=false,custom={}){
   if(progress){
     const meter=info.meter
     const y=meter?19:22
-    write(c,'项目进度',style,center-4,y,15,W-inset*2-9,fg,740)
+    write(c,tr('项目进度','Progress'),style,center-4,y,15,W-inset*2-9,fg,740)
     const d=info.open?-1:1
     line(c,fg,1.8,W-inset-7,y-2*d,W-inset-4,y+1*d,W-inset-1,y-2*d)
     write(c,text,style,center,meter?36:41,12.5,W-2*inset,fg,530)

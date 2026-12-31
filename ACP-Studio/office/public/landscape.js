@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 // Every window receives the same local weather snapshot. Rain, snow and
 // wind are drawn on the window surface, never over a person or a label.
 import {outside} from './weather.js'
@@ -28,7 +29,7 @@ export async function checkPicture(entry){
   if(!entry.panorama)return
   const im=new Image()
   im.src=entry.panorama
-  try{await im.decode()}catch{throw Error('panorama · 图片无法解码，请重新选择。')}
+  try{await im.decode()}catch{throw Error(tr('panorama · 图片无法解码，请重新选择。','panorama · Cannot decode the image. Choose another.'))}
 }
 export function illustration(id){
   if(!sheets.has(id)){

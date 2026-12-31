@@ -1,24 +1,26 @@
+import {t as tr} from './i18n.js'
 // All titles are local display aliases. Real member IDs, permissions, events and
 // the project's lead stay untouched. Multiple officials can have the same remit.
 import {ellipse,curve,stroke} from './illustrator.js'
 import {illustration,panorama,tintWindow,weatherMotion} from './landscape.js'
+const originalNames=['中书省','门下省','尚书省','吏部','户部','礼部','兵部','刑部','工部']
 const ranks=[
- ['中书省','拟订方案',/策划|产品|研究|规划|需求|分析|research|analyst|product|plan|strategy/i,'#625576'],
- ['门下省','审核把关',/审核|评审|审查|验收|复核|review|approval/i,'#346b63'],
- ['尚书省','统筹执行',/协调|调度|项目管理|统筹|dispatch|coordinat|manager|orchestrat/i,'#964733'],
- ['吏部','人员分工',/人事|人力|成员|组织|recruit|staff|people/i,'#815968'],
- ['户部','资源与账目',/数据|资源|预算|财务|成本|data|budget|cost|resource/i,'#406e77'],
- ['礼部','设计与文书',/设计|文案|文档|内容|美术|design|write|content|copy|editor|doc/i,'#b7553a'],
- ['兵部','部署与运行',/运维|部署|发布|基础设施|ops|deploy|release|infra|sre/i,'#495578'],
- ['刑部','质量与安全',/测试|质检|安全|合规|检查|test|check|security|compliance|qa\b/i,'#495d64'],
- ['工部','建设与开发',/工程|开发|编程|实现|建设|build|dev|engineer|implement|code/i,'#417e78']
+ [tr('中书省','Secretariat'),tr('拟订方案','Planning'),/策划|产品|研究|规划|需求|分析|research|analyst|product|plan|strategy/i,'#625576'],
+ [tr('门下省','Chancery'),tr('审核把关','Review'),/审核|评审|审查|验收|复核|review|approval/i,'#346b63'],
+ [tr('尚书省','State Affairs'),tr('统筹执行','Coordination'),/协调|调度|项目管理|统筹|dispatch|coordinat|manager|orchestrat/i,'#964733'],
+ [tr('吏部','Personnel'),tr('人员分工','Staffing'),/人事|人力|成员|组织|recruit|staff|people/i,'#815968'],
+ [tr('户部','Revenue'),tr('资源与账目','Budget'),/数据|资源|预算|财务|成本|data|budget|cost|resource/i,'#406e77'],
+ [tr('礼部','Rites'),tr('设计与文书','Design and writing'),/设计|文案|文档|内容|美术|design|write|content|copy|editor|doc/i,'#b7553a'],
+ [tr('兵部','War'),tr('部署与运行','Deployment'),/运维|部署|发布|基础设施|ops|deploy|release|infra|sre/i,'#495578'],
+ [tr('刑部','Justice'),tr('质量与安全','Quality and safety'),/测试|质检|安全|合规|检查|test|check|security|compliance|qa\b/i,'#495d64'],
+ [tr('工部','Works'),tr('建设与开发','Engineering'),/工程|开发|编程|实现|建设|build|dev|engineer|implement|code/i,'#417e78']
 ]
-export const offices=ranks.map(([title,duty],i)=>({title,duty,level:i<3?'三省':'六部'}))
+export const offices=ranks.map(([title,duty],i)=>({title,duty,level:i<3?tr('三省','Three Departments'):tr('六部','Six Ministries')}))
 export function ministry(m){
-  if(m.chief)return {title:'御座',duty:'主持议事',color:'#c28425'}
+  if(m.chief)return {title:tr('御座','Throne'),duty:tr('主持议事','Preside'),color:'#c28425'}
   const text=[m.role,m.zone].filter(x=>typeof x==='string')
-  const rank=text.map(x=>ranks.find(([name])=>x.includes(name))||ranks.find(r=>r[2].test(x))).find(Boolean)
-  if(!rank)return {title:'参议',duty:'参与议事',color:'#47717c'}
+  const rank=text.map(x=>ranks.find((_,i)=>x.includes(originalNames[i]))||ranks.find(r=>r[2].test(x))).find(Boolean)
+  if(!rank)return {title:tr('参议','Advisor'),duty:tr('参与议事','Advise'),color:'#47717c'}
   return {title:rank[0],duty:rank[1],color:rank[3]}
 }
 const ink='#49342c',black='#29303b',gilt='#f3c877',ruby='#a73a2c'

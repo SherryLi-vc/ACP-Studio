@@ -11,12 +11,12 @@ LICENSE src/requirements.py src/targets.py tests/test_patch282.py tests/test_pat
 integrations/paperclip/__init__.py integrations/paperclip/client.py integrations/paperclip/driver.py
 integrations/paperclip/start.py integrations/paperclip/worker.py
 VERSION tests/test_release.py AGENTS.md onboard.py adapters/onboarding.py tests/test_onboarding.py 验收与升级.md 项目与会话.md 协作调度.md README.md DESIGN.md cast.py Start.bat acp.py agent.py audit.py supervise.py verify_package.py 工程说明.md 接入与交付.md 项目隔离.md
-adapters/__init__.py adapters/codex.py adapters/project.py tests/test_runtime.py adapters/studio.py adapters/process.py adapters/v5.py
+adapters/__init__.py adapters/codex.py adapters/project.py tests/test_runtime.py adapters/studio.py adapters/language.py adapters/process.py adapters/v5.py
 主动调度.md tests/test_dispatch.py examples/ollama_broker.py examples/office.json examples/project.json examples/observer.py
 office/API.md office/COLLABORATION.md office/__init__.py office/bridge.mjs office/check_live.py
 office/examples/collaboration.json office/examples/write_collaboration.py office/office.py office/package.json
 office/session_view.py office/verify_collaboration.mjs
-office/public/app.js office/public/identity.js office/public/fixtures.js office/public/floorplan.js office/public/placement.js office/public/art.js office/public/collab.js office/public/demo.js office/public/hero.js
+office/public/i18n.js office/public/app.js office/public/identity.js office/public/fixtures.js office/public/floorplan.js office/public/placement.js office/public/art.js office/public/collab.js office/public/demo.js office/public/hero.js
 office/public/human.js office/public/rigs.js office/public/spaces.js office/public/vendor/face-template.js
 office/public/vendor/MediaPipe-LICENSE
 ARTWORK.md
@@ -82,9 +82,11 @@ office/public/style.css office/public/visit.js office/public/vendor/BufferGeomet
 office/public/vendor/RoundedBoxGeometry.js office/public/vendor/three.core.min.js office/public/vendor/three.module.min.js
 maintenance.py src/contract.py src/archive.py src/workspace.py src/changes.py src/policy.py adapters/verification.py adapters/git_evidence.py
 src/__init__.py src/atm_dag.py src/atm_delivery_gap.py src/atm_handoff.py src/atm_proofset.py src/build.py src/engine.py src/schedule.py
-templates/__init__.py templates/site.py templates/site_plan.py templates/checklist.py
+templates/__init__.py templates/site_v2.py tests/test_site_language.py templates/site.py templates/site_plan.py templates/checklist.py
 tests/__init__.py tests/test_contract.py tests/test_atm_dag.py tests/test_atm_delivery_gap.py tests/test_studio.py tests/test_design.py tests/test_boundary.py tests/test_governance.py tests/test_workspace.py
 web/fonts/Manrope-OFL.txt web/fonts/Manrope.ttf web/fonts/Noto-OFL.txt web/fonts/NotoSerifSC.ttf
+adapters/cli_language.py tests/test_cli_language.py adapters/workspace_errors.py tests/test_workspace_errors.py
+web/errors.mjs adapters/errors.py tests/test_errors.py tests/test_error_http.py
 web/dispatch.js src/dispatch.py adapters/controller.py adapters/discovery.py web/icons.js web/index.html web/ui.css web/ui.js web/coordination.js web/workspace.js
 """.split())|{'启动 ACP.command'}
 

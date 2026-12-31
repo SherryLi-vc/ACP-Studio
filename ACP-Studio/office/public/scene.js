@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 import {palette,inscription} from './fixtures.js'
 import {placement,diagnostic,dialPalette,badgeAnchor} from './placement.js'
 import {deskPost} from './identity.js'
@@ -378,7 +379,7 @@ export function makeScene(canvas,bubbles,choose,staff,brand,plates=[]){
     const note=document.getElementById('fitNotice')
     if(grid.issues.length&&view.fixtures){
       const message=diagnostic(grid.issues[0])
-      if(note){note.textContent=message+'。本视口暂用默认安装位置。';note.hidden=false}
+      if(note){note.textContent=message+tr('。本视口暂用默认安装位置。','. Using the default layout at this screen size.');note.hidden=false}
       grid=placement({...view,fixtures:undefined},seating,width,height,labels)
     }else if(note)note.hidden=true
     const wallKey=JSON.stringify(grid.board)
@@ -536,7 +537,7 @@ export function makeScene(canvas,bubbles,choose,staff,brand,plates=[]){
       }
     })
   }
-  let progress={stage:'读取中'},last=-1,shadow=-1,ready=false,loaded=false
+  let progress={stage:tr('读取中','Loading')},last=-1,shadow=-1,ready=false,loaded=false
   window.addEventListener('studio-art',()=>{loaded=true;renderer.shadowMap.needsUpdate=true})
   function frame(at){
     requestAnimationFrame(frame)
@@ -621,7 +622,7 @@ export function makeScene(canvas,bubbles,choose,staff,brand,plates=[]){
       document.body.dataset.look=view.room
       if(view.flat)book??=storybook(canvas)
       book?.visible(view.flat,view.room,view)
-      canvas.setAttribute('aria-label',looks[id][0]+'办公室，点选任意人物查看任务')
+      canvas.setAttribute('aria-label',looks[id][0]+tr('办公室，点选任意人物查看任务',' office. Select anyone to see their task.'))
       // The four illustrators share one set of contact points and walk timing.
       const rig=view.rig
       stations.forEach(({m,toy,furniture})=>{

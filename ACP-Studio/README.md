@@ -114,3 +114,13 @@ python3 -EsB cast.py ../project.json --apply
 - `python3 -IB supervise.py 项目编号 --goal 目标原文.txt` 从只读连接复核原文、依赖、状态、预算和回执。若启动时用了 --data，复核也要指定相同目录。未提供目标原文时不做目标对照。开发席可主动同步已授权的变更，不自动唤醒外部会话。
 - 在包目录运行 `python3 -EsB -m unittest discover -s tests -q`。只使用隔离的合成数据，包含临时本机 HTTP 和本机程序进程测试。Node.js 18+ 可另执行 `node --test office/verify_collaboration.mjs`。运行 `python3 -IB verify_package.py` 核对收到的文件摘要。
 - [设计取舍与验证边界](工程说明.md)列出 V5 门禁、复用来源及剩余缺口。本地版没有多用户隔离、受保护的外部签署或自动发布功能。
+
+## 切换语言 · Switch languages
+
+第一次打开时，工作室按浏览器的语言顺序选择中文或英语。顶部点 **EN** 切到英语，点 **中文** 切回中文。页面会重新加载，回到当前项目。同一个浏览器和本机地址会记住你的选择。换端口后可能需要重新选择。
+
+Studio starts in the first supported language in your browser preferences. Select **EN** for English or **中文** for Simplified Chinese. The page reloads and reopens your project. Your choice is saved in this browser for this local address and port.
+
+新建清单或网站时，当前语言决定生成页面的按钮和提示。之后切换界面语言不会改写项目内容或已交付的文件。外部工具消息、原始记录和部分错误提示可能保留原文。
+
+New checklists and websites use the language selected at creation. Switching later leaves project content and delivered files intact. External messages, original records and some errors may appear in their original language.

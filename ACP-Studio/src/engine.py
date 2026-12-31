@@ -31,6 +31,8 @@ def plan(b,starter=None,template=False):
     p=dict(id=pid,name=line(b.get('name'),32),goal=line(b.get('goal'),600),mode=mode,version=1,phase='active',
            schema=2,issues=[],openings=[],changes=[],decisions={},requests=[],starts=[],control=0,
            verifier=b.get('verifier',''),parallel=b.get('parallel',8),tasks=[],events=[],seq=0,created=now(),candidate='',review=None,rev=0,grants={},total=0,runner="")
+    if template:
+        p['siteLocale']='en' if b.get('siteLocale')=='en' else 'zh-CN'
     if mode=='quick':
         need(starter is not None,'未提供内置模板')
         rows=starter.plan(p,b,line,need)
@@ -190,6 +192,7 @@ def open_attempt(p,t,external):
                 goal=p['goal'],accept=p['accept'],avoid=p['avoid'],task=t['task'],scope=t['scope'],
                 feedback=' / '.join([f['reason'] for f in P.open_issues(p,t)]) or t['reason'],
                 checks=t['checks'],probe=t['probe'],resource=P.resource(t),**P.snapshot(p,t),inputs={d:task_of(p,d)['result']['files'] for d in inputs},digests=inputs)
+    if 'siteLocale' in p:job['siteLocale']=p['siteLocale']
     if p.get('protocol')==4:job['outputs']=t['criteria']['outputs']
     if p.get('assurance'):job.update(assignee=t['owner'],criteria=t['criteria'],assurance=p['assurance'],prior=p.get('prior'))
     job.update(thread=W.child(p,t),parent=W.root(p),assets=t.get('assets',[]),spec=basis['spec'])

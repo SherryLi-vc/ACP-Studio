@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 import {fixtureSchema,validateFields,auditFixtures,partBounds} from './placement.js'
 // ACP Scene Skin v1. Pure data contract shared by the renderer, editor and CLI.
 // No skin may supply code, file paths, network URLs, event names or project data.
@@ -15,8 +16,8 @@ export const builtins = {
 
 export const planes=['ink','pixel','court','orbit']
 export const solids=Object.keys(builtins).filter(k=>!planes.includes(k))
-export const skies={forest:'林间空地',lagoon:'湖畔温室',academy:'高塔与群山',field:'田野村舍',city:'滨水城市'}
-export const letters={envelope:'水彩信封',scroll:'官印卷轴',pixel:'像素信件'}
+export const skies={forest:tr('林间空地','Forest clearing'),lagoon:tr('湖畔温室','Lakeside greenhouse'),academy:tr('高塔与群山','Towers and mountains'),field:tr('田野村舍','Farm cottages'),city:tr('滨水城市','Waterfront city')}
+export const letters={envelope:tr('水彩信封','Watercolor envelope'),scroll:tr('官印卷轴','Sealed scroll'),pixel:tr('像素信件','Pixel letter')}
 export const maxBytes=512*1024
 export const format='acp.scene-skin'
 const choice=values=>({type:'string',enum:values})
@@ -71,50 +72,50 @@ function numbers(v,lo,hi){
   return Array.isArray(v)&&v.length===3&&v.every(n=>Number.isFinite(n)&&n>=lo&&n<=hi)
 }
 function checkModel(data){
-  if(!data||typeof data!=='object'||Array.isArray(data)||!Object.keys(data).length)fail('model','需要有内容的模型对象')
+  if(!data||typeof data!=='object'||Array.isArray(data)||!Object.keys(data).length)fail('model',tr('需要有内容的模型对象','Expected a nonempty model object'))
   let count=0,vertices=0
   for(const [slot,parts] of Object.entries(data)){
     const k='model.'+slot
-    if(!Object.hasOwn(mounts,slot)||!Array.isArray(parts)||!parts.length||parts.length>48)fail(k,'锚点未知或部件数量超出 1–48')
+    if(!Object.hasOwn(mounts,slot)||!Array.isArray(parts)||!parts.length||parts.length>48)fail(k,tr('锚点未知或部件数量超出 1–48','Unknown anchor or part count outside 1–48'))
     for(const [i,p] of parts.entries()){
       const name=k+'['+i+']'
       if(!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).some(f=>!Object.hasOwn(primitive.properties,f))||
-        !primitive.properties.shape.enum.includes(p.shape))fail(name,'几何类型或字段无效')
+        !primitive.properties.shape.enum.includes(p.shape))fail(name,tr('几何类型或字段无效','Invalid shape or field'))
       const limit=mounts[slot]
       if(!numbers(p.at,-limit,limit)||!numbers(p.size,.001,2*limit)||p.at.some((x,j)=>Math.abs(x)+p.size[j]/2>limit+1e-8)||
-         (p.rotate!==undefined&&!numbers(p.rotate,-360,360)))fail(name,'坐标或尺寸超出锚点范围 ±'+limit)
-      if(p.rotate&&partBounds(p).some(r=>r>limit+1e-7))fail(name,'旋转后超出锚点边界，可能穿模')
+         (p.rotate!==undefined&&!numbers(p.rotate,-360,360)))fail(name,tr('坐标或尺寸超出锚点范围 ±','Position or size outside anchor range ±')+limit)
+      if(p.rotate&&partBounds(p).some(r=>r>limit+1e-7))fail(name,tr('旋转后超出锚点边界，可能穿模','Rotated part exceeds the anchor bounds'))
       if(typeof p.color!=='string'||!(/^#[0-9a-fA-F]{6}$/.test(p.color)||
-          !['left','right'].includes(slot)&&['shirt','trim','fur'].includes(p.color)))fail(name,'颜色无效')
-      if(p.blink!==undefined&&(typeof p.blink!=='boolean'||!['head','leadHead'].includes(slot)))fail(name,'只有头部可以眨眼')
+          !['left','right'].includes(slot)&&['shirt','trim','fur'].includes(p.color)))fail(name,tr('颜色无效','Invalid color'))
+      if(p.blink!==undefined&&(typeof p.blink!=='boolean'||!['head','leadHead'].includes(slot)))fail(name,tr('只有头部可以眨眼','Blinking is only supported on heads'))
       if(p.shape==='mesh'){
         const v=p.vertices
-        if(!Array.isArray(v)||!v.length||v.length>768||v.length%3||!v.every(t=>numbers(t,-.5,.5)))fail(name,'每 3 个顶点构成一个三角面')
+        if(!Array.isArray(v)||!v.length||v.length>768||v.length%3||!v.every(t=>numbers(t,-.5,.5)))fail(name,tr('每 3 个顶点构成一个三角面','Provide three vertices per triangle'))
         vertices+=v.length
-      }else if(p.vertices!==undefined)fail(name,'只有 mesh 支持 vertices')
-      if(++count>120||vertices>3072)fail('model','模型超过 120 个部件或 1024 个三角面')
+      }else if(p.vertices!==undefined)fail(name,tr('只有 mesh 支持 vertices','Only mesh supports vertices'))
+      if(++count>120||vertices>3072)fail('model',tr('模型超过 120 个部件或 1024 个三角面','Model exceeds 120 parts or 1024 triangles'))
     }
   }
 }
 export function pngBytes(url){
   const s=url.slice(22)
   let bin
-  try{bin=atob(s)}catch{fail('panorama','Base64 编码不完整')}
+  try{bin=atob(s)}catch{fail('panorama',tr('Base64 编码不完整','Invalid Base64'))}
   const data=Uint8Array.from(bin,x=>x.charCodeAt(0)),v=new DataView(data.buffer)
-  if(bin.length<57||bin.slice(0,8)!=='\x89PNG\r\n\x1a\n'||bin.slice(12,16)!=='IHDR')fail('panorama','需要 PNG 图片')
+  if(bin.length<57||bin.slice(0,8)!=='\x89PNG\r\n\x1a\n'||bin.slice(12,16)!=='IHDR')fail('panorama',tr('需要 PNG 图片','Expected a PNG image'))
   const w=v.getUint32(16),h=v.getUint32(20)
-  if(w<1||h<1||w>2048||h>1024)fail('panorama','图片最大 2048 × 1024')
+  if(w<1||h<1||w>2048||h>1024)fail('panorama',tr('图片最大 2048 × 1024','Maximum size is 2048 × 1024'))
   let n=8,body=false
   while(n+12<=bin.length){
     const size=v.getUint32(n),type=bin.slice(n+4,n+8),end=n+8+size
     if(end+4>bin.length||!['IHDR','IDAT','IEND','PLTE','tRNS','sRGB','gAMA','cHRM','pHYs'].includes(type)
-      ||(type==='IHDR'&&(n!==8||size!==13)))fail('panorama','请让制作者重新导出无附加数据的静态 PNG')
+      ||(type==='IHDR'&&(n!==8||size!==13)))fail('panorama',tr('请让制作者重新导出无附加数据的静态 PNG','Re-export a static PNG without metadata'))
     let crc=-1
     for(let j=n+4;j<end;j++){
       crc^=data[j]
       for(let k=0;k<8;k++)crc=(crc>>>1)^(crc&1?0xedb88320:0)
     }
-    if((~crc>>>0)!==v.getUint32(end))fail('panorama','图片校验失败')
+    if((~crc>>>0)!==v.getUint32(end))fail('panorama',tr('图片校验失败','Image checksum failed'))
     if(type==='IDAT')body=true
     n=end+4
     if(type==='IEND'){
@@ -122,32 +123,32 @@ export function pngBytes(url){
       break
     }
   }
-  fail('panorama','图片不完整')
+  fail('panorama',tr('图片不完整','Incomplete image'))
 }
 export function validate(d){
-  if(!d||typeof d!=='object'||Array.isArray(d))fail('skin','应为一个 JSON 对象')
-  for(const k of schema.required)if(!Object.hasOwn(d,k))fail(k,'缺少必填项')
-  if(d.format!==format||d.version!==1)fail('format / version','需要 acp.scene-skin 第 1 版')
+  if(!d||typeof d!=='object'||Array.isArray(d))fail('skin',tr('应为一个 JSON 对象','Expected a JSON object'))
+  for(const k of schema.required)if(!Object.hasOwn(d,k))fail(k,tr('缺少必填项','Required field missing'))
+  if(d.format!==format||d.version!==1)fail('format / version',tr('需要 acp.scene-skin 第 1 版','Expected acp.scene-skin version 1'))
   const arm=planes.includes(d.room)?arms[0]:arms[1]
   for(const [k,v] of Object.entries(d)){
-    if(!Object.hasOwn(core,k)&&!Object.hasOwn(arm,k))fail(k.slice(0,40),'未知字段或与空间类型不兼容')
+    if(!Object.hasOwn(core,k)&&!Object.hasOwn(arm,k))fail(k.slice(0,40),tr('未知字段或与空间类型不兼容','Unknown field or incompatible room type'))
     const rule=Object.hasOwn(core,k)?core[k]:arm[k]
-    if(rule.enum&&!rule.enum.includes(v))fail(k,'可选 '+rule.enum.join(' / '))
+    if(rule.enum&&!rule.enum.includes(v))fail(k,tr('可选 ','Choose from ')+rule.enum.join(' / '))
     if(rule.type==='string'&&(typeof v!=='string'||(rule.maxLength&&[...v].length>rule.maxLength)
       ||(rule.pattern&&!new RegExp(rule.pattern).test(v))||rule.not?.enum.includes(v)||/[\n\r\u2028\u2029]/.test(v)))
-      fail(k, k==='name'?'请使用 1 至 20 个字符，避开内置名称和首尾空格':k.endsWith('Color')?'颜色请使用 #RRGGBB':'格式不正确或超出长度')
+      fail(k, k==='name'?tr('请使用 1 至 20 个字符，避开内置名称和首尾空格','Use 1–20 characters without reserved names or leading or trailing spaces'):k.endsWith('Color')?tr('颜色请使用 #RRGGBB','Use #RRGGBB for colors'):tr('格式不正确或超出长度','Invalid format or length'))
   }
   if(d.model!==undefined){
-    if((d.cast||d.room)!=='grove')fail('model','自定义部件使用 grove 骨架')
+    if((d.cast||d.room)!=='grove')fail('model',tr('自定义部件使用 grove 骨架','Custom parts require the grove rig'))
     checkModel(d.model)
   }
   if(d.leadFace!==undefined){
-    if((d.cast||d.room)!=='pixel')fail('leadFace','需要像素角色')
+    if((d.cast||d.room)!=='pixel')fail('leadFace',tr('需要像素角色','Requires a pixel character'))
     if(!Array.isArray(d.leadFace)||d.leadFace.length!==16||!d.leadFace.some(s=>typeof s==='string'&&/[12345e]/.test(s))||
-      !d.leadFace.every(s=>typeof s==='string'&&s.length===16&&new RegExp(face.items.pattern).test(s)))fail('leadFace','需要 16 × 16 的像素图')
+      !d.leadFace.every(s=>typeof s==='string'&&s.length===16&&new RegExp(face.items.pattern).test(s)))fail('leadFace',tr('需要 16 × 16 的像素图','Requires a 16 × 16 pixel image'))
   }
   if(d.panorama){
-    if(d.window)fail('window','自带图片与内置窗景只能选一个')
+    if(d.window)fail('window',tr('自带图片与内置窗景只能选一个','Choose a custom image or a built-in view'))
     pngBytes(d.panorama)
   }
   validateFields(d)
@@ -155,14 +156,14 @@ export function validate(d){
   return d
 }
 export function parseSkin(text){
-  if(typeof text!=='string'||new TextEncoder().encode(text).length>maxBytes)fail('skin','文件不能超过 512 KiB')
+  if(typeof text!=='string'||new TextEncoder().encode(text).length>maxBytes)fail('skin',tr('文件不能超过 512 KiB','File exceeds 512 KiB'))
   let value
-  try{value=JSON.parse(text.replace(/^\uFEFF/,''))}catch{fail('skin','无法解析 JSON，请检查逗号与引号')}
+  try{value=JSON.parse(text.replace(/^\uFEFF/,''))}catch{fail('skin',tr('无法解析 JSON，请检查逗号与引号','Invalid JSON. Check commas and quotes.'))}
   return validate(value)
 }
 export function serialize(d){
   const text=JSON.stringify(validate(d),null,2)+'\n'
-  if(new TextEncoder().encode(text).length>maxBytes)fail('skin','文件不能超过 512 KiB')
+  if(new TextEncoder().encode(text).length>maxBytes)fail('skin',tr('文件不能超过 512 KiB','File exceeds 512 KiB'))
   return text
 }
 export function compileSkin(entry){

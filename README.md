@@ -2,20 +2,19 @@
 
 [![自动验证 · Verify ACP Studio](https://github.com/SherryLi-vc/ACP-Studio/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/SherryLi-vc/ACP-Studio/actions/workflows/verify.yml)
 
-**用于给多个 AI 助手分工、检查文件的本地虚拟办公室**<br>
-A local virtual office for assigning tasks to AI agents and reviewing their files.
+**给多个 AI 助手分工、看交接、审文件的本地虚拟办公室**<br>
+A local virtual office for assigning AI tasks, tracking handoffs and reviewing files.
 
-如果你同时用几个 AI 助手或脚本做一个项目，打开浏览器就能看见谁在做什么、谁在等你检查文件。<br>
-If you work with several AI agents or scripts, open the office in your browser to see who’s working and whose files need your review.
-
-在[九种办公室](#scenes)里，同一次交接有不同的样子。像素田园里，测试员把文件送到 Ruby 的桌前。<br>
-The same handoff plays out across [nine office styles](#scenes). In Pixel Farm, the tester carries a file to Ruby’s desk.
+同时用几个 AI 助手做项目时，点开工位就知道谁在忙、谁在等你。界面可切换中英文，换到[其他场景](#scenes)也能接着做。<br>
+Working with several AI agents? Select a desk to see who’s busy and who needs you. Switch between English and Chinese or try [nine office styles](#scenes) without losing your place.
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/pixel.jpg">
-    <img src="docs/images/delivery.gif" alt="像素田园演示，测试员起身、递信给 Ruby，再回到座位 · The tester walks to Ruby, hands over the file and returns to work">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/animal-handoff.jpg">
+    <img src="docs/images/animal-handoff.gif" alt="可爱动物演示里，测试员把 signup.py 交给 Ruby 检查 · In the Animal Office demo, the tester hands signup.py to Ruby for review">
   </picture>
+  <br>
+  <a href="https://github.com/SherryLi-vc/ACP-Studio/raw/refs/heads/main/docs/media/acp-studio-en.mp4">下载 42 秒英文演示 · Download the 42-second English demo (MP4)</a>
 </p>
 
 - **看进度 · Check progress**：点工位就能看任务、等待原因和更新时间。<br>
@@ -30,8 +29,8 @@ The same handoff plays out across [nine office styles](#scenes). In Pixel Farm, 
 <a id="start"></a>
 ## 快速开始 · Quick start
 
-需要 Git、Python 3.9+ 和现代浏览器。本机演示只用 Python 标准库，无需模型密钥。界面为中文，[双语指南](docs/guide.md)列出按钮对照。<br>
-Use Git, Python 3.9+ and a modern browser. The demo runs on the standard library without model credentials. The UI is in Chinese. The [bilingual guide](docs/guide.md) maps the controls to English.
+需要 Git、Python 3.9+ 和现代浏览器。本机演示只用 Python 标准库，无需模型密钥。顶部点 **EN** 或 **中文** 切换界面语言。[使用指南](docs/guide.md)<br>
+Use Git, Python 3.9+ and a modern browser. The demo runs on the standard library without model credentials. Select **EN** or **中文** in the top bar to switch languages. [Quick guide](docs/guide.md)
 
 ```sh
 git clone https://github.com/SherryLi-vc/ACP-Studio.git
@@ -41,7 +40,7 @@ python3 -EsB acp.py --no-discovery --open
 ```
 
 Windows 可用 `py -3` 替换 `python3`。浏览器打开后点击 **查看演示 → 演示交接**。按 Ctrl+C 停止服务。  
-On Windows, substitute `py -3` for `python3`. Choose **查看演示 (View demo) → 演示交接 (Run handoff)**. Stop the server with Ctrl+C.
+On Windows, substitute `py -3` for `python3`. Choose **View demo → Play demo**. Stop the server with Ctrl+C.
 
 <a id="scenes"></a>
 ## 九种场景皮肤 · Nine office styles
@@ -64,7 +63,7 @@ Use the arrows below the office to try a different look, or select the scene nam
 | **积木小人 · Brick Workshop** | **写实空间 · Waterfront Office** | **火柴人 · Stick Figures** |
 | [![积木小人 · Brick Workshop](docs/images/toy.jpg)](docs/images/toy.jpg)<br>积木小人用钳形手传递文件。<br>Brick figures pass files with claw hands. | [![写实空间 · Waterfront Office](docs/images/studio.jpg)](docs/images/studio.jpg)<br>落地窗外就是河岸和城市。<br>Life-sized figures overlooking the waterfront. | [![火柴人 · Stick Figures](docs/images/orbit.jpg)](docs/images/orbit.jpg)<br>几笔线条，画出表情和动作。<br>Faces and gestures drawn in a few strokes. |
 
-[看大图和精灵对话动图 · Full gallery and animated conversation](docs/gallery.md)　/　[试试自定义皮肤 · Try a custom skin](ACP-Studio/examples/star-library.acpskin.json)
+[像素田园交接 · Pixel Farm handoff](docs/images/delivery.gif)　/　[看大图和精灵对话动图 · Full gallery and animated conversation](docs/gallery.md)　/　[试试自定义皮肤 · Try a custom skin](ACP-Studio/examples/star-library.acpskin.json)
 
 ## 一起做个网页 · Build a page together
 

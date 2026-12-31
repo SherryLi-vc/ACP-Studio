@@ -616,3 +616,13 @@ body .bubble,body .bubble.beside{border-radius:10px}
 @media(prefers-reduced-motion:reduce){
   button:active,.bar button:active,#close:active{scale:1}
 }
+
+/* The English labels are longer. Keep the first tab reachable even on a narrow phone. */
+@media(max-width:820px){
+  :lang(en) nav.bar{max-width:calc(100% - 16px);overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+  :lang(en) nav.bar button{flex-shrink:0;font-size:13px;padding-inline:8px}
+  :lang(en) nav.bar button:focus-visible{outline-offset:-2px}
+}
+@media(max-width:620px){
+  :lang(en) nav.bar button svg{display:none}
+}

@@ -64,7 +64,7 @@ i{display:inline-block;width:8px;height:8px;border-radius:100%;background:var(--
 }
 .intro{min-width:0;padding-bottom:48px}
 .intro h1{font:600 clamp(40px,4.6vw,72px)/1.26 StudioSong,"Songti SC",serif;letter-spacing:-.03em}
-.intro h1 span{font:650 1em/1.1 Manrope,sans-serif;letter-spacing:-.04em;color:var(--sage)}
+.intro h1 span:first-child{font:650 1em/1.1 Manrope,sans-serif;letter-spacing:-.04em;color:var(--sage)}
 .intro p{margin:24px 0 32px;font-size:clamp(16px,1.35vw,19px);line-height:1.8;color:var(--body)}
 .intro .line{gap:16px}
 .intro button{min-height:48px;padding:0 24px;font-size:16px}
@@ -345,4 +345,25 @@ body[data-home]:not(.empty) .picker{max-width:27vw}
   .intro button{padding-inline:16px}
   .intro .line{gap:8px}
   body:not([data-home]) .top .picker{max-width:none!important}
+}
+
+/* Keep the language control reachable on the smallest office toolbar. */
+#language{min-width:40px;padding-inline:0;font-size:14px}
+:lang(en) .intro h1{font-family:Georgia,serif;font-weight:500}
+:lang(en) .wide,:lang(en) .actions button{white-space:normal;overflow-wrap:anywhere}
+:lang(en) .task h3{min-width:0;overflow-wrap:anywhere}
+:lang(en) .badge{flex-shrink:0}
+@media(max-width:1150px){
+  html[lang=en] #online,html[lang=en] #lookLabel{display:none}
+  html[lang=en] .top{gap:8px}
+}
+@media(max-width:680px){
+  .top #online{display:none}
+  html[lang=en] .top{gap:0}
+  .legend #hint{display:none}
+}
+@media(max-width:390px){
+  html[lang=en] .intro button{padding-inline:8px}
+  html[lang=en] .intro .line{gap:8px}
+  .top .wordmark.text{padding-inline:0}
 }

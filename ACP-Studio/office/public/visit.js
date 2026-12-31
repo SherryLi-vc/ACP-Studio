@@ -1,3 +1,4 @@
+import {t as tr} from './i18n.js'
 import {T,group,box,ball,tube,bake,shade,PI,cream} from './art.js'
 import {liftPage} from './models.js'
 
@@ -213,7 +214,7 @@ export function courier(scene,stations,notice){
     const root=a.toy.root
     scene.attach(root)
     trip={contact:0,kind,speed,a,b,side,exit,gap,path,root,travel,length,read,prep,reduced,letter,mail,callback,exchangeTime,choreography,
-      elapsed:0,stay:0,ratio:0,phase:'准备交接',paused:false}
+      elapsed:0,stay:0,ratio:0,phase:tr('准备交接','Preparing'),paused:false}
   }
   function advance(dt){
     if(!trip||trip.paused)return
@@ -282,13 +283,13 @@ export function courier(scene,stations,notice){
     if(b.pose.visit)b.pose.cue=together?(letter?'receive':'listen'):null
     notice.hidden=!together
     v.stay=greet
-    v.phase=reduced?(letter?'当面交接':'当面沟通'):
-      back?(d<0?'回到座位':'返回工位'):
-      d<-.96?(v.kind==='dispatch'?'取任务单':v.kind==='report'?'整理汇报':letter?'准备交接':'准备沟通'):
-      d<0?'起身':stay<0?'走向工位':!letter?'当面沟通':
-      stay<1.36?(v.kind==='dispatch'?'递出任务单':v.kind==='report'?'呈交结果':'递出文件'):
-      stay<2.25?'接住文件':stay<4.05?(v.kind==='dispatch'?'查看任务':v.kind==='report'?'听取汇报':'查看文件'):
-      stay<5.45?'放到桌上':'当面沟通'
+    v.phase=reduced?(letter?tr('当面交接','Handoff'):tr('当面沟通','Discussing')):
+      back?(d<0?tr('回到座位','Back at desk'):tr('返回工位','Returning')):
+      d<-.96?(v.kind==='dispatch'?tr('取任务单','Picking up the brief'):v.kind==='report'?tr('整理汇报','Preparing report'):letter?tr('准备交接','Preparing'):tr('准备沟通','Preparing to talk')):
+      d<0?tr('起身','Standing up'):stay<0?tr('走向工位','Walking over'):!letter?tr('当面沟通','Discussing'):
+      stay<1.36?(v.kind==='dispatch'?tr('递出任务单','Assigning task'):v.kind==='report'?tr('呈交结果','Sharing results'):tr('递出文件','Passing file')):
+      stay<2.25?tr('接住文件','Receiving file'):stay<4.05?(v.kind==='dispatch'?tr('查看任务','Reading brief'):v.kind==='report'?tr('听取汇报','Listening'):tr('查看文件','Reviewing file')):
+      stay<5.45?tr('放到桌上','Putting file down'):tr('当面沟通','Discussing')
   }
   function target(w,h,portrait,normalZ){
     if(!trip)return
