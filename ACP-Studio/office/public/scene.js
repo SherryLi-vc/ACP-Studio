@@ -2,7 +2,7 @@ import {t as tr} from './i18n.js'
 import {palette,inscription} from './fixtures.js'
 import {placement,diagnostic,dialPalette,badgeAnchor} from './placement.js'
 import {deskPost} from './identity.js'
-import {setDesign,clearSet,furniture,lighting} from './spaces.js'
+import {monitorMark,setDesign,clearSet,furniture,lighting} from './spaces.js'
 import {courier} from './visit.js'
 import {T,PI,painter,exterior,tau,random,group,mesh,box,ball,cyl,ring,tube,texture,picture,shade,bake,leaf,plant,flower,books,label,cream,black,gold,oak} from './art.js'
 import {character} from './models.js'
@@ -61,26 +61,31 @@ function computer(p,m,chief,sign){
   box(screen,0x2e4238,0,-.006,-.071,wide-.072,.817,.031,.015)
   box(screen,0x5d6a60,0,-.006,-.089,wide-.125,.769,.014)
   for(let i=0;i<5;i++)box(screen,i%2?0xc5e1d6:gold,-.139,.24-.107*i,-.099,.75-.08*i,.025,.01)
-  label(screen,0,0,.077,.812,.377,m.icon,'#fff8df',154)
+  const mark=monitorMark(screen,.048,.081)
   ball(screen,0xa0f5b0,wide*.409,-.348,.074,.024,.019,.012)
   const keyboard=group(p,.012,1.035,.924)
   box(keyboard,cream,0,.027,0,1.09,.069,.398,.031)
   for(let i=0;i<9;i++)for(let j=0;j<3;j++)
     box(keyboard,0x8b9a94,i*.114-.458,.07,-.11+j*.113,.081,.033,.077)
   ball(keyboard,cream,-sign*.63,.04,0,.091,.06,.134)
+  return mark
 }
 export function desk(p,m,i,steam){
   const seat=group(p),warm=group(p),set=group(p),custom=group(seat)
   const old=classicDesk(warm,m,i,steam)
   seat.add(old.seat)
   p.add(old.mug,old.mug.userData.shadow)
-  let mode='grove',detail
-  return {seat,mug:old.mug,dress(id,model=m){
+  let mode='grove',detail,update=old.mark,key=''
+  return {seat,mug:old.mug,mark(next){
+    if(next===key)return
+    key=next;update(key)
+  },dress(id,model=m){
     if(mode===id&&detail===model.parts)return
     mode=id;detail=model.parts
     warm.visible=old.seat.visible=id==='grove'
     clearSet(set);clearSet(custom)
-    if(!warm.visible)furniture(set,custom,m,i,id)
+    update=warm.visible?old.mark:furniture(set,custom,m,i,id)
+    update(key)
     if(detail?.desk)parts(set,detail.desk,model,...badgeAnchor(m.chief))
   }}
 }
@@ -135,10 +140,10 @@ function classicDesk(p,m,i,steam){
       box(p,0x566975,-sign*1.171,1.144,1.705,.052,.055,.577,.021).rotation.y=.107
     }
   }
-  computer(p,m,chief,sign)
+  const mark=computer(p,m,chief,sign)
   const mug=coffee(p,-sign*1.031,1.053,1.355,m.pc,steam)
   bake(p,[seat,mug]);bake(seat)
-  return {seat,mug}
+  return {seat,mug,mark}
 }
 
 // A bevelled backing, skin-specific hardware and a replaceable printed face.
@@ -655,7 +660,12 @@ export function makeScene(canvas,bubbles,choose,staff,brand,plates=[]){
       if(walk.trip||reduced.matches)return
       motions.play(id,clip,time)
     },
-    state(id,state){stations.find(s=>s.m.id===id).state=state},
+    state(id,state,mark=''){
+      const station=stations.find(s=>s.m.id===id)
+      station.state=state
+      station.mark=mark
+      station.furniture.mark(mark)
+    },
     day
   }
 }

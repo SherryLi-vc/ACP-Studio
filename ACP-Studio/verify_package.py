@@ -16,7 +16,7 @@ adapters/__init__.py adapters/codex.py adapters/project.py tests/test_runtime.py
 office/API.md office/COLLABORATION.md office/__init__.py office/bridge.mjs office/check_live.py
 office/examples/collaboration.json office/examples/write_collaboration.py office/office.py office/package.json
 office/session_view.py office/verify_collaboration.mjs
-office/public/i18n.js office/public/app.js office/public/identity.js office/public/fixtures.js office/public/floorplan.js office/public/placement.js office/public/art.js office/public/collab.js office/public/demo.js office/public/hero.js
+office/public/i18n.js office/public/app.js office/public/identity.js office/public/marks.js office/public/fixtures.js office/public/floorplan.js office/public/placement.js office/public/art.js office/public/collab.js office/public/demo.js office/public/hero.js
 office/public/human.js office/public/rigs.js office/public/spaces.js office/public/vendor/face-template.js
 office/public/vendor/MediaPipe-LICENSE
 ARTWORK.md

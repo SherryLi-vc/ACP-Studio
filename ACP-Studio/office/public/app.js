@@ -1,3 +1,4 @@
+import {deskMark} from './marks.js'
 import {t as tr, en, locale} from './i18n.js'
 import {weatherControl} from './outlook.js'
 import {outside} from './weather.js'
@@ -202,13 +203,15 @@ function start(cfg){
       if(card.content!==key){
         card.content=key
         card.changed=performance.now()
-        model.textContent=desc.model
-        model.hidden=!desc.model
+        const previous=!m.program&&['waiting','idle'].includes(r.state)&&r.lastModel
+        model.textContent=desc.model||(previous?tr('上次 · ','Last · ')+previous:'')
+        model.hidden=!model.textContent
         btn.title=[desc.post,desc.detail,...(['running','waiting'].includes(r.state)?lines:[])].join('\n')
       }
       const txt=taskLine(r,Math.floor((performance.now()-card.changed)/5000))
       totals[r.state]++
-      if(value.textContent!==txt||btn.dataset.state!==r.state||card.lastModel!==desc.model){
+      const mark=deskMark(m,r,demo)
+      if(card.mark!==mark||value.textContent!==txt||btn.dataset.state!==r.state||card.detail!==desc.detail){
         value.textContent=txt
         card.state.hidden=!txt
         if(btn.dataset.state!==r.state){
@@ -216,9 +219,10 @@ function start(cfg){
           btn.dataset.mode=r.state==='running'?'typing':r.state==='idle'?'rest':r.state
           activity.innerHTML=stateIcon(r.state)
         }
-        card.lastModel=desc.model
+        card.detail=desc.detail
         btn.setAttribute('aria-label',[desc.post,desc.detail,labels[r.state],txt,tr('查看详情','View details')].filter(Boolean).join(tr('，',', ')))
-        scene?.state(m.id,r.state)
+        card.mark=mark
+        scene?.state(m.id,r.state,mark)
       }
     }
     const live=totals.running+tr(' 工作',' working')+(totals.waiting?' · '+totals.waiting+tr(' 等待',' waiting'):'')+' · '+totals.idle+tr(' 休息',' idle')+(totals.unknown?' · '+totals.unknown+tr(' 未知',' unknown'):'')
@@ -272,7 +276,7 @@ function start(cfg){
     const ticket=data?.observe
     if(!ticket||!connected||!scene||!document.body.classList.contains('ready'))return
     observed(ticket,{seats:cards.map(c=>({id:c.m.id,state:c.btn.dataset.state,
-      model:c.model.hidden?'':c.model.textContent,line:c.state.hidden?'':c.value.textContent,
+      model:c.btn.dataset.state==='running'?c.model.textContent:'',line:c.state.hidden?'':c.value.textContent,
       executor:c.executor.textContent,post:c.plate.textContent,kind:c.btn.dataset.kind,
       mark:c.activity.innerHTML===marks[c.btn.dataset.state]?c.btn.dataset.state:'',
       mode:c.btn.dataset.mode})),

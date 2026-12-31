@@ -169,7 +169,7 @@ import {cover,coverSeats,coverFrame,plan,framing,wallDial,clockAngles,looks,vali
 
 // Run the shipped Three.js rigs headlessly. Only 2D texture painting is stubbed.
 async function rigFixture(){
-  const canvas={getContext:()=>({createRadialGradient:()=>({addColorStop(){}}),fillText(){},fillRect(){}})}
+  const canvas={getContext:()=>({createRadialGradient:()=>({addColorStop(){}}),fillText(){},fillRect(){},clearRect(){},save(){},restore(){},translate(){},scale(){}})}
   const original=globalThis.document
   globalThis.document={createElement:()=>canvas}
   try{
@@ -849,7 +849,7 @@ test('scene skin · changing room and rig during a paused handoff preserves even
   const {stations,walk,T}=await rigFixture()
   arrange(stations,framing(7,1280,650))
   const saved=globalThis.document
-  globalThis.document={createElement:()=>({getContext:()=>({createRadialGradient:()=>({addColorStop(){}}),fillText(){},fillRect(){}})})}
+  globalThis.document={createElement:()=>({getContext:()=>({createRadialGradient:()=>({addColorStop(){}}),fillText(){},fillRect(){},clearRect(){},save(){},restore(){},translate(){},scale(){}})})}
   try{
     const a=stations[1],b=stations[0]
     const event=Object.freeze({type:'report',src:a.m.id,dst:b.m.id,text:'synthetic'})
@@ -1489,4 +1489,22 @@ test('fixture import • a nonstandard live viewport is checked before saving',a
     if(original===undefined)delete globalThis.document
     else globalThis.document=original
   }
+})
+
+import {deskMark} from './public/marks.js'
+test('desk decals follow the model, not the host application or preset',()=>{
+  const seat={agent:'Claude Code',model:'claude-sonnet-4'}
+  for(const [model,expected] of [
+    ['gpt-6.3-astra','openai'],['k3.1-pro','kimi'],['Kimi K2','kimi'],
+    ['glm-5.4','zhipu'],['grok-4.7-build','grok'],['Claude Sonnet 4','claude'],
+    ['google/gemini-2.5-pro','gemini'],['DeepSeek-V3','deepseek'],['Qwen3','qwen'],
+    ['unknown',''],['not-gpt-4',''],['grokery',''],['','']
+  ])assert.equal(deskMark(seat,{state:'running',model,lastModel:'glm-5'}),expected)
+  for(const state of ['waiting','idle']){
+    assert.equal(deskMark(seat,{state,lastModel:'k3.1-pro',model:'glm-5.4'}),'kimi')
+    assert.equal(deskMark(seat,{state,model:'glm-5.4'}),'')
+  }
+  assert.equal(deskMark(seat,{state:'unknown',model:'glm-5.4',lastModel:'kimi'}),'')
+  assert.equal(deskMark({program:true},{state:'running',model:'glm-5.4'}),'script')
+  assert.equal(deskMark(seat,{state:'idle',model:'Atlas Lite'},true),'A')
 })

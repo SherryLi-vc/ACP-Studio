@@ -26,6 +26,12 @@ Select **View demo**. Click a waiting worker to see the reason, source and times
 
 ![可爱动物办公室里的工作与等待 · Active and waiting workers in Animal Office](images/grove.jpg)
 
+**电脑上的标志怎么看？** 工作时，标志对应工具上报的模型。等待或休息时，看气泡里的「上次」，它指的是上次交付用的模型。同一个工具可以使用不同模型。没有可识别的记录时，电脑显示通用图案。本地程序显示终端符号。<br>
+**What does the logo mean?** While an agent works, the monitor shows the model reported by its tool. When it waits or rests, “Last” refers to the previous delivery. One tool can run different models. Unrecognized models get a neutral symbol, and local scripts get a terminal symbol.
+
+图中团队和模型记录均为演示数据。标志不能证明模型身份或费用。<br>
+The screenshots use sample teams and simulated model reports. Logos do not verify model identity or billing.
+
 | 标记 · Indicator | 读法 · Meaning |
 | --- | --- |
 | 绿色跳动条 · Green bars | 工作中 · Working |

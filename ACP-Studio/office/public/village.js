@@ -1,3 +1,4 @@
+import {drawMark} from './marks.js'
 // Quantise the edges in physical pixels, never downsample a perspective render.
 // Adjacent sprite cells share the very same edge on fractional-DPR displays.
 import {panorama,tintWindow,weatherMotion} from './landscape.js'
@@ -162,7 +163,7 @@ function limb(c,p,s,x,y,held,k=0){
   if(!held)palm()
   return palm
 }
-function desk(c,m,t,_,working){
+function desk(c,m,t,_,working,mark){
   grid(c,r=>{
     for(const s of [-1,1]){
       r(s*139-15,-46,30,78,edge);r(s*139-10,-46,19,71,line);r(s*139-7,-34,6,54,oak)
@@ -176,13 +177,13 @@ function desk(c,m,t,_,working){
     const x=m.pcSide<0?-107:107
     r(x-25,-90,50,22,edge);r(x-32,-76,64,6,line)
     r(x-47,-159,94,69,ink);r(x-41,-153,82,58,'#36605c');r(x-35,-150,70,49,'#47837d')
-    r(x-5,-136,10,24,snow);r(x-12,-129,24,10,snow);r(x-4,-128,8,8,amber)
     r(x+25,-105,6,5,working?'#93f59d':edge)
     r(-x-22,-111,44,33,edge);r(-x-17,-106,34,22,'#ad5135');r(-x-6,-137,6,30,'#417640')
     r(-x,-132,18,11,'#578d4b');r(-x-18,-123,16,11,'#8dc252')
     for(const s of [-1,1])r(-x-3+s*8,-143,14,13,amber)
     r(-x-8,-150,16,28,amber);r(-x-6,-142,12,10,line)
   })
+  drawMark(c,mark,m.pcSide<0?-107:107,-125,40,snow)
 }
 function letter(c,p){
   c.save();c.globalAlpha=p.alpha

@@ -1,3 +1,4 @@
+import {drawMark} from './marks.js'
 import {deskPost} from './identity.js'
 import {inscription} from './fixtures.js'
 import {dialPalette} from './placement.js'
@@ -173,7 +174,7 @@ function landscape(c,w,h,night,t,home,v,wall,view,frame){
     c.restore()
   }
 }
-function bench(c,m,t,copy,working){
+function bench(c,m,t,copy,working,mark){
   const width=m.chief?401:366,flipped=m.pcSide<0
   c.save()
   if(flipped)c.scale(-1,1)
@@ -182,11 +183,14 @@ function bench(c,m,t,copy,working){
     curve(c,'#bf8754',13,-180,-68,180,-68)
     for(const s of [-1,1])curve(c,'#b89168',10,s*138,-63,s*147,30)
   }
+  if(copy&&mark)drawMark(c,mark,width*.361,-70-width*.117,width*.082,'#fff9e9',flipped)
   const [,tone,dark,accent]=spirit(m)
   const sx=width*.292,sy=-70-width*.105
-  ellipse(c,sx,sy,10,10,dark,'#ffefcf',0,1.5)
-  ellipse(c,sx-2,sy+1,6,4,tone,null,-.66)
-  ellipse(c,sx+5,sy-4,3,3,working?accent:'#cbd6cf')
+  if(!copy||!mark){
+    ellipse(c,sx,sy,10,10,dark,'#ffefcf',0,1.5)
+    ellipse(c,sx-2,sy+1,6,4,tone,null,-.66)
+    ellipse(c,sx+5,sy-4,3,3,working?accent:'#cbd6cf')
+  }
   for(let j=0;j<2;j++){
     const d=(t*.56+j*.5)%1
     curve(c,'rgba(122,110,94,'+(.4*Math.sin(d*Math.PI))+')',1.23,-.238*width,-width*.041-70-d*20,-.258*width,-91-d*25,-.226*width,-103-d*19)
@@ -275,7 +279,7 @@ export function storybook(source,home=false){
         body=(actors?.person||person)(c,m,time,pose,state,turn)
       })])
       queue.push([seat.y+.11*seat.size,()=>station(()=>{
-        ;(desks?.desk||bench)(c,m,time,desk,state==='running')
+        ;(desks?.desk||bench)(c,m,time,desk,state==='running',obj.mark)
         if(obj.anchor){
           const a=obj.anchor
           c.save();c.translate(a.x*100,a.y*100);c.rotate(a.angle)
@@ -378,7 +382,7 @@ export function storybook(source,home=false){
       const pose=s.displayPose||s.pose||{}
       const yaw=s.toy.root.rotation.y
       const turn=pose.visit?Math.sin(yaw)*.93:s.m.pcSide*.25
-      return {m:s.m,at,seat,pose,state:s.state,turn,anchor:s.anchor}
+      return {m:s.m,mark:s.mark,at,seat,pose,state:s.state,turn,anchor:s.anchor}
     })
     let page
     if(trip?.letter&&trip.mail.visible){

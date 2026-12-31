@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 BASE = Path(__file__).resolve().parent
 PUBLIC = BASE / 'public'
-ASSETS = ('i18n.js', 'index.html', 'style.css', 'app.js', 'identity.js', 'fixtures.js', 'floorplan.js', 'placement.js', 'scene.js', 'skin.js', 'import-skin.js', 'skin-model.js', 'motion.js', 'layout.js', 'models.js','collab.js',
+ASSETS = ('i18n.js', 'index.html', 'style.css', 'app.js', 'identity.js','marks.js', 'fixtures.js', 'floorplan.js', 'placement.js', 'scene.js', 'skin.js', 'import-skin.js', 'skin-model.js', 'motion.js', 'layout.js', 'models.js','collab.js',
           'visit.js', 'art.js', 'human.js', 'rigs.js', 'spaces.js', 'vendor/face-template.js', 'icon.svg', 'demo.js', 'vendor/three.module.min.js',
           'vendor/three.core.min.js', 'vendor/BufferGeometryUtils.js',
           'vendor/RoundedBoxGeometry.js', 'vendor/LICENSE',

@@ -1,4 +1,5 @@
-import {T,PI,tau,group,box,ball,cyl,tube,ring,bake,shade,label,plant,leaf,books,picture,exterior} from './art.js'
+import {drawMark} from './marks.js'
+import {T,texture,PI,tau,group,box,ball,cyl,tube,ring,bake,shade,label,plant,leaf,books,picture,exterior} from './art.js'
 import {forms,kindFor} from './rigs.js'
 import {panel} from './human.js'
 
@@ -39,6 +40,21 @@ function wheels(g,c,h){
     cyl(foot,carbon,0,.082,.57,.083,.09).rotation.z=PI/2
   }
 }
+// The decal stays attached to the display during camera moves and handoffs.
+// Repaint the same texture when a worker switches models.
+export function monitorMark(parent,y,z,light=false,tilt=0){
+  const tex=texture(192,192,()=>{})
+  const decal=picture(parent,tex,0,y,z,.54,.56,false,true)
+  decal.rotation.x=tilt
+  const c=tex.image.getContext('2d')
+  function paint(key){
+    c.clearRect(0,0,192,192)
+    drawMark(c,key,96,96,key?182:100,light?'#253e49':'#fffdf3')
+    tex.needsUpdate=true
+  }
+  paint('')
+  return paint
+}
 function display(g,style,x,y,c,accent){
   const p=group(g,x,y,1.773)
   p.rotation.y=.333*Math.sign(x)
@@ -52,7 +68,6 @@ function display(g,style,x,y,c,accent){
   }else if(round){
     cyl(p,accent,0,.176,0,.291,.318,.371)
     box(p,pearl,0,h,0,w,.867,.467,.186,4)
-    ball(p,accent,0,h,.237,.152,.147,.06)
     for(const s of sides)ball(p,c,s*.54,h+.28,0,.133)
   }else if(glow){
     cyl(p,carbon,0,.051,0,.313,.089,.383,8)
@@ -63,13 +78,12 @@ function display(g,style,x,y,c,accent){
   }else if(style==='anime'){
     box(p,navy,0,.037,-.283,w,.071,.816,.017)
     box(p,navy,0,.482,.084,w,.88,.069,.029).rotation.x=.183
-    box(p,accent,0,.498,.134,.346,.271,.027).rotation.z=.722
   }else{
     const thin=style==='studio',arch=style==='ink'
     box(p,c,0,.031,0,.618,.061,.363,.017)
     if(thin){
       rod(p,c,[-.22,.05,0],[-.22,.452,.22],.042)
-      rod(p,c,[-.22,.452,.22],[0,h,.074],.042)
+      rod(p,c,[-.22,.452,.22],[-.18,h-.244,.074],.042)
       box(p,c,0,h,0,w,.813,.063,.018)
       box(p,steel,0,h,.034,w-.053,.754,.019,.007)
     }else{
@@ -77,17 +91,15 @@ function display(g,style,x,y,c,accent){
       box(p,c,0,h,0,w,.826,.149,.069)
       for(const s of sides)box(p,accent,s*w*.426,h,.079,.021,.73,.028)
       if(arch)ring(p,accent,0,h+.199,0,.427,.033)
-      else{
-        ring(p,accent,0,h,.085,.239,.017)
-        for(let j=0;j<4;j++)box(p,0xffda91,0,h,.102,.426/(j<2?1:1.48),.039,.024,.01).rotation.z=j*PI/4
-        ball(p,0x76bdcc,0,h,.119,.061)
-      }
     }
   }
   const screen=group(p,0,style==='anime'?.482:h,chunk?-.351:round?-.244:glow?-.031:style==='studio'?-.035:style==='anime'?.046:-.078)
   if(style==='anime')screen.rotation.x=.183
   box(screen,0x203848,0,0,0,w-.072,.739,.018,chunk?0:.007)
   for(let i=0;i<5;i++)box(screen,i%2?pearl:accent,.038*i,.208-i*.097,-.012,w*.629-.063*i,.023,.012)
+  if(style==='anime')return monitorMark(p,.482,.125,false,.183)
+  if(style==='studio')return monitorMark(p,h+.074,.06,true)
+  return monitorMark(p,h,round?.24:.09,round)
 }
 export function furniture(g,chair,m,i,style){
   const kind=kindFor(style,i)
@@ -222,7 +234,7 @@ export function furniture(g,chair,m,i,style){
     box(chair,c,0,u-.092,0,1.065,.186,.874,.07)
     box(chair,c,0,u+.32,-.393,.884,.813,.171,.073)
   }
-  display(g,style,sign*1.137,y,c,a)
+  const mark=display(g,style,sign*1.137,y,c,a)
   const keys=group(g,0,y,.924)
   box(keys,c,0,.024,0,1.11,.048,.388,style==='pixel'?0:.014)
   const n=style==='studio'?13:style==='pixel'?7:9
@@ -235,6 +247,7 @@ export function furniture(g,chair,m,i,style){
     label(name,0,0,.034,1.168,.269,m.zone,style==='orbit'?'#82fafa':'#fff8e3',144)
   }
   bake(g);bake(chair)
+  return mark
 }
 // Each set has its own silhouette. A live wall uses two bays and leaves the
 // centre clear for the working clock and printer. No new aisle obstacles.

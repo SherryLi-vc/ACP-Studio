@@ -1,3 +1,4 @@
+import {drawMark} from './marks.js'
 // A continuous line sketch on squared paper. Its actors use the same hand
 // targets, timing, picking and event history as the other illustrations.
 import {ellipse,curve,stroke} from './illustrator.js'
@@ -98,7 +99,7 @@ function limb(c,p,s,x,y,held,k=0){
   if(!held)palm()
   return palm
 }
-function desk(c,m,t,_,working){
+function desk(c,m,t,_,working,mark){
   for(const s of [-1,1]){
     curve(c,pen,5,144*s,-52,151*s,27)
     curve(c,pen,4,135*s,27,165*s,27)
@@ -111,9 +112,7 @@ function desk(c,m,t,_,working){
   c.save();if(m.pcSide<0)c.scale(-1,1)
   curve(c,pen,7,115,-110,115,-68);curve(c,pen,5,89,-68,141,-68)
   rect(c,70,-153,90,61,paper,pen,5)
-  curve(c,pen,4,107,-129,99,-121,107,-114)
-  curve(c,pen,4,123,-129,131,-121,123,-114)
-  curve(c,working?accent:light,4,111,-110,119,-134)
+  drawMark(c,mark,115,-122,40,pen,m.pcSide<0)
   ellipse(c,-132,-91,11,10,paper,pen,4,3);rect(c,-124,-107,29,32,paper,pen,4)
   for(let j=0;j<2;j++)curve(c,slate,2,-115+j*12,-117,-105+j*12,-123,-116+j*12,-130,-110+Math.sin(t*4)*5+j*12,-140)
   c.restore()

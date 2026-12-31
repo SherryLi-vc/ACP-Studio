@@ -4,13 +4,13 @@
 
 ## 一次跨工位协作 · A desk-to-desk review
 
-发布工程师 Ruby 正在检查能否切回旧版。她走到界面设计师 Pixel 的桌前，请对方一起核对。画面底部显示发起人、接收人和当前动作。  
-Ruby, the release engineer, walks over to Pixel, the interface designer, to check whether the team can roll back to an earlier version. The bar below identifies both participants and the current action.
+Ruby 从带 Grok 标志的工位出发，经过 Echo 的智谱工位，把初稿交给使用 Kimi 的 Pixel。<br>
+Ruby leaves the Grok desk, walks past Echo’s Zhipu desk and hands a first draft to Pixel at the Kimi desk.
 
 ![精灵伙伴交接实录 · A handoff in the Spirit Greenhouse](images/handoff.gif)
 
-动图来自先前的 2.8.3 演示，工具栏外观以新截图为准。点项目顶部的调色板切换风格，任务记录不变。点图片可看原图。<br>
-The accelerated loop shows an earlier 2.8.3 demo. The stills below show the current controls with simulated data. The palette at the top right switches the view while preserving the project history. Click any still for full resolution.
+这组画面使用模拟的成员和模型记录。点顶部调色板就能换场景，工位、任务和进度都保留。点下图可看大图。<br>
+These recordings use simulated teammates and model reports. Switch styles with the palette to keep the same desks, tasks and progress. Select an image for full resolution.
 
 | 场景 · Scene | 场景 · Scene |
 | --- | --- |

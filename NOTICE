@@ -5,6 +5,8 @@ Original ACP Studio source code is licensed under Apache License 2.0.
 See LICENSE. Retain the existing notices for third-party works.
 
 Paths below are relative to the ACP-Studio directory.
+- Model marks in office/public/marks.js from @lobehub/icons-static-svg 1.107.0
+  (MIT, https://github.com/lobehub/lobe-icons). See the embedded license.
 - Three.js and example modules (MIT). See office/public/vendor/LICENSE.
 - MediaPipe face data (Apache-2.0). See office/public/vendor/MediaPipe-LICENSE
   and the modification notice in office/public/vendor/face-template.js.

@@ -11,12 +11,15 @@ Working with several AI agents? Select a desk to see who’s busy and who needs 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/animal-handoff.jpg">
-    <img src="docs/images/animal-handoff.gif" alt="可爱动物演示里，测试员把 signup.py 交给 Ruby 检查 · In the Animal Office demo, the tester hands signup.py to Ruby for review">
+    <img src="docs/images/animal-handoff.gif" alt="可爱动物演示中，Ruby 从带 Grok 标志的电脑前起身，把初稿送到 Pixel 的 Kimi 工位 · In Animal Office, Ruby leaves the Grok desk and brings a draft to Pixel at the Kimi desk">
   </picture>
   <br>
+  <sub>模拟交接 · Simulated handoff</sub><br>
   <a href="https://github.com/SherryLi-vc/ACP-Studio/raw/refs/heads/main/docs/media/acp-studio-en.mp4">下载 42 秒英文演示 · Download the 42-second English demo (MP4)</a>
 </p>
 
+- **认模型 · Identify models**：电脑背面的标志跟着模型变。休息或等待时，气泡用「上次」标出最近交付用的模型。<br>
+  The logo on each monitor follows the model in use. For idle or waiting agents, “Last” identifies the model behind their last delivery.
 - **看进度 · Check progress**：点工位就能看任务、等待原因和更新时间。<br>
   Select a desk to see the task, what’s holding it up and when it last changed.
 - **说清要求 · Set expectations**：给出一个合格的例子，再给一个应该退回的例子。<br>
@@ -50,14 +53,14 @@ Use the arrows below the office to try a different look, or select the scene nam
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/home.jpg">
-    <img src="docs/images/scenes.gif" alt="实拍首页依次切换九种办公室 · All nine offices shown in turn on the start screen">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/grove.jpg">
+    <img src="docs/images/scenes.gif" alt="同一支演示团队换遍九种场景，电脑上的模型标志保持一致 · The same demo team and model logos across nine office styles">
   </picture>
 </p>
 
 | 可爱动物 · Animal Office | 像素田园 · Pixel Farm | 精灵伙伴 · Spirit Greenhouse |
 | :--- | :--- | :--- |
-| [![可爱动物 · Animal Office](docs/images/grove.jpg)](docs/images/grove.jpg)<br>小动物围坐在浅木桌前。<br>Animal coworkers at pale wooden desks. | [![像素田园 · Pixel Farm](docs/images/pixel.jpg)](docs/images/pixel.jpg)<br>窗外是农田，文件装进像素信封。<br>Farm views and pixel envelopes. | [![精灵伙伴 · Spirit Greenhouse](docs/images/ink.jpg)](docs/images/ink.jpg)<br>小精灵在水彩温室里工作。<br>Little spirits in a watercolor greenhouse. |
+| [![可爱动物 · Animal Office](docs/images/grove.jpg)](docs/images/grove.jpg)<br>看电脑上的标志，就知道哪张桌子用 Kimi。<br>Spot the Kimi logo on Pixel’s desk. | [![像素田园 · Pixel Farm](docs/images/pixel.jpg)](docs/images/pixel.jpg)<br>窗外是农田，文件装进像素信封。<br>Farm views and pixel envelopes. | [![精灵伙伴 · Spirit Greenhouse](docs/images/ink.jpg)](docs/images/ink.jpg)<br>小精灵在水彩温室里工作。<br>Little spirits in a watercolor greenhouse. |
 | **三省六部 · Imperial Court** | **魔法学院 · Magic Academy** | **日式动漫 · Anime Studio** |
 | [![三省六部 · Imperial Court](docs/images/court.jpg)](docs/images/court.jpg)<br>工位变官署，文件变卷轴。<br>Departments and sealed scrolls. | [![魔法学院 · Magic Academy](docs/images/meadow.jpg)](docs/images/meadow.jpg)<br>巫师在尖拱窗下开会。<br>Wizards meet beneath arched windows. | [![日式动漫 · Anime Studio](docs/images/anime.jpg)](docs/images/anime.jpg)<br>斜窗、粉色画室和动漫人物。<br>Anime coworkers in a pink city loft. |
 | **积木小人 · Brick Workshop** | **写实空间 · Waterfront Office** | **火柴人 · Stick Figures** |

@@ -1,3 +1,4 @@
+import {drawMark} from './marks.js'
 import {t as tr} from './i18n.js'
 // All titles are local display aliases. Real member IDs, permissions, events and
 // the project's lead stay untouched. Multiple officials can have the same remit.
@@ -155,7 +156,7 @@ function limb(c,p,s,x,y,held,k=0){
   if(!held)palm()
   return palm
 }
-function desk(c,m,t,_,working){
+function desk(c,m,t,_,working,mark){
   const {title}=ministry(m),wood=m.chief?'#873427':'#704133'
   c.save();if(m.chief)c.scale(1.09,1)
   for(const s of [-1,1]){
@@ -172,8 +173,7 @@ function desk(c,m,t,_,working){
   if(m.pcSide<0)c.scale(-1,1)
   rect(c,87,-72,51,5,ink);rect(c,105,-112,14,44,wood)
   stroke(c,'M77 -135 L152 -130 149 -80 76 -85Z','#344d4e',gilt,2)
-  ellipse(c,113,-106,11,11,'#e4b86933',gilt)
-  curve(c,gilt,2,105,-106,114,-96,113,-115,122,-106)
+  drawMark(c,mark,113,-106,34,gilt,m.pcSide<0)
   for(let j=0;j<3;j++){
     rect(c,-154,-74-j*10,53,12,j===2?'#f4ce83':'#ebd1ab')
     ellipse(c,-99,-68-j*10,6,6,'#f8deb1','#8b542d')
