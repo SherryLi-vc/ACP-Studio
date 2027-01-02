@@ -1,5 +1,16 @@
 # ACP Studio
 
+<h2 align="center">
+  <a href="https://sherryli-vc.github.io/ACP-Studio/?lang=zh-CN">▶ 立即在线体验</a> ·
+  <a href="https://sherryli-vc.github.io/ACP-Studio/?lang=en">▶ Try the live demo</a>
+</h2>
+
+<p align="center">
+  让 Ruby 把初稿送给 Pixel，再换个场景试试审稿。<br>
+  Send Ruby’s draft to Pixel, switch offices and review a draft yourself.<br>
+  <strong>无需安装、注册或 API Key · No installation, sign-up or API key required</strong>
+</p>
+
 [![自动验证 · Verify ACP Studio](https://github.com/SherryLi-vc/ACP-Studio/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/SherryLi-vc/ACP-Studio/actions/workflows/verify.yml)
 
 **给多个 AI 助手分工、看交接、审文件的本地虚拟办公室**<br>
