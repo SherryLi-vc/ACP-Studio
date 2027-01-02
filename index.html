@@ -9,7 +9,7 @@
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./outlook.css">
-<link rel="stylesheet" href="./pages.css"></head>
+<link rel="stylesheet" href="./pages.css?intro=1"><link rel="modulepreload" href="./scene.js?intro=1"><link rel="modulepreload" href="./models.js"><link rel="modulepreload" href="./vendor/three.module.min.js"><link rel="modulepreload" href="./vendor/three.core.min.js"><link rel="modulepreload" href="./layout.js"><link rel="modulepreload" href="./pages.js?intro=1"><link rel="modulepreload" href="./visit.js?intro=1"></head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5V4M12 20v2.5M1.5 12H4m16 0h2.5M4.5 4.5l1.75 1.75m11.5 11.5 1.75 1.75M19.5 4.5l-1.75 1.75M6.25 17.75 4.5 19.5"/></symbol>
@@ -72,6 +72,6 @@
     </aside>
   </main>
   <script type="application/json" id="demo-config">{"title": "ACP Studio", "sign": "STUDIO", "lead": "atlas", "pollMs": 1000, "staleMs": 8000, "project": {"name": "新版注册页", "stage": "上线前检查", "step": 3, "total": 4, "summary": "大家正在用手机试注册，看看新用户会在哪一步卡住。", "done": "电脑上已经可以从填写手机号一路走到注册成功。", "next": "等手机也能顺利注册，就先请一小组新用户试用。"}, "agents": [{"id": "atlas", "name": "Atlas", "role": "项目负责人", "zone": "LEAD", "model": "GPT-6", "avatar": "bear", "task": "列上线前要修的问题", "post": "项目负责人"}, {"id": "pixel", "name": "Pixel", "role": "界面设计", "zone": "DESIGN", "model": "Kimi K3.1", "avatar": "cat", "task": "调大手机上的注册按钮", "post": "界面设计"}, {"id": "luna", "name": "Claude Code", "role": "工程负责人", "zone": "BUILD", "model": "Claude Sonnet 4", "avatar": "bunny", "task": "查为啥收不到验证码", "post": "工程负责人"}, {"id": "echo", "name": "Echo", "role": "用户研究", "zone": "DESIGN", "model": "Gemini", "avatar": "penguin", "task": "查用户在哪一步放弃了", "post": "用户研究"}, {"id": "violet", "name": "Violet", "role": "内容编辑", "zone": "DESIGN", "model": "DeepSeek", "avatar": "koala", "task": "把错误提示写得更明白", "post": "内容编辑"}, {"id": "finn", "name": "注册测试", "role": "测试工程", "zone": "BUILD", "program": true, "script": "signup.py", "avatar": "panda", "task": "试输错验证码能否重来", "post": "测试工程"}, {"id": "ruby", "name": "Ruby", "role": "发布工程", "zone": "BUILD", "model": "Grok", "avatar": "horse", "task": "检查能不能切回旧版", "post": "发布工程"}], "mode": "demo"}</script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?intro=1"></script>
 </body>
 </html>

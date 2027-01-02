@@ -72,4 +72,80 @@ export function mountDemo({project},show){
       button(t('通过并交接','Approve & hand off'),()=>decide('approve')))
   }
   update()
+  if(!steps.length)welcome(button,show,review)
+}
+
+// Keep the office visible. Any independent exploration cancels the opening cue.
+function welcome(button,show,review){
+  const key='acp.pages.welcome.v1'
+  try{if(sessionStorage.getItem(key))return}catch{}
+  const cue=document.createElement('section')
+  cue.id='welcome'
+  cue.setAttribute('aria-live','polite')
+  const nav=document.querySelector('nav')
+  let timer
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const close=()=>{
+    clearTimeout(timer)
+    cue.remove()
+    document.removeEventListener('pointerdown',outside,true)
+    document.removeEventListener('keydown',keyboard,true)
+    document.removeEventListener('visibilitychange',visibility)
+    try{sessionStorage.setItem(key,'1')}catch{}
+  }
+  function outside(e){if(!cue.contains(e.target))close()}
+  function keyboard(e){
+    if(e.key==='Escape'||(!cue.contains(e.target)&&e.key!=='Tab'))close()
+    else clearTimeout(timer)
+  }
+  function visibility(){if(document.hidden)close()}
+  function present(label,...actions){
+    const text=document.createElement('strong')
+    text.textContent=label
+    const skip=button('×',close)
+    skip.setAttribute('aria-label',t('自由探索','Explore freely'))
+    cue.replaceChildren(text,...actions,skip)
+    nav.before(cue)
+    document.addEventListener('pointerdown',outside,true)
+    document.addEventListener('keydown',keyboard,true)
+    document.addEventListener('visibilitychange',visibility)
+  }
+  function done({detail}){
+    if(detail.manual)return
+    present(t('Pixel 收到初稿啦！','Pixel got the draft!'),
+      button(t('换到像素田园','Try pixel art'),()=>{
+        close()
+        const menu=document.querySelector('.look')
+        menu.value='pixel'
+        menu.dispatchEvent(new Event('change'))
+      }),button(t('试试审稿','Review'),()=>{close();review.click()}))
+    timer=setTimeout(close,8000)
+  }
+  function send(){
+    close()
+    window.addEventListener('intro-end',done,{once:true})
+    show({intro:true,type:'handoff',src:'ruby',dst:'pixel',id:'intro',at:Date.now(),
+      text:t('Pixel，注册页初稿交给你啦！帮我看看手机上的按钮够不够大。','Pixel, here’s the sign-up draft! Is the button big enough on mobile?')})
+  }
+  function start(){
+    if(document.hidden||document.querySelector('dialog[open],#panel:not([hidden])'))return
+    if(document.body.classList.contains('no-webgl')){
+      present(t('你是负责人','You’re the lead'),button(t('审第一份稿','Review a draft'),()=>{close();review.click()}))
+      return
+    }
+    present(t('Ruby 的初稿写好了','Ruby’s draft is ready'),button(t('让 Ruby 送给 Pixel →','Send to Pixel →'),send))
+    if(!reduced.matches){
+      cue.classList.add('countdown')
+      timer=setTimeout(()=>{cue.classList.remove('countdown');send()},4000)
+    }
+  }
+  if(document.body.classList.contains('ready'))start()
+  else{
+    const observer=new MutationObserver(()=>{
+      if(!document.body.classList.contains('ready'))return
+      observer.disconnect()
+      start()
+    })
+    observer.observe(document.body,{attributes:true,attributeFilter:['class']})
+  }
 }

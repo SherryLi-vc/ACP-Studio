@@ -213,6 +213,7 @@ export function courier(scene,stations,notice){
     const prep=letter?2.96:1.38
     const root=a.toy.root
     scene.attach(root)
+    if(event.intro&&!reduced)speed=(prep+2*travel+read+1.16)/9
     trip={contact:0,kind,speed,a,b,side,exit,gap,path,root,travel,length,read,prep,reduced,letter,mail,callback,exchangeTime,choreography,
       elapsed:0,stay:0,ratio:0,phase:tr('准备交接','Preparing'),paused:false}
   }

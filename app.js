@@ -8,7 +8,7 @@ import {importSkin} from './import-skin.js'
 import {looks,readLook,saveLook,validLook,profile,reloadSkins,skinKey} from './layout.js'
 import {roster} from './models.js'
 import {progressMeter,activityLog,capacityRows,actor,deskPost,describe,taskLine,stateIcon} from './identity.js'
-import {makeScene} from './scene.js'
+import {makeScene} from './scene.js?intro=1'
 import {timeline,englishDemo} from './demo.js'
 import {deliveryInbox,attentionLine,groupHandoffs,visitFeed,visitSeries} from './collab.js'
 
@@ -21,7 +21,7 @@ if(en){
   }
 }
 
-import {mountDemo} from './pages.js'
+import {mountDemo} from './pages.js?intro=1'
 const room=null
 const $=id=>document.getElementById(id)
 const create=(tag,cl='',txt='')=>{
@@ -344,11 +344,13 @@ function start(cfg){
   }
   function endVisit(manual){
     if(!playing)return
+    const intro=playing.intro
     scene?.stop()
     playing=null
     lastVisit=Date.now()
     $('transport').hidden=$('speech').hidden=true
     document.body.classList.remove('delivery')
+    if(intro)window.dispatchEvent(new CustomEvent('intro-end',{detail:{manual}}))
     const back=previous
     previous=null
     const next=follow
@@ -740,6 +742,12 @@ function start(cfg){
     }
   }
   mountDemo(cfg, event=>{
+    if(event?.intro){
+      if(playing||selected||document.hidden)return
+      pending=[]
+      deliver(event,true)
+      return
+    }
     pending=[]
     if(selected)select(null)
     refresh()
