@@ -1,0 +1,34 @@
+button.climate{display:inline-flex;gap:8px;align-items:center;white-space:nowrap;min-width:32px;padding:0 8px;color:#526659}
+.climate svg{width:20px;height:20px}
+.climate span:empty{display:none}
+dialog.outlook{margin:auto;max-width:calc(100vw - 32px);width:408px;background:#fcfbf6;color:#364a40;border:1px solid #d6dcd2;border-radius:16px;padding:24px;max-height:90svh;overflow:auto;font:500 15px/1.6 Manrope,"PingFang SC",sans-serif}
+.outlook::backdrop{background:rgb(37 51 39 / .24)}
+.outlook .wx-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.outlook h2{margin:0;padding:0;font:700 21px/1.5 Manrope,"PingFang SC",sans-serif}
+.outlook button,.outlook input{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:8px 16px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.5;border:1px solid #c4cec4;border-radius:8px;background:#fff;color:#344a3d;cursor:pointer;white-space:nowrap}
+.outlook input{display:block;flex:auto;min-width:0;width:100%;cursor:text;font-size:16px}
+.outlook .wx-close{font-size:24px;padding:0;min-width:32px}
+.outlook .wx-close,.outlook .wx-stop{border:0;background:none}
+.outlook .wx-stop{padding:0 8px;font-size:13px}
+.outlook p{margin:16px 0;line-height:1.65;color:#485f52}
+.outlook .wx-error{color:#925037;font-size:14px}
+.outlook .wx-note,.outlook a{font-size:13px;color:#596c5e;line-height:1.75}
+.outlook a{text-decoration:underline;text-underline-offset:3px}
+.outlook button:hover{background:#e7efe6}
+.outlook .wx-locate{display:flex;width:100%;color:white;background:#526b58;margin-bottom:16px;border-color:transparent}
+.outlook .wx-locate:hover{background:#405946}
+.outlook .wx-options button{justify-content:flex-start;white-space:normal;text-align:left;width:100%;margin-top:8px;font-size:14px}
+@media(max-width:1050px){.climate span{display:none}button.climate{padding:0;min-width:32px}}
+@media(max-width:520px){body[data-home] .top #guide{font-size:0;gap:0;padding:0}body:not([data-home]) .top #online{display:none}body:not([data-home]) .top .picker{max-width:32vw}.tools button.climate{min-width:24px}}
+@media(prefers-reduced-motion:reduce){.outlook{transition:none}}
+.outlook .wx-privacy{font-size:14px;color:#374d45}
+.outlook button.wx-locate{background:#2e6253;min-height:44px}
+.outlook button.wx-close{min-width:40px}
+.outlook button:disabled{opacity:.6;cursor:progress}
+.outlook button:focus-visible,.outlook input:focus-visible{outline:2px solid #2e6253;outline-offset:2px}
+@media(max-width:420px){
+  dialog.outlook{padding:16px}
+  .outlook .wx-row{flex-wrap:wrap}
+  .outlook form.wx-row input{flex:1 1 120px}
+  .outlook button{padding-inline:8px}
+}

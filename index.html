@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="ACP Studio · 走进虚拟办公室，点工位、审稿、看交接。Explore nine offices, review a draft and watch AI teammates hand it off.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ACP Studio · Interactive demo</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./outlook.css">
+<link rel="stylesheet" href="./pages.css"></head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5V4M12 20v2.5M1.5 12H4m16 0h2.5M4.5 4.5l1.75 1.75m11.5 11.5 1.75 1.75M19.5 4.5l-1.75 1.75M6.25 17.75 4.5 19.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14.5A9.5 9.5 0 0 1 9.5 3 9.4 9.4 0 1 0 21 14.5Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V5q0-1 1-1h4m6 0h4q1 0 1 1v4M4 15v4q0 1 1 1h4m6 0h4q1 0 1-1v-4"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></symbol>
+    <symbol id="overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21.5 11c0 5-4 8-9.5 8a14 14 0 0 1-3.2-.4L4 21l.85-4.6A7.1 7.1 0 0 1 2.5 11c0-5 4-8.25 9.5-8.25s9.5 3.25 9.5 8.25Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 10a8.9 8.9 0 1 1 .7 6.4M12 7v5l3.5 2"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M5 7h13l-3-3m4 13H6l3 3M18 7l-3 3M6 17l3-3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.7q0-1.6 1.4-.8l12 7.2q1.4.9 0 1.8l-12 7.2q-1.4.8-1.4-.8Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="crown" viewBox="0 0 24 24"><path d="m3 7 5 4 4-7 4 7 5-4-2.5 10h-13Z" fill="#ffc44e" stroke="#cd8625"/><path d="M6 20h12" stroke="#cc8625"/></symbol>
+  </svg>
+  <main>
+    <canvas id="office" aria-label="三维办公室，点选任意人物查看任务" data-en-aria-label="3D office. Select anyone to see their task."></canvas>
+    <output id="fitNotice" role="status" hidden></output>
+    <strong id="roomSign"></strong>
+    <button id="milestone" aria-label="项目进度" data-en-aria-label="Progress" aria-expanded="false" aria-controls="panel" title="展开项目进度" data-en-title="Show progress">
+      <span class="project-readout"><span class="project-heading"><span data-en="Progress">项目进度</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span>
+      <span id="stage" data-en="Loading">读取中</span>
+      <span id="steps" aria-hidden="true" hidden></span><span id="completion" hidden><i></i></span></span>
+    </button>
+    <div id="bubbles" role="group" aria-label="团队工位" data-en-aria-label="Team desks"></div>
+    <div id="loading"><img src="./icon.svg" alt=""><span data-en="Opening the office">正在进入办公室</span></div>
+    <header>
+      <div class="bar brand"><img src="./icon.svg" alt=""><h1>Agent Office</h1><span id="mode" data-en="Connecting">连接中</span><i></i><button id="live" title="查看实时状态" data-en-title="View live status" aria-label="查看团队状态" data-en-aria-label="View team status" aria-pressed="false"><span data-en="Connecting">连接中</span></button>
+        <button id="capacity" aria-label="算力与模型" data-en-aria-label="Hardware and models" title="算力与模型" data-en-title="Hardware and models" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg><span data-en="Hardware">算力</span></button></div>
+      <div class="bar tools">
+        <button id="connect" aria-label="接入项目" data-en-aria-label="Connect a project" title="接入项目" data-en-title="Connect a project"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><span data-en="Connect a project">接入项目</span></button>
+        <i></i>
+        <button id="light" title="切换夜景" data-en-title="Switch to night" aria-label="切换夜景" data-en-aria-label="Switch to night"><svg><use href="#sun"/></svg></button>
+        <time id="time"></time>
+        <i></i>
+        <button id="full" title="全屏" data-en-title="Full screen" aria-label="全屏" data-en-aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+      </div>
+    </header>
+    <nav class="bar" aria-label="办公室视图" data-en-aria-label="Office views">
+      <button id="home" aria-pressed="true"><svg><use href="#overview"/></svg><span data-en="Overview">全景</span></button>
+      <button id="toggle" aria-pressed="true"><svg><use href="#chat"/></svg><span data-en="Bubbles">气泡</span></button>
+      <button id="council" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18L12 3zM5 12v6m7-6v6m7-6v6M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Court">官署</span></button>
+      <button id="handoffs" aria-pressed="false"><svg><use href="#swap"/></svg><span data-en="Handoffs">交接</span></button>
+      <button id="activity" aria-pressed="false"><svg aria-hidden="true"><use href="#history"/></svg><span data-en="Activity">动态</span></button>
+      <button id="tour" hidden><svg><use href="#play"/></svg><span data-en="Play demo">演示交接</span></button>
+    </nav>
+    <div id="speech" hidden role="status">
+      <strong id="who"></strong><p id="saying"></p>
+    </div>
+    <section id="transport" class="bar" hidden aria-label="交接动画" data-en-aria-label="Handoff animation">
+      <button id="hold" aria-label="暂停" data-en-aria-label="Pause" title="暂停" data-en-title="Pause"><svg><use href="#pause"/></svg></button>
+      <div class="route"><strong id="direction"></strong><div><span id="replay"></span> · <span id="phase"></span></div></div>
+      <button id="end" aria-label="结束交接动画" data-en-aria-label="End handoff animation" title="结束交接动画" data-en-title="End handoff animation"><svg><use href="#cross"/></svg></button>
+      <div id="progress"></div>
+    </section>
+    <aside id="panel" role="region" aria-labelledby="heading" hidden>
+      <div class="panel-head"><h2 id="heading"></h2><button id="close" title="关闭" data-en-title="Close" aria-label="关闭" data-en-aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+      <div id="body"></div>
+      <footer id="foot"></footer>
+    </aside>
+  </main>
+  <script type="application/json" id="demo-config">{"title": "ACP Studio", "sign": "STUDIO", "lead": "atlas", "pollMs": 1000, "staleMs": 8000, "project": {"name": "新版注册页", "stage": "上线前检查", "step": 3, "total": 4, "summary": "大家正在用手机试注册，看看新用户会在哪一步卡住。", "done": "电脑上已经可以从填写手机号一路走到注册成功。", "next": "等手机也能顺利注册，就先请一小组新用户试用。"}, "agents": [{"id": "atlas", "name": "Atlas", "role": "项目负责人", "zone": "LEAD", "model": "GPT-6", "avatar": "bear", "task": "列上线前要修的问题", "post": "项目负责人"}, {"id": "pixel", "name": "Pixel", "role": "界面设计", "zone": "DESIGN", "model": "Kimi K3.1", "avatar": "cat", "task": "调大手机上的注册按钮", "post": "界面设计"}, {"id": "luna", "name": "Claude Code", "role": "工程负责人", "zone": "BUILD", "model": "Claude Sonnet 4", "avatar": "bunny", "task": "查为啥收不到验证码", "post": "工程负责人"}, {"id": "echo", "name": "Echo", "role": "用户研究", "zone": "DESIGN", "model": "Gemini", "avatar": "penguin", "task": "查用户在哪一步放弃了", "post": "用户研究"}, {"id": "violet", "name": "Violet", "role": "内容编辑", "zone": "DESIGN", "model": "DeepSeek", "avatar": "koala", "task": "把错误提示写得更明白", "post": "内容编辑"}, {"id": "finn", "name": "注册测试", "role": "测试工程", "zone": "BUILD", "program": true, "script": "signup.py", "avatar": "panda", "task": "试输错验证码能否重来", "post": "测试工程"}, {"id": "ruby", "name": "Ruby", "role": "发布工程", "zone": "BUILD", "model": "Grok", "avatar": "horse", "task": "检查能不能切回旧版", "post": "发布工程"}], "mode": "demo"}</script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
