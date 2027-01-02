@@ -29,6 +29,31 @@ from src.engine import now,dag,remaining,classify
 from office.office import validate, snapshot, model_name
 
 
+def expedition(p,cfg,room):
+    """Allow-list only display fields. Never forward lease tokens, files or conversation text."""
+    signals={a['id']:a for a in room['agents']}
+    tasks={t['id']:t for t in p['tasks']}
+    party=[]
+    ts=now()
+    for a in cfg['agents']:
+        key=a['id']
+        signal=signals.get(key,{})
+        member={k:a[k] for k in ('id','name','role','post','agent','program','script') if k in a}
+        member['state']=signal.get('state','unknown')
+        for field in ('model','lastModel'):
+            if model_name(signal.get(field)):member[field]=signal[field]
+        lease=tasks.get(key,{}).get('lease') or {}
+        if (member['state']=='running' and 0<=ts-lease.get('at',0)<=12000
+                and lease.get('until',0)>ts and not a.get('codex')):
+            member['skills']=lease.get('skills',[])
+            member['mcp']=lease.get('mcp',[])
+        party.append(member)
+    return dict(id=p['id'],name=p['name'],version=p['version'],phase=p['phase'],
+                external=bool(p.get('backend')),candidate=bool(p['candidate']),
+                lead=cfg['lead'],agents=party,
+                tasks=[{k:t[k] for k in ('id','name','deps','state','turn')} for t in p['tasks']])
+
+
 def public(p):
     allowed=eligibility(p)
     data={k:p[k] for k in ('id','name','goal','version','runner','mode','phase','accept','avoid','candidate','review','rev','cap','total')}

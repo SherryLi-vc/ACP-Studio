@@ -1,12 +1,12 @@
-"""ACP 2.8.3 双向对照。只执行已核对文本的内置演示和本文件的验证器，不调用供应商。"""
+"""ACP 2.8.4 双向对照。只执行已核对文本的内置演示和本文件的验证器，不调用供应商。"""
 import json, sys, tempfile, os, subprocess, runpy, time
 from pathlib import Path
 from decimal import Decimal
 from unittest.mock import patch
 
 APP=Path(sys.argv[1]).resolve()
-if not __debug__ or (APP/'VERSION').read_text().strip()!='2.8.3':
-    raise SystemExit("请用 2.8.3 源码目录并启用断言")
+if not __debug__ or (APP/'VERSION').read_text().strip()!='2.8.4':
+    raise SystemExit("请用 2.8.4 源码目录并启用断言")
 def show(data):
     return json.dumps(data, ensure_ascii=False, sort_keys=True)
 def load(path):
@@ -26,7 +26,7 @@ def main(base):
     from integrations.paperclip.driver import Driver
     import audit, acp
     uid, criteria = tools['uid'], tools['criteria']
-    report = {'version':'2.8.3','inventory':sha((app/'SHA256SUMS').read_bytes()),'external':'synthetic','paidCalls':0}
+    report = {'version':'2.8.4','inventory':sha((app/'SHA256SUMS').read_bytes()),'external':'synthetic','paidCalls':0}
     def frozen(profile,code=b''):
         p=E.plan(Profile(profile,sha(code) if code else '').spec)
         E.C.freeze(p,criteria(p),E.now())

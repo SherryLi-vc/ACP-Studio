@@ -30,7 +30,7 @@ def run(root,archive,port=None):
         info=json.loads(request('/api/version'))
         require(info==dict(version=version,build=sha(manifest)),'service mismatch')
         urls={'/':'web/index.html','/ui.js':'web/ui.js','/ui.css':'web/ui.css','/icons.js':'web/icons.js','/skins.js':'web/skins.js','/dispatch.js':'web/dispatch.js'}
-        urls.update({'/'+f:'web/'+f for f in ('coordination.js','workspace.js','errors.mjs')})
+        urls.update({'/'+f:'web/'+f for f in ('coordination.js','workspace.js','errors.mjs','quest.mjs')})
         urls.update({'/room/'+name:'office/public/'+name for name in ('i18n.js','index.html','app.js','identity.js','marks.js','scene.js','models.js','hero.js','layout.js','paper.js','style.css','fixtures.js','floorplan.js','placement.js','skin.js','skin-model.js','import-skin.js','art.js','spaces.js','atmosphere.js','court.js','village.js','stick.js','visit.js')})
         for url,name in urls.items():
             raw=request(url)

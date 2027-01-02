@@ -1,4 +1,4 @@
-# ACP Studio 2.8.3 · 通用协作工作室
+# ACP Studio 2.8.4 · 通用协作工作室
 
 **执行方式**　默认本机独立运行。已有 Paperclip 的团队可以先[只读观察，再单独授权一个严格项目](外部执行.md)。任务、约定与交付判断由 ACP 保存。队列、运行与重试由外部平台管理。两种模式不能同时领取一个项目。2.8.3 采用任务书协议 4。严格任务须逐项确认关键要求和检查。验证器依据真实违规样本核验，默认 Paperclip 连接将有依赖的任务保留在本地待核，独立任务仍可授权外发。外部试用只保存核验快照。请先读[新旧项目边界与反例](验收与升级.md)。
 
@@ -124,3 +124,15 @@ Studio starts in the first supported language in your browser preferences. Selec
 新建清单或网站时，当前语言决定生成页面的按钮和提示。之后切换界面语言不会改写项目内容或已交付的文件。外部工具消息、原始记录和部分错误提示可能保留原文。
 
 New checklists and websites use the language selected at creation. Switching later leaves project content and delivered files intact. External messages, original records and some errors may appear in their original language.
+
+<a id="quest"></a>
+
+## 星火远征 · Expedition
+
+在工作室打开已创建的本机项目，点标题旁的「闯关」。演示、外部观察源及 V5 队列没有原生任务台账，不显示入口。「返回办公室」或 Esc 关闭视图。原办公室保持加载，闯关不派单、不续租、不改变验收。暂停动画不会暂停任务。
+
+- 地图用任务依赖深度划分批次，同层可以并行。进度按本阶段已核对任务数等权计算，非工时占比。战场展示队长和最多三名优先在岗的队友，队员栏可查全部成员。职业依据岗位推断，主控固定为队长。模型来自心跳，程序席会显示脚本名。战斗特效不代表实际调用次数。
+- 全部任务通过且本机已有当前候选包才跳旗。待试用不等于验收通过，外部历史快照不触发结算。返工时按台账重新计算。发生断线时停止展示旧的战况。
+- 如执行端知道当前实际加载的工具，可选地在已有接入卡的心跳或 run 命令前传公开别名，例如已 pull 的开发席可用 `python3 -EsB agent.py --skill review --mcp Playwright CARD.json pulse Atlas`。也可在原有 worker pulse 请求中带 `"skills":["review"],"mcp":["Playwright"]`。每类最多 8 个不重复的显示短名，每个最多 32 字符。只传可公开名称，切勿填路径、密钥或私人资料。能力仅供展示，不授予权限。每次心跳替换上一份报告，未报或超过 12 秒不显示装备；不会扫描本机插件或把调度器的要求当成已加载工具。
+
+Open a native project and select Quest. The read-only view uses dependency waves and the fraction of approved tasks. A local candidate in review reaches the UAT flag. External snapshots are historical. Only report safe public aliases via optional repeatable `--skill` and `--mcp` flags before the card argument for pulse/run. Omitted and stale capabilities are not inferred.

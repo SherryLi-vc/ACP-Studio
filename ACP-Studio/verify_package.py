@@ -35,7 +35,7 @@ examples/star-library.acpskin.json
 office/public/skin.js
 office/public/import-skin.js
 office/public/skin-model.js
-web/skins.js
+web/skins.js web/quest.mjs tests/test_quest.py
 office/public/library.js
 office/public/atmosphere.js
 office/public/vendor/GLTFLoader.js

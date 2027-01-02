@@ -8,6 +8,9 @@ A local virtual office for assigning AI tasks, tracking handoffs and reviewing f
 同时用几个 AI 助手做项目时，点开工位就知道谁在忙、谁在等你。界面可切换中英文，换到[其他场景](#scenes)也能接着做。<br>
 Working with several AI agents? Select a desk to see who’s busy and who needs you. Switch between English and Chinese or try [nine office styles](#scenes) without losing your place.
 
+**新模式 · 星火远征**　打开本机项目，点项目标题旁的「闯关」。小队按工位实时状态行动，任务通过后前进，退回时回退。按 Esc 返回办公室。[使用与心跳上报](ACP-Studio/README.md#quest)<br>
+**Expedition**　Open a local project and choose **Quest** next to its title. Worker signals drive combat, reviewed tasks move the party forward and rework rolls it back. Press Esc to return to the office.
+
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/animal-handoff.jpg">
@@ -42,7 +45,7 @@ python3 -IB verify_package.py
 python3 -EsB acp.py --no-discovery --open
 ```
 
-Windows 可用 `py -3` 替换 `python3`。浏览器打开后点击 **查看演示 → 演示交接**。按 Ctrl+C 停止服务。  
+Windows 可用 `py -3` 替换 `python3`。浏览器打开后点击 **查看演示 → 演示交接**。按 Ctrl+C 停止服务。<br>
 On Windows, substitute `py -3` for `python3`. Choose **View demo → Play demo**. Stop the server with Ctrl+C.
 
 <a id="scenes"></a>
@@ -92,8 +95,8 @@ In the website example, two local programs write the copy and styles. A third as
 - [贡献与测试 · Contributing and tests](CONTRIBUTING.md) · [安全报告 · Report a vulnerability](SECURITY.md)
 - [中文手册 · Chinese manual](ACP-Studio/README.md) · [事件接口 · Event API (中文)](ACP-Studio/office/API.md) · [升级 · Upgrading (中文)](ACP-Studio/验收与升级.md)
 
-**2.8.3** 使用任务书协议 4。请在可信的单用户电脑上运行，保持端口仅本机可用。升级前备份旧目录和数据库，在新目录重建项目。  
-**2.8.3** uses brief protocol 4. Run on a trusted single-user machine and keep the port local. Back up the previous installation and database, then recreate projects in a fresh directory.
+**2.8.4** 使用任务书协议 4。请在可信的单用户电脑上运行，保持端口仅本机可用。2.8.4 沿用 2.8.3 的默认数据目录。切换版本前请先备份并停止旧服务。<br>
+**2.8.4** uses brief protocol 4. Run on a trusted single-user machine and keep the port local. 2.8.4 retains the 2.8.3 data path. Back up and stop the old service before switching.
 
-ACP 自有代码采用 [Apache-2.0](LICENSE)。第三方素材保留原许可，详见 [NOTICE](NOTICE) 与[素材来源](ACP-Studio/ARTWORK.md)。  
+ACP 自有代码采用 [Apache-2.0](LICENSE)。第三方素材保留原许可，详见 [NOTICE](NOTICE) 与[素材来源](ACP-Studio/ARTWORK.md)。
 Original code is licensed under [Apache-2.0](LICENSE). Third-party assets retain their own terms. See [NOTICE](NOTICE) and [asset credits](ACP-Studio/ARTWORK.md).

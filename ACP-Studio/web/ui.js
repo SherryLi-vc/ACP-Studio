@@ -242,6 +242,7 @@ function roomURL(pid,since=Date.now()){
   return '/room/index.html?project='+encodeURIComponent(pid)+'&since='+since
 }
 async function select(pid,since=Date.now()){
+  $('quest').hidden=true
   const previousId=id
   id=pid;current=null;$('projects').value=pid
   lookLabel()
@@ -274,6 +275,13 @@ async function select(pid,since=Date.now()){
     }else if(pid==='observed')$('panel').innerHTML=translate('<h2>运行信号</h2><p>点击成员核对采样时间和任务，打开交接面板查看往返。外部观察数据不作为项目验收证据。</p>', '<h2>Activity</h2><p>Select a worker to check the last update and task. Open handoffs for details. External activity does not prove acceptance.</p>')
   }else await refresh(true)
 }
+// Only mount the read-only expedition on demand. Keep the office iframe alive.
+bind('quest',async()=>{
+  const target=id
+  const {openQuest}=await import('./quest.mjs')
+  if(current?.id===target&&target===id)
+    openQuest(target,api,()=>id,translate)
+})
 let reading=false
 async function v5(){
   if(reading)return
@@ -515,6 +523,7 @@ async function refresh(force=false){
     if(force||!current||current.pendingMessages!==p.pendingMessages||p.rev!==current.rev||JSON.stringify(p.backend)!==JSON.stringify(current.backend)||JSON.stringify(p.dispatch)!==JSON.stringify(current.dispatch)||p.tasks.some((x,i)=>x.state!==current.tasks[i]?.state))render(p)
     current=p
     current.observedAt=Date.now()
+    $('quest').hidden=false
     $('online').innerHTML=translate('<i></i>仅本机', '<i></i>Local')
   }catch(e){$('online').textContent=translate('连接中断', 'Disconnected');if(force)throw e}finally{polling=false}
 }

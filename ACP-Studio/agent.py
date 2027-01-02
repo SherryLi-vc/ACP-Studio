@@ -49,8 +49,16 @@ def reported_model(job):
             return model_name(f.read(257).decode('utf8').rstrip('\r\n'))
     except (OSError,UnicodeError):return ''
 
-def invoke(card,base,argv):
+def invoke(card,base,argv,*,skills=None,mcp=None):
     command=argv[0];extra=argv[1:]
+    labels={}
+    if skills or mcp:
+        from src.engine import public_labels
+        need(command in ('pulse','run'),'能力短名仅供 pulse 或 run 使用')
+        for field,values in (('skills',skills),('mcp',mcp)):
+            if values:
+                need(public_labels(values)==values,'请使用不重复的公开能力短名，每类最多 8 个')
+                labels[field]=values
     need(re.fullmatch(r'p[0-9a-f]{12}',card['project']) and re.fullmatch('[a-z][a-z0-9_-]{0,23}',card['seat']),'接入卡格式有误')
     path=base/(card['project']+'-'+card['seat']+'-v'+str(int(card['version'])))
     path.mkdir(mode=0o700,exist_ok=True)
@@ -89,7 +97,7 @@ def invoke(card,base,argv):
         need(len(extra)<=1,'只接受一个模型短名')
         from office.office import model_name
         need(not extra or model_name(extra[0]),'请使用可公开的模型短名')
-        call(card,'pulse',model=extra[0] if extra else '',**proof)
+        call(card,'pulse',model=extra[0] if extra else '',**labels,**proof)
         return
     if command in ('rooms','window','updates','viewed','post','bindThread','packet'):
         args=dict(proof)
@@ -126,7 +134,7 @@ def invoke(card,base,argv):
                 start=time.monotonic()
                 while child.poll() is None:
                     need(time.monotonic()-start<900,'已到 15 分钟执行上限')
-                    call(card,'pulse',model=reported_model(job),**proof)
+                    call(card,'pulse',model=reported_model(job),**labels,**proof)
                     try:child.wait(timeout=4)
                     except subprocess.TimeoutExpired:pass
             need(child.returncode==0,'开发程序返回非零状态')
@@ -155,6 +163,8 @@ def invoke(card,base,argv):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--workspace',type=Path,default=Path.home()/'.acp-studio-2.8.3'/'work')
+    parser.add_argument('--skill',action='append',help='public skill alias for pulse/run')
+    parser.add_argument('--mcp',action='append',help='public MCP alias for pulse/run')
     parser.add_argument('card',type=Path)
     parser.add_argument('command',choices=('pull','pulse','submit','run','fail','sync','adopt','propose','dispute','packet','rooms','window','updates','viewed','post','bindThread'))
     parser.add_argument('args',nargs=argparse.REMAINDER)
@@ -164,5 +174,5 @@ if __name__=='__main__':
         folder=opts.workspace.resolve()
         need(not folder.is_relative_to(Path(__file__).resolve().parent),'工作目录须位于软件包外')
         folder.mkdir(exist_ok=True,mode=0o700,parents=True)
-        invoke(json.loads(opts.card.read_bytes()),folder,[opts.command]+opts.args)
+        invoke(json.loads(opts.card.read_bytes()),folder,[opts.command]+opts.args,skills=opts.skill,mcp=opts.mcp)
     except (ValueError,KeyError,OSError,http.client.HTTPException) as exc:sys.exit('未完成。'+str(exc))

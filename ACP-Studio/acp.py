@@ -135,7 +135,10 @@ class Studio:
             dispatch=self.controller.status(p) if self.controller and self.controller.pid==pid else None
             data=view.room(p,self.presentation(pid),E.W.directed(self.store,p),dispatch)
             if english:language.room(data)
-        if not bound:return data
+        return self.session_overlay(pid,data)
+
+    def session_overlay(self,pid,data):
+        if self.bound!=pid:return data
         samples={k:s.sample(k) for k,s in self.sessions.items()}
         row=samples[self.chief]
         team=[samples.get(a['id'],a) for a in data['agents']]
@@ -150,6 +153,16 @@ class Studio:
             project=dict(at=row['at'],stage=stage,source='本机 Codex 会话',
                          summary=row.get('task') or ('本轮已结束，等待下一次请求。' if row['state']=='idle' else '暂时无法确认会话状态。'))
         return dict(data,agents=team,project=project,issues=sorted(set(issues)))
+
+    def quest(self,pid,english=False):
+        # No observer checks, dispatch, command or lease renewal. One ledger revision.
+        with self.store.tx(False) as db:
+            p=self.store.load(db,pid)
+        office=self.presentation(pid)
+        cfg=self.roster(pid,view.config(p,office))
+        if english:language.config(cfg,office)
+        room=self.session_overlay(pid,view.room(p,office))
+        return view.expedition(p,cfg,room)
 
     def presentation(self,pid):
         return self.profile.office if self.profile and pid==self.profile_id else None
@@ -355,7 +368,7 @@ class Handler(BaseHTTPRequestHandler):
         english=self.headers.get('X-ACP-Language')=='en'
         if not write:
             if path=='/api/version':return self.send(dict(version=app.version,build=app.build))
-            if path in ('/','/ui.css','/ui.js','/errors.mjs','/dispatch.js','/coordination.js','/workspace.js','/icons.js','/skins.js','/fonts/Manrope.ttf','/fonts/NotoSerifSC.ttf'):
+            if path in ('/','/ui.css','/ui.js','/errors.mjs','/quest.mjs','/dispatch.js','/coordination.js','/workspace.js','/icons.js','/skins.js','/fonts/Manrope.ttf','/fonts/NotoSerifSC.ttf'):
                 file=ROOT/'web'/('index.html' if path=='/' else path[1:])
             elif path.startswith('/room/') and path[6:] in (*roomkit.ASSETS,'hero.js'):
                 file=ROOT/'office/public'/path[6:]
@@ -416,6 +429,7 @@ class Handler(BaseHTTPRequestHandler):
                         a.setdefault('script','site_v2.py' if state['runner']==app.site_id else 'site.py')
                 if english:language.config(cfg,app.presentation(pid))
             return self.send(app.roster(pid,cfg))
+        if path=='/api/quest':return self.send(app.quest(pid,english))
         if path=='/api/snapshot':
             packet=app.snapshot(pid,english)
             if app.observer_check and app.bound==pid:

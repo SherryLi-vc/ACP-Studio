@@ -1,4 +1,4 @@
-"""针对 ACP Studio 2.8.3 的离线审查。只在新临时目录运行。外部对象均为测试夹具，禁止联网。"""
+"""针对 ACP Studio 2.8.4 的离线审查。只在新临时目录运行。外部对象均为测试夹具，禁止联网。"""
 import json,sys,os,uuid,hashlib,zipfile,io,tempfile,time,statistics,random,sqlite3
 from pathlib import Path
 from copy import deepcopy
@@ -8,7 +8,7 @@ if len(sys.argv)!=3:raise SystemExit("python3 -IB regression.py /path/to/ACP-Stu
 src=Path(sys.argv[1]).resolve()
 out=Path(sys.argv[2]).resolve()
 if out.is_relative_to(src):raise SystemExit('输出必须位于待审软件包以外')
-if (src/'VERSION').read_text().strip()!='2.8.3':raise SystemExit('基线不匹配')
+if (src/'VERSION').read_text().strip()!='2.8.4':raise SystemExit('基线不匹配')
 if not __debug__:raise SystemExit('请勿禁用断言')
 out.mkdir(parents=True,exist_ok=False)
 sys.path.insert(0,str(src))
@@ -527,4 +527,4 @@ if __name__=='__main__':
   boundaries(tmp)
   impact()
   benchmark()
- print('离线复验完成。断言已按 2.8.3 放行规则核对。')
+ print('离线复验完成。断言已按 2.8.4 放行规则核对。')

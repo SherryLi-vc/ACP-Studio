@@ -206,11 +206,22 @@ def lease(p,t,b):
     need(all(task_of(p,d)['state']=='ACCEPTED' and task_of(p,d)['result']['hash']==h
              for d,h in x['inputs'].items()),'依赖版本变化')
     return x
+def public_labels(values):
+    # Optional worker display metadata only. Never participates in authorization.
+    if type(values) is not list or len(values)>8:return []
+    return list(dict.fromkeys(v for v in values if type(v) is str and
+                              re.fullmatch(r'[\w][\w +.-]{0,31}',v) and '..' not in v
+                              and not re.search(r'(?i)bearer |sk-[\w-]{10,}|private key|gh[pousr]_|github_pat_',v)))
+
 def pulse(p,t,b):
     x=lease(p,t,b)
     if not x['at']:x['started']=now()
     # Presentation only. Each pulse supersedes the last, including missing metadata.
     model=b.get('model')
+    for field in ('skills','mcp'):
+        x.pop(field,None)
+        labels=public_labels(b.get(field))
+        if labels:x[field]=labels
     x.update(at=now(),until=now()+900000,model=model if type(model) is str and 0<len(model)<=64 else '')
     t['state']='RUNNING'
 
